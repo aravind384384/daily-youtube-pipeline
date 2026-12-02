@@ -30,12 +30,15 @@ def _gemini_model_list():
 
     bad = ("image", "tts", "audio", "live", "embedding", "preview", "exp", "thinking", "nano")
     stable = [n for n in names if n.startswith("gemini-") and not any(b in n for b in bad)]
+    def newest(pattern):
+        return sorted((n for n in stable if re.search(pattern, n)), key=version, reverse=True)
+
+    flash, lite = newest(r"^gemini-[\d.]+-flash$"), newest(r"^gemini-[\d.]+-flash-lite$")
+    # Alternate full and "lite" models: when the big ones are overloaded, lite often isn't.
     ordered = []
-    for pattern in (r"^gemini-[\d.]+-flash$", r"^gemini-[\d.]+-flash-lite$", r"flash", r"pro"):
-        for n in sorted((n for n in stable if re.search(pattern, n)), key=version, reverse=True):
-            if n not in ordered:
-                ordered.append(n)
-    return ordered[:5]
+    for pair in zip(flash + [None] * 3, lite + [None] * 3):
+        ordered += [n for n in pair if n and n not in ordered]
+    return ordered[:4]
 
 
 def _gemini(prompt, want_json):
