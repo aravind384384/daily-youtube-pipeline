@@ -9,6 +9,7 @@ import hashlib
 import html
 import random
 import re
+import time
 
 import requests
 
@@ -31,14 +32,28 @@ class Asset(dict):
     """{'path': Path, 'kind': 'video'|'image', 'credit': str}"""
 
 
+_last_wiki = [0.0]
+
+
 def _download(url, dest):
     if dest.exists() and dest.stat().st_size > 10_000:
         return dest
-    with requests.get(url, headers=UA, stream=True, timeout=120) as r:
-        r.raise_for_status()
-        with open(dest, "wb") as f:
-            for chunk in r.iter_content(1 << 16):
-                f.write(chunk)
+    polite = "wikimedia.org" in url
+    for attempt in range(4):
+        if polite:  # Wikimedia asks bots to go slowly
+            wait = 1.5 - (time.time() - _last_wiki[0])
+            if wait > 0:
+                time.sleep(wait)
+            _last_wiki[0] = time.time()
+        with requests.get(url, headers=UA, stream=True, timeout=120) as r:
+            if r.status_code == 429 and attempt < 3:
+                time.sleep(5 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            with open(dest, "wb") as f:
+                for chunk in r.iter_content(1 << 16):
+                    f.write(chunk)
+        return dest
     return dest
 
 
@@ -143,7 +158,7 @@ def _wikimedia_images(query):
         r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
             "action": "query", "format": "json", "generator": "search",
             "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 25,
-            "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2400,
+            "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1280,
         })
         r.raise_for_status()
         pages = (r.json().get("query") or {}).get("pages", {}).values()
@@ -199,15 +214,27 @@ def _words(text):
     return out
 
 
+# Stock results with these tags are fantasy/cartoon/AI art, which look fake and
+# rarely match a factual narration.
+REJECT_TAGS = ("ai generated", "ai-generated", "fantasy", "cartoon", "anime", "illustration",
+               "monster", "toy", "kids", "children", "drawing", "clipart", "clip art",
+               "3d render", "sprite", "video game", "meme")
+
+
 def _rank(query, cands):
-    """Keep only results whose tags/title share a keyword with the query, best first."""
+    """Keep only results whose tags/title match the query well, best first.
+    1-2 word queries must match every word; longer ones all but one."""
     q = _words(query)
     if not q:
         return cands
+    need = len(q) if len(q) <= 2 else len(q) - 1
     scored = []
     for c in cands:
-        hits = len(q & _words(c.get("text", "")))
-        if hits:
+        text = c.get("text", "").lower()
+        if any(t in text for t in REJECT_TAGS):
+            continue
+        hits = len(q & _words(text))
+        if hits >= need:
             scored.append((hits + random.random() * 0.5, c))
     scored.sort(key=lambda x: -x[0])
     return [c for _, c in scored]
