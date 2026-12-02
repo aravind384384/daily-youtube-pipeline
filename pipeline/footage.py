@@ -105,7 +105,7 @@ def _nasa_images(query):
         credit_text = " ".join(str(data.get(k, "")) for k in
                                ("photographer", "secondary_creator", "description", "title")).lower()
         if any(w in credit_text for w in ("©", "copyright", "courtesy of", "getty", "reuters",
-                                           "associated press", "esa/", "(esa)", "jaxa", "eso")):
+                                           "associated press", "esa/", "(esa)", "jaxa", "eso/", "(eso)")):
             continue
         href = links[0].get("href", "")
         # thumbnails are '~thumb.jpg'; '~large.jpg' usually exists and is a good size
