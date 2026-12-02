@@ -12,8 +12,16 @@ NICHE_GUIDE = {
         "numbers from NASA/ESA where you are confident."
     ),
     "nature": (
-        "Nature and wildlife: surprising animal behaviour, ecosystems, plants, oceans, "
-        "weather phenomena, geology. Focus on real, checkable biology and earth science."
+        "Living nature as a whole: plants, trees, fungi, forests, coral reefs, "
+        "ecosystems and how living things depend on each other. Not single-animal facts "
+        "(that's the animals/insects/birds subjects) and not rocks, weather or planets."
+    ),
+    "earth": (
+        "Planet Earth itself: geology, volcanoes, earthquakes, mountains, caves, deserts, "
+        "the physical ocean (currents, trenches, tides), weather and climate phenomena, "
+        "Earth's deep history and strange natural places. Not living things (that's "
+        "nature/animals) and not other planets (that's space). Pick little-known, "
+        "surprising but well-established facts with real numbers."
     ),
     "biocentrism": (
         "Biocentrism and the big questions about consciousness, life and the universe. "

@@ -3,7 +3,7 @@
 #
 # 1) Which subjects (niches) the channel rotates through. Add or remove names,
 #    separated by commas. Any subject works, e.g. oceans, ancient egypt, volcanoes.
-niches: space, nature, dinosaurs, animals, insects, birds
+niches: space, earth, nature, dinosaurs, animals, insects, birds
 #
 # 2) Video ideas you want made. One per line, written as   subject: idea
 #    The robot uses these first (top to bottom), each only once, then invents its
@@ -12,5 +12,6 @@ niches: space, nature, dinosaurs, animals, insects, birds
 # space: What would happen if the Sun suddenly became a black hole?
 # dinosaurs: Why did T. rex have such tiny arms?
 # nature: How octopuses change colour in a split second
+# earth: Why the Dead Sea is sinking a metre every year
 # insects: The beetle that sprays boiling chemicals at attackers
 

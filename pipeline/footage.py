@@ -27,6 +27,8 @@ NICHE_FALLBACK = {
                   "desert canyon", "crocodile"],
     "animals": ["wildlife", "animal close up", "savanna animals", "coral reef fish", "forest animal"],
     "insects": ["insect macro", "beetle", "butterfly", "ant colony", "bee flower"],
+    "earth": ["volcano eruption", "mountains aerial", "ocean waves", "storm clouds",
+              "desert dunes", "canyon"],
     "birds": ["bird flying", "bird close up", "flock of birds", "bird nest", "parrot"],
 }
 
