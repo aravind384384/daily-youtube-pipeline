@@ -12,12 +12,12 @@ class LLMError(RuntimeError):
     pass
 
 
-_gemini_model = None
+_gemini_models = None
 
 
-def _pick_gemini_model():
-    """Ask Google which models this key can use and pick the newest 'flash' one,
-    so the pipeline keeps working when Google retires old model names."""
+def _gemini_model_list():
+    """Ask Google which models this key can use, newest 'flash' first, so the
+    pipeline keeps working when Google retires a model or one is overloaded."""
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                      params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60)
     r.raise_for_status()
@@ -28,28 +28,40 @@ def _pick_gemini_model():
         m = re.match(r"gemini-(\d+(?:\.\d+)?)-", n)
         return float(m.group(1)) if m else 0.0
 
-    bad = ("image", "tts", "audio", "live", "embedding", "preview", "exp", "thinking")
+    bad = ("image", "tts", "audio", "live", "embedding", "preview", "exp", "thinking", "nano")
     stable = [n for n in names if n.startswith("gemini-") and not any(b in n for b in bad)]
-    for pattern in (r"^gemini-[\d.]+-flash$", r"^gemini-[\d.]+-flash-lite$", r"flash", r"."):
-        found = sorted((n for n in stable if re.search(pattern, n)), key=version, reverse=True)
-        if found:
-            return found[0]
-    raise LLMError(f"No usable Gemini model found among: {names[:20]}")
+    ordered = []
+    for pattern in (r"^gemini-[\d.]+-flash$", r"^gemini-[\d.]+-flash-lite$", r"flash", r"pro"):
+        for n in sorted((n for n in stable if re.search(pattern, n)), key=version, reverse=True):
+            if n not in ordered:
+                ordered.append(n)
+    return ordered[:5]
 
 
 def _gemini(prompt, want_json):
-    global _gemini_model
-    if _gemini_model is None:
-        _gemini_model = config.GEMINI_MODEL
-    try:
-        return _gemini_call(prompt, want_json, _gemini_model)
-    except LLMError as e:
-        if "404" not in str(e)[:12]:
+    """Try the configured model, then other available models if it is retired (404),
+    overloaded (503) or over the free quota (429)."""
+    global _gemini_models
+    if _gemini_models is None:
+        _gemini_models = [config.GEMINI_MODEL]
+        try:
+            _gemini_models += [m for m in _gemini_model_list() if m != config.GEMINI_MODEL]
+        except Exception as e:  # noqa: BLE001
+            print(f"[llm] could not list Gemini models: {e}")
+    last = None
+    for model in list(_gemini_models):
+        try:
+            return _gemini_call(prompt, want_json, model)
+        except LLMError as e:
+            last = e
+            code = str(e)[7:10]
+            if code == "404" and model in _gemini_models:
+                _gemini_models.remove(model)  # retired: never try it again this run
+            if code in ("404", "429", "500", "503"):
+                print(f"[llm] {model} gave {code}, trying next model")
+                continue
             raise
-        new = _pick_gemini_model()
-        print(f"[llm] model {_gemini_model} unavailable, switching to {new}")
-        _gemini_model = new
-        return _gemini_call(prompt, want_json, _gemini_model)
+    raise last or LLMError("no Gemini model available")
 
 
 def _gemini_call(prompt, want_json, model):
@@ -117,5 +129,5 @@ def ask(prompt, want_json=True, retries=3):
             except Exception as e:  # noqa: BLE001
                 last = e
                 print(f"[llm] {name} failed (attempt {attempt + 1}): {e}")
-        time.sleep(10 * (attempt + 1))
+        time.sleep(30 * (attempt + 1))
     raise LLMError(f"All LLM providers failed: {last}")
