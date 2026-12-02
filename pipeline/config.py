@@ -80,6 +80,7 @@ TOPIC_IDEAS = [(n, i) if n in NICHES or n == "any" else ("any", f"{n}: {i}")
 CLIPS_PER_LONG = int(env("CLIPS_PER_LONG", "3"))
 NEW_SHORTS = int(env("NEW_SHORTS", "2"))
 # YouTube gives 10,000 API units a day; one upload costs 1,600, a thumbnail 50.
+SHORT_MIN_SECONDS = float(env("SHORT_MIN_SECONDS", "45"))
 DAILY_QUOTA = int(env("YT_DAILY_QUOTA", "10000"))
 UPLOAD_PRIVACY = env("UPLOAD_PRIVACY", "public")         # public | unlisted | private
 CATEGORY_ID = env("YT_CATEGORY_ID", "28")                # 28 = Science & Technology
@@ -88,7 +89,7 @@ MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"
 
 # ---- formats ----
 FORMATS = {
-    "short": dict(w=1080, h=1920, words=(135, 165), shot=(2.2, 3.6),
+    "short": dict(w=1080, h=1920, words=(150, 180), shot=(2.2, 3.6),
                   segments=(6, 9), caption="big"),
     "long": dict(w=1920, h=1080, words=(1550, 1800), shot=(4.0, 6.5),
                  segments=(28, 40), caption="bottom"),

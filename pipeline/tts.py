@@ -101,10 +101,10 @@ def _fake_audio(text, path):
          "-ar", "24000", str(path)])
 
 
-def narrate(segments, workdir):
+def narrate(segments, workdir, voice=None):
     """Returns (audio_path, total_duration, [segment timing dicts], voice)."""
     engine = config.TTS_ENGINE
-    voice = random.choice(config.KOKORO_VOICES if engine == "kokoro" else config.VOICES)
+    voice = voice or random.choice(config.KOKORO_VOICES if engine == "kokoro" else config.VOICES)
     workdir.mkdir(parents=True, exist_ok=True)
     parts, timeline, t = [], [], 0.0
     for i, seg in enumerate(segments):

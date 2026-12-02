@@ -170,6 +170,25 @@ Return JSON exactly like:
     return fact_check(script, niche)
 
 
+def extend(script, niche, extra_words):
+    """Make a too-short Short longer by about extra_words, keeping it accurate."""
+    prompt = f"""This YouTube Short script is too short. Add about {extra_words} more words of
+genuinely interesting, accurate detail (not filler, not repetition) so it flows naturally,
+keeping the hook at the start and the payoff at the end. You may add new segments or
+lengthen existing ones. Keep the same JSON structure, including each segment's
+'visuals' and 'specific'. Return only the JSON.
+
+{json.dumps(script, ensure_ascii=False)}"""
+    try:
+        longer = llm.ask(prompt)
+        if len(" ".join(s.get("text", "") for s in longer.get("segments", [])).split()) > \
+                len(" ".join(s["text"] for s in script["segments"]).split()):
+            return longer
+    except Exception as e:  # noqa: BLE001
+        print(f"[script] lengthening failed: {e}")
+    return script
+
+
 def fact_check(script, niche):
     prompt = f"""You are a careful science fact-checker for a {niche} education channel.
 Check every claim in this video script. Fix anything wrong, exaggerated or unverifiable

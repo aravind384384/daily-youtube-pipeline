@@ -120,6 +120,18 @@ def make_video(kind, niche, history, do_upload, script_file=None):
 
     narration, audio_len, timeline, voice = tts.narrate(script["segments"], work / "audio")
     print(f"[{kind}] narration {audio_len:.1f}s, voice {voice}")
+    tries = 0
+    while kind == "short" and audio_len < config.SHORT_MIN_SECONDS and tries < 2:
+        tries += 1
+        missing = config.SHORT_MIN_SECONDS - audio_len
+        print(f"[{kind}] too short ({audio_len:.0f}s), adding about {missing + 5:.0f}s of script")
+        script = script_gen.validate(script_gen.extend(script, niche, int((missing + 6) * 2.7)))
+        (work / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
+        narration, audio_len, timeline, voice = tts.narrate(script["segments"], work / "audio",
+                                                           voice=voice)
+        print(f"[{kind}] narration now {audio_len:.1f}s")
+    if kind == "short" and audio_len < config.SHORT_MIN_SECONDS:
+        raise RuntimeError(f"Short still only {audio_len:.0f}s after lengthening; not publishing it")
     if kind == "short" and audio_len > 178:
         raise RuntimeError("Short is longer than 3 minutes; script too long")
     final, vid = render_and_publish(kind, niche, script, narration, audio_len, timeline, voice,
@@ -130,9 +142,10 @@ def make_video(kind, niche, history, do_upload, script_file=None):
 
 
 # ---------------------------------------------------------------- clips from the long video
-def pick_clip_windows(timeline, count, lo=30.0, hi=58.0):
+def pick_clip_windows(timeline, count, lo=None, hi=59.0):
     """Choose non-overlapping runs of whole sentences-groups lasting lo..hi seconds,
     spread across the video (skipping the very end, which is usually the outro)."""
+    lo = lo or config.SHORT_MIN_SECONDS
     n = len(timeline)
     windows = []
     for i in range(n):
