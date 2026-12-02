@@ -1,0 +1,16 @@
+# ===================== YOUR TOPICS =====================
+# Edit this file on GitHub to steer the robot. Lines starting with # are ignored.
+#
+# 1) Which subjects (niches) the channel rotates through. Add or remove names,
+#    separated by commas. Any subject works, e.g. oceans, ancient egypt, volcanoes.
+niches: space, nature, biocentrism, dinosaurs
+#
+# 2) Video ideas you want made. One per line, written as   subject: idea
+#    The robot uses these first (top to bottom), each only once, then invents its
+#    own ideas when the list for that subject runs out.
+#    Examples (remove the # at the start of a line to use it):
+# space: What would happen if the Sun suddenly became a black hole?
+# dinosaurs: Why did T. rex have such tiny arms?
+# nature: How octopuses change colour in a split second
+# biocentrism: Is the universe "real" when nobody is looking?
+

@@ -115,11 +115,20 @@ Once a week:
 - Look at YouTube Studio → Analytics: which niche gets the most views? You can
   focus on it with the `NICHES` variable, e.g. `space,dinosaurs`.
 
+## Add your own topics
+
+Open https://github.com/aravind384384/daily-youtube-pipeline/edit/main/topics.txt,
+add lines like `space: Why is Venus hotter than Mercury?`, then click
+**Commit changes** (green button) and **Commit changes** again. The robot uses your
+ideas first, each one once. The `niches:` line in the same file controls which
+subjects it rotates through.
+
 ## Optional settings (Actions → Variables tab)
 
 | Variable | Example | What it does |
 |---|---|---|
-| `NICHES` | `space,nature,biocentrism,dinosaurs` | Topics to rotate through |
+| `NEW_SHORTS` | `2` | Brand-new Shorts per day (plus the clips) |
+| `CLIPS_PER_LONG` | `3` | Shorts cut from each day's long video |
 | `UPLOAD_PRIVACY` | `public` / `unlisted` / `private` | How new videos are posted |
 | `AUTO_UPLOAD` | `false` | Make videos but don't upload |
 | `KOKORO_VOICES` | `am_michael,af_heart` | Narrator voice(s), picked at random each video |

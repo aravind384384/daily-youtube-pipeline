@@ -10,6 +10,15 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.force-ssl"]
 
 
+# Rough count of API units used in this run, so we never go over the daily limit.
+used_units = 0
+COST_UPLOAD, COST_THUMB, COST_CAPTIONS = 1600, 50, 400
+
+
+def can_upload():
+    return used_units + COST_UPLOAD <= config.DAILY_QUOTA
+
+
 def ready():
     return all([config.YT_CLIENT_ID, config.YT_CLIENT_SECRET, config.YT_REFRESH_TOKEN])
 
@@ -26,7 +35,12 @@ def _client():
 
 
 def upload(video_path, meta, thumbnail=None, srt=None):
+    global used_units
+    if not can_upload():
+        print(f"[upload] skipped {video_path.name}: daily YouTube quota would be exceeded")
+        return None
     yt = _client()
+    used_units += COST_UPLOAD
     body = {
         "snippet": {
             "title": meta["title"][:100],
@@ -53,12 +67,16 @@ def upload(video_path, meta, thumbnail=None, srt=None):
     vid = resp["id"]
     print(f"[upload] done: https://youtu.be/{vid}")
 
-    if thumbnail:
+    if thumbnail and used_units + COST_THUMB <= config.DAILY_QUOTA:
+        used_units += COST_THUMB
         try:
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumbnail))).execute()
         except Exception as e:  # noqa: BLE001
             print(f"[upload] thumbnail skipped (verify your channel's phone number to enable): {e}")
-    if srt:
+    # Captions cost 400 units; only upload them if that still leaves room for the
+    # remaining uploads of the day (YouTube also makes automatic captions).
+    if srt and used_units + COST_CAPTIONS + COST_UPLOAD * 5 <= config.DAILY_QUOTA:
+        used_units += COST_CAPTIONS
         try:
             yt.captions().insert(
                 part="snippet",

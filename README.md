@@ -1,6 +1,7 @@
 # Daily YouTube pipeline
 
-Makes one YouTube Short and one 8-10 minute video every day about space, nature,
+Every day makes one 8-10 minute video, cuts its 3 best moments into Shorts, and
+makes 2 brand-new Shorts (6 uploads, the most YouTube's free daily API quota allows), about space, nature,
 biocentrism or dinosaurs, using only free tools, and uploads them to YouTube.
 
 **First time? Follow [SETUP.md](SETUP.md).**

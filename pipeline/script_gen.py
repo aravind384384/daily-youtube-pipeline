@@ -28,6 +28,12 @@ NICHE_GUIDE = {
     ),
 }
 
+def guide(niche):
+    return NICHE_GUIDE.get(niche) or (
+        f"Educational, accurate, curiosity-driven content about {niche}. Real facts, "
+        "clear explanations, and say clearly when something is uncertain or debated.")
+
+
 # Different angles keep the channel from looking mass-produced / repetitive.
 ANGLES = [
     "a mind-blowing fact explained step by step",
@@ -54,12 +60,25 @@ VISUAL_RULES = (
 )
 
 
+def queued_topic(niche, history):
+    """Next unused idea from topics.txt for this niche (or an 'any' idea)."""
+    used = {str(h.get("topic", "")).strip().lower() for h in history}
+    for n, idea in config.TOPIC_IDEAS:
+        if n in (niche, "any") and idea.strip().lower() not in used:
+            return idea
+    return None
+
+
 def pick_topic(kind, niche, history):
-    recent = [h["title"] for h in history[-120:] if h.get("niche") == niche]
     angle = random.choice(ANGLES)
+    idea = queued_topic(niche, history)
+    if idea:
+        print(f"[script] using your idea from topics.txt: {idea}")
+        return {"topic": idea, "angle": angle, "from_file": True}
+    recent = [h["title"] for h in history[-120:] if h.get("niche") == niche]
     length = "a 45-60 second YouTube Short" if kind == "short" else "an 8-10 minute YouTube video"
     prompt = f"""You plan videos for an English educational YouTube channel.
-Niche: {niche}. {NICHE_GUIDE.get(niche, '')}
+Niche: {niche}. {guide(niche)}
 Format: {length}. Angle: {angle}.
 Already covered (do NOT repeat or closely paraphrase any of these):
 {json.dumps(recent, ensure_ascii=False)}
@@ -88,7 +107,7 @@ def write_script(kind, niche, topic):
             "once, near the end, in one short sentence."
         )
     prompt = f"""Write an original narration script for {'a YouTube Short' if kind == 'short' else 'a long YouTube video'}.
-Niche: {niche}. {NICHE_GUIDE.get(niche, '')}
+Niche: {niche}. {guide(niche)}
 Topic: {topic['topic']}
 Angle: {topic.get('angle', '')}
 

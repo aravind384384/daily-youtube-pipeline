@@ -308,7 +308,8 @@ class FootageFinder:
 
     def fallback(self):
         """Only used if the very first shot of a video finds nothing at all."""
-        for q in random.sample(NICHE_FALLBACK.get(self.niche, ["nature"]), k=3):
+        pool = NICHE_FALLBACK.get(self.niche, [self.niche])
+        for q in random.sample(pool, k=min(3, len(pool))):
             a = self.get([q])
             if a:
                 return a

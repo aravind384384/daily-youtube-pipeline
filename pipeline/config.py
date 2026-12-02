@@ -42,7 +42,45 @@ KOKORO_VOICES = [v.strip() for v in env(
 TTS_SPEED = float(env("TTS_SPEED", "1.0"))
 
 # ---- channel ----
-NICHES = [n.strip() for n in env("NICHES", "space,nature,biocentrism,dinosaurs").split(",") if n.strip()]
+TOPICS_FILE = ROOT / "topics.txt"
+
+
+def _read_topics_file():
+    """topics.txt: 'niches: a, b' line plus 'niche: idea' lines (see the file)."""
+    niches, ideas = [], []
+    try:
+        lines = TOPICS_FILE.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        lines = []
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if ":" in line:
+            head, rest = line.split(":", 1)
+            head, rest = head.strip().lower(), rest.strip()
+            if head == "niches":
+                niches = [n.strip().lower() for n in rest.split(",") if n.strip()]
+                continue
+            if rest and len(head) <= 40:
+                ideas.append((head, rest))
+                continue
+        ideas.append(("any", line))
+    return niches, ideas
+
+
+_file_niches, TOPIC_IDEAS = _read_topics_file()
+NICHES = [n.strip().lower() for n in env("NICHES", "").split(",") if n.strip()] \
+    or _file_niches or ["space", "nature", "biocentrism", "dinosaurs"]
+# An idea whose "subject:" isn't one of the niches is treated as a general idea.
+TOPIC_IDEAS = [(n, i) if n in NICHES or n == "any" else ("any", f"{n}: {i}")
+               for n, i in TOPIC_IDEAS]
+
+# ---- daily plan: 1 long video, its best moments as Shorts, plus brand-new Shorts ----
+CLIPS_PER_LONG = int(env("CLIPS_PER_LONG", "3"))
+NEW_SHORTS = int(env("NEW_SHORTS", "2"))
+# YouTube gives 10,000 API units a day; one upload costs 1,600, a thumbnail 50.
+DAILY_QUOTA = int(env("YT_DAILY_QUOTA", "10000"))
 UPLOAD_PRIVACY = env("UPLOAD_PRIVACY", "public")         # public | unlisted | private
 CATEGORY_ID = env("YT_CATEGORY_ID", "28")                # 28 = Science & Technology
 DECLARE_SYNTHETIC = env("DECLARE_SYNTHETIC_MEDIA", "false").lower() == "true"

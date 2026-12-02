@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "Which videos to make"
+        description: "Which videos to make (daily = 1 long + 3 clips from it + 2 new Shorts)"
         type: choice
-        options: [both, short, long]
-        default: both
+        options: [daily, both, short, long]
+        default: daily
       upload:
         description: "Upload to YouTube? (untick to only make the files for review)"
         type: boolean
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   make-videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
 
@@ -72,8 +72,10 @@ jobs:
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           DECLARE_SYNTHETIC_MEDIA: ${{ vars.DECLARE_SYNTHETIC_MEDIA }}
           BACKGROUND_MUSIC: ${{ vars.BACKGROUND_MUSIC }}
+          NEW_SHORTS: ${{ vars.NEW_SHORTS }}
+          CLIPS_PER_LONG: ${{ vars.CLIPS_PER_LONG }}
         run: |
-          ARGS="--kind ${{ inputs.kind || 'both' }} --niche ${{ inputs.niche || 'auto' }}"
+          ARGS="--kind ${{ inputs.kind || 'daily' }} --niche ${{ inputs.niche || 'auto' }}"
           if [ "${{ inputs.upload }}" = "false" ] || [ "${{ vars.AUTO_UPLOAD }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
           python -m pipeline.main $ARGS
 
