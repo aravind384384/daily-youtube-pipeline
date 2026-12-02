@@ -275,6 +275,7 @@ class FootageFinder:
                 self.used.add(c["id"])
                 asset = self._fetch(c)
                 if asset:
+                    print(f"[footage] '{q}' -> {c['kind']}: {c.get('text', '')[:70]}")
                     return asset
         return None
 

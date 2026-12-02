@@ -50,7 +50,7 @@ MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"
 
 # ---- formats ----
 FORMATS = {
-    "short": dict(w=1080, h=1920, words=(115, 145), shot=(2.2, 3.6),
+    "short": dict(w=1080, h=1920, words=(135, 165), shot=(2.2, 3.6),
                   segments=(6, 9), caption="big"),
     "long": dict(w=1920, h=1080, words=(1250, 1500), shot=(4.0, 6.5),
                  segments=(24, 34), caption="bottom"),
