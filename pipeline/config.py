@@ -25,7 +25,7 @@ YT_CLIENT_SECRET = env("YT_CLIENT_SECRET")
 YT_REFRESH_TOKEN = env("YT_REFRESH_TOKEN")
 
 # ---- models (free tiers; change if a provider renames them) ----
-GEMINI_MODEL = env("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-3.5-flash")  # auto-switches if retired
 GROQ_MODEL = env("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 # ---- voice (Microsoft Edge neural voices via edge-tts, free) ----

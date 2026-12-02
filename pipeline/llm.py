@@ -12,12 +12,52 @@ class LLMError(RuntimeError):
     pass
 
 
+_gemini_model = None
+
+
+def _pick_gemini_model():
+    """Ask Google which models this key can use and pick the newest 'flash' one,
+    so the pipeline keeps working when Google retires old model names."""
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60)
+    r.raise_for_status()
+    names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+    def version(n):
+        m = re.match(r"gemini-(\d+(?:\.\d+)?)-", n)
+        return float(m.group(1)) if m else 0.0
+
+    bad = ("image", "tts", "audio", "live", "embedding", "preview", "exp", "thinking")
+    stable = [n for n in names if n.startswith("gemini-") and not any(b in n for b in bad)]
+    for pattern in (r"^gemini-[\d.]+-flash$", r"^gemini-[\d.]+-flash-lite$", r"flash", r"."):
+        found = sorted((n for n in stable if re.search(pattern, n)), key=version, reverse=True)
+        if found:
+            return found[0]
+    raise LLMError(f"No usable Gemini model found among: {names[:20]}")
+
+
 def _gemini(prompt, want_json):
+    global _gemini_model
+    if _gemini_model is None:
+        _gemini_model = config.GEMINI_MODEL
+    try:
+        return _gemini_call(prompt, want_json, _gemini_model)
+    except LLMError as e:
+        if "404" not in str(e)[:12]:
+            raise
+        new = _pick_gemini_model()
+        print(f"[llm] model {_gemini_model} unavailable, switching to {new}")
+        _gemini_model = new
+        return _gemini_call(prompt, want_json, _gemini_model)
+
+
+def _gemini_call(prompt, want_json, model):
     url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
-           f"{config.GEMINI_MODEL}:generateContent")
+           f"{model}:generateContent")
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 8192},
+        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 32768},
     }
     if want_json:
         body["generationConfig"]["responseMimeType"] = "application/json"
