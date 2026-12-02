@@ -1,0 +1,27 @@
+# Daily YouTube pipeline
+
+Makes one YouTube Short and one 8-10 minute video every day about space, nature,
+biocentrism or dinosaurs, using only free tools, and uploads them to YouTube.
+
+**First time? Follow [SETUP.md](SETUP.md).**
+
+How each video is made:
+
+1. **Topic**: picks the niche used least recently and asks Gemini (free tier) for a
+   fresh topic and angle it hasn't covered (`data/history.json` remembers past videos).
+2. **Script**: Gemini writes the narration, then a second pass fact-checks it.
+   Groq is used as a backup if Gemini fails.
+3. **Voice**: free Microsoft neural voices via `edge-tts`, with word timings.
+4. **Footage**: Pexels / Pixabay stock video and NASA public-domain images
+   (slow zoom), matched to each sentence.
+5. **Edit**: ffmpeg cuts it together with word-by-word captions, a soft original
+   ambient track (or your own tracks in `assets/music/`), and a thumbnail.
+6. **Upload**: YouTube Data API, with title, description, tags, captions, thumbnail.
+
+Runs on GitHub Actions every day at 14:00 UTC (`.github/workflows/daily.yml`).
+Finished videos are also kept for 7 days under each run's **Artifacts**.
+
+Run locally: `pip install -r requirements.txt` (plus ffmpeg), set the keys as
+environment variables, then `python -m pipeline.main --kind short --no-upload`.
+Offline smoke test with fake voice/footage:
+`PIPELINE_FAKE=1 python -m pipeline.main --kind short --no-upload --script-file examples/sample_short.json`

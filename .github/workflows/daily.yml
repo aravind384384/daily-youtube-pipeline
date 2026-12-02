@@ -1,0 +1,90 @@
+name: Daily videos
+
+on:
+  schedule:
+    # Every day at 14:00 UTC (good time for US + Europe viewers). Change if you like.
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Which videos to make"
+        type: choice
+        options: [both, short, long]
+        default: both
+      upload:
+        description: "Upload to YouTube? (untick to only make the files for review)"
+        type: boolean
+        default: true
+      niche:
+        description: "Niche (auto = rotate). e.g. space, nature, biocentrism, dinosaurs"
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-videos
+  cancel-in-progress: false
+
+jobs:
+  make-videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make and upload videos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # Optional settings (Settings > Secrets and variables > Actions > Variables)
+          UPLOAD_PRIVACY: ${{ vars.UPLOAD_PRIVACY }}
+          NICHES: ${{ vars.NICHES }}
+          TTS_VOICES: ${{ vars.TTS_VOICES }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          DECLARE_SYNTHETIC_MEDIA: ${{ vars.DECLARE_SYNTHETIC_MEDIA }}
+          BACKGROUND_MUSIC: ${{ vars.BACKGROUND_MUSIC }}
+        run: |
+          ARGS="--kind ${{ inputs.kind || 'both' }} --niche ${{ inputs.niche || 'auto' }}"
+          if [ "${{ inputs.upload }}" = "false" ] || [ "${{ vars.AUTO_UPLOAD }}" = "false" ]; then ARGS="$ARGS --no-upload"; fi
+          python -m pipeline.main $ARGS
+
+      - name: Keep the videos for 7 days (download them from this run's page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: |
+            out/
+            work/*/script.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save history (so topics are not repeated)
+        if: always()
+        run: |
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update video history [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

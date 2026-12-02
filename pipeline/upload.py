@@ -1,0 +1,71 @@
+"""Uploads to YouTube with the official YouTube Data API (free quota: 10,000 units/day;
+one upload costs about 1,600, so 2 videos a day fits easily)."""
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+from . import config
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
+          "https://www.googleapis.com/auth/youtube.force-ssl"]
+
+
+def ready():
+    return all([config.YT_CLIENT_ID, config.YT_CLIENT_SECRET, config.YT_REFRESH_TOKEN])
+
+
+def _client():
+    creds = Credentials(
+        token=None,
+        refresh_token=config.YT_REFRESH_TOKEN,
+        client_id=config.YT_CLIENT_ID,
+        client_secret=config.YT_CLIENT_SECRET,
+        token_uri="https://oauth2.googleapis.com/token",
+    )
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def upload(video_path, meta, thumbnail=None, srt=None):
+    yt = _client()
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta["description"][:4900],
+            "tags": meta.get("tags", [])[:15],
+            "categoryId": config.CATEGORY_ID,
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
+        },
+        "status": {
+            "privacyStatus": config.UPLOAD_PRIVACY,
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": config.DECLARE_SYNTHETIC,
+        },
+    }
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024,
+                            resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        status, resp = req.next_chunk()
+        if status:
+            print(f"[upload] {int(status.progress() * 100)}%")
+    vid = resp["id"]
+    print(f"[upload] done: https://youtu.be/{vid}")
+
+    if thumbnail:
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumbnail))).execute()
+        except Exception as e:  # noqa: BLE001
+            print(f"[upload] thumbnail skipped (verify your channel's phone number to enable): {e}")
+    if srt:
+        try:
+            yt.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": vid, "language": "en", "name": "English",
+                                  "isDraft": False}},
+                media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream"),
+            ).execute()
+        except Exception as e:  # noqa: BLE001
+            print(f"[upload] captions skipped: {e}")
+    return vid

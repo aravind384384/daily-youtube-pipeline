@@ -1,0 +1,54 @@
+"""All settings in one place. Most can be changed with environment variables
+(GitHub repo secrets / variables) without touching code."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "work"            # temporary files for one run (not committed)
+OUT = ROOT / "out"              # finished videos (uploaded as GitHub artifacts)
+DATA = ROOT / "data"            # history.json lives here (committed)
+MUSIC_DIR = ROOT / "assets" / "music"
+
+
+def env(name, default=""):
+    v = os.environ.get(name, "")
+    return v.strip() if v and v.strip() else default
+
+
+# ---- API keys (set as GitHub repo secrets) ----
+GEMINI_API_KEY = env("GEMINI_API_KEY")
+GROQ_API_KEY = env("GROQ_API_KEY")
+PEXELS_API_KEY = env("PEXELS_API_KEY")
+PIXABAY_API_KEY = env("PIXABAY_API_KEY")
+YT_CLIENT_ID = env("YT_CLIENT_ID")
+YT_CLIENT_SECRET = env("YT_CLIENT_SECRET")
+YT_REFRESH_TOKEN = env("YT_REFRESH_TOKEN")
+
+# ---- models (free tiers; change if a provider renames them) ----
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-2.5-flash")
+GROQ_MODEL = env("GROQ_MODEL", "llama-3.3-70b-versatile")
+
+# ---- voice (Microsoft Edge neural voices via edge-tts, free) ----
+VOICES = [v.strip() for v in env(
+    "TTS_VOICES",
+    "en-US-AndrewMultilingualNeural,en-US-BrianMultilingualNeural,"
+    "en-US-AvaMultilingualNeural,en-GB-RyanNeural,en-US-EmmaMultilingualNeural",
+).split(",") if v.strip()]
+TTS_RATE = env("TTS_RATE", "+4%")
+
+# ---- channel ----
+NICHES = [n.strip() for n in env("NICHES", "space,nature,biocentrism,dinosaurs").split(",") if n.strip()]
+UPLOAD_PRIVACY = env("UPLOAD_PRIVACY", "public")         # public | unlisted | private
+CATEGORY_ID = env("YT_CATEGORY_ID", "28")                # 28 = Science & Technology
+DECLARE_SYNTHETIC = env("DECLARE_SYNTHETIC_MEDIA", "false").lower() == "true"
+MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"
+
+# ---- formats ----
+FORMATS = {
+    "short": dict(w=1080, h=1920, words=(115, 145), shot=(2.2, 3.6),
+                  segments=(6, 9), caption="big"),
+    "long": dict(w=1920, h=1080, words=(1250, 1500), shot=(4.0, 6.5),
+                 segments=(24, 34), caption="bottom"),
+}
+
+FAKE = env("PIPELINE_FAKE", "0") == "1"   # offline test mode: no network needed
