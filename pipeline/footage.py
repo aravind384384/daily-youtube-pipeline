@@ -100,6 +100,13 @@ def _nasa_images(query):
         links = it.get("links") or []
         if not links:
             continue
+        # NASA's own work is public domain, but some images in its library belong to
+        # others (ESA, universities, photographers). Skip anything credited elsewhere.
+        credit_text = " ".join(str(data.get(k, "")) for k in
+                               ("photographer", "secondary_creator", "description", "title")).lower()
+        if any(w in credit_text for w in ("©", "copyright", "courtesy of", "getty", "reuters",
+                                           "associated press", "esa/", "(esa)", "jaxa", "eso")):
+            continue
         href = links[0].get("href", "")
         # thumbnails are '~thumb.jpg'; '~large.jpg' usually exists and is a good size
         big = href.replace("~thumb.jpg", "~large.jpg").replace("~medium.jpg", "~large.jpg")
