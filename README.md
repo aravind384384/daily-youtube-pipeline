@@ -12,8 +12,9 @@ How each video is made:
 2. **Script**: Gemini writes the narration, then a second pass fact-checks it.
    Groq is used as a backup if Gemini fails.
 3. **Voice**: free Microsoft neural voices via `edge-tts`, with word timings.
-4. **Footage**: Pexels / Pixabay stock video and NASA public-domain images
-   (slow zoom), matched to each sentence.
+4. **Footage**: Pixabay stock video (Pexels too if you have a key), plus NASA
+   public-domain images and Wikimedia Commons photos (CC0 / CC BY, credited)
+   with a slow zoom, matched to each sentence.
 5. **Edit**: ffmpeg cuts it together with word-by-word captions, a soft original
    ambient track (or your own tracks in `assets/music/`), and a thumbnail.
 6. **Upload**: YouTube Data API, with title, description, tags, captions, thumbnail.

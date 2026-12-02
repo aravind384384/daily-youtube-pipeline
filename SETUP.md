@@ -9,11 +9,11 @@ services) and paste them into GitHub. Keep a notepad open to collect them.
 | Key name (exact) | Where it comes from | Needed? |
 |---|---|---|
 | `GEMINI_API_KEY` | Google AI Studio | Yes (writes the scripts) |
-| `PEXELS_API_KEY` | Pexels | Yes (free stock video) |
+| `PIXABAY_API_KEY` | Pixabay | Yes (free stock video and photos) |
 | `YT_CLIENT_ID` | Google Cloud | Yes (to upload) |
 | `YT_CLIENT_SECRET` | Google Cloud | Yes (to upload) |
 | `YT_REFRESH_TOKEN` | OAuth Playground | Yes (to upload) |
-| `PIXABAY_API_KEY` | Pixabay | Optional (more footage) |
+| `PEXELS_API_KEY` | Pexels | Optional (only if Pexels gives you a key) |
 | `GROQ_API_KEY` | Groq | Optional (backup script writer) |
 
 ---
@@ -30,14 +30,18 @@ services) and paste them into GitHub. Keep a notepad open to collect them.
 1. Open https://aistudio.google.com/apikey and sign in.
 2. Click **Create API key** → copy it. This is `GEMINI_API_KEY`.
 
-## Step 3. Pexels key (free stock footage)
+## Step 3. Pixabay key (free stock video and photos)
 
-1. Open https://www.pexels.com/api/ → **Get started**, make a free account.
-2. Fill the short form (describe it as "personal YouTube channel, educational videos").
-3. Copy the key shown. This is `PEXELS_API_KEY`.
+1. Open https://pixabay.com/accounts/register/ and make a free account (confirm the email).
+2. While logged in, open https://pixabay.com/api/docs/ and scroll to **Parameters**.
+   Your key is shown in green next to `key`. Copy it. This is `PIXABAY_API_KEY`.
 
-(Optional) Pixabay: sign up at pixabay.com, then open https://pixabay.com/api/docs/
-and your key is shown in green under "Parameters". This is `PIXABAY_API_KEY`.
+No key needed for the other two sources the robot uses: NASA's image library
+(public domain) and Wikimedia Commons (only photos that are public domain or CC BY,
+and the photographer is credited in each video's description automatically).
+
+(Optional) Pexels: Pexels has paused new API keys. If they reopen, get one at
+https://www.pexels.com/api/ and add it as `PEXELS_API_KEY` for even more video.
 
 (Optional) Groq: https://console.groq.com/keys → **Create API key**. This is `GROQ_API_KEY`.
 
@@ -141,5 +145,6 @@ The robot picks one at random. Without them it makes a soft original ambient tra
 
 - Never add movie clips, trailers, teasers, TV, or other people's YouTube videos.
   These get copyright strikes (3 strikes = channel deleted) and can never earn money.
-- The robot only uses Pexels, Pixabay (free licenses) and NASA (public domain),
-  and makes its own narration and music.
+- The robot only uses Pixabay and Pexels (free licenses), NASA (public domain) and
+  Wikimedia Commons photos that are public domain or CC BY (credited), and makes
+  its own narration and music.

@@ -1,14 +1,21 @@
-"""Finds free, reusable footage: Pexels videos, Pixabay videos (optional),
-NASA public-domain images. Never pulls from YouTube, films or TV."""
+"""Finds free, reusable footage. Never pulls from YouTube, films or TV.
+
+Sources (all free):
+  - Pixabay videos + photos (free key)      - Pexels videos (optional key)
+  - NASA image library (public domain, no key)
+  - Wikimedia Commons photos (public domain / CC0 / CC BY only, no key, credited)
+"""
 import hashlib
+import html
 import random
+import re
 
 import requests
 
 from . import config
 from .util import has_video_stream, run
 
-UA = {"User-Agent": "daily-youtube-pipeline/1.0"}
+UA = {"User-Agent": "daily-youtube-pipeline/1.0 (educational video bot; python-requests)"}
 
 NICHE_FALLBACK = {
     "space": ["galaxy", "stars night sky", "nebula", "planet", "earth from space", "moon surface"],
@@ -101,6 +108,54 @@ def _nasa_images(query):
     return out
 
 
+def _pixabay_images(query):
+    if not config.PIXABAY_API_KEY:
+        return []
+    r = requests.get("https://pixabay.com/api/",
+                     params={"key": config.PIXABAY_API_KEY, "q": query, "per_page": 20,
+                             "image_type": "photo", "safesearch": "true", "min_width": 1600},
+                     headers=UA, timeout=30)
+    if r.status_code != 200:
+        return []
+    return [{"id": f"pixabayimg{h['id']}", "url": h.get("largeImageURL"), "kind": "image",
+             "credit": f"{h.get('user', 'Pixabay')} (Pixabay)"}
+            for h in r.json().get("hits", []) if h.get("largeImageURL")]
+
+
+# Only licenses that allow reuse in a video with a credit line. CC BY-SA is skipped
+# because share-alike could require licensing the whole video the same way.
+OK_LICENSES = re.compile(r"^(public domain|pd\b|cc0|cc by [0-9.]+$)", re.I)
+
+
+def _wikimedia_images(query):
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+            "action": "query", "format": "json", "generator": "search",
+            "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 25,
+            "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2400,
+        })
+        r.raise_for_status()
+        pages = (r.json().get("query") or {}).get("pages", {}).values()
+    except Exception as e:  # noqa: BLE001
+        print(f"[footage] wikimedia search failed: {e}")
+        return []
+    out = []
+    for pg in pages:
+        info = (pg.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        if not OK_LICENSES.match(lic.strip()) or info.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if min(info.get("width", 0), info.get("height", 0)) < 900:
+            continue
+        artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", ""))).strip()
+        artist = " ".join(artist.split())[:60] or "Unknown"
+        out.append({"id": f"wiki{pg.get('pageid')}", "url": info.get("thumburl") or info.get("url"),
+                    "kind": "image",
+                    "credit": f"{artist} / Wikimedia Commons ({lic})"})
+    return out
+
+
 class FootageFinder:
     def __init__(self, kind, niche, cache_dir):
         self.kind = kind
@@ -115,17 +170,34 @@ class FootageFinder:
     def _candidates(self, query):
         if query in self._search_cache:
             return self._search_cache[query]
+        videos, images = [], []
+        for name, fn in (("pexels", lambda: _pexels_videos(query, self.orientation)),
+                         ("pixabay", lambda: _pixabay_videos(query))):
+            try:
+                videos += fn()
+            except Exception as e:  # noqa: BLE001
+                print(f"[footage] {name} search error '{query}': {e}")
+        if self.niche == "space":
+            images += _nasa_images(query)[:10]
+        if len(videos) < 4:
+            # Not enough moving footage: fill with photos (shown with a slow zoom).
+            try:
+                images += _pixabay_images(query)[:8]
+            except Exception as e:  # noqa: BLE001
+                print(f"[footage] pixabay images error: {e}")
+            images += _wikimedia_images(query)[:8]
+            if not images and self.niche != "space":
+                images += _nasa_images(query)[:6]
+        random.shuffle(videos)
+        random.shuffle(images)
+        # Mostly video, with a still photo roughly every third shot when available.
         cands = []
-        try:
-            cands += _pexels_videos(query, self.orientation)
-            cands += _pixabay_videos(query)
-        except Exception as e:  # noqa: BLE001
-            print(f"[footage] search error '{query}': {e}")
-        if self.niche == "space" or not cands:
-            nasa = _nasa_images(query)
-            # For space, mix real NASA imagery with video; elsewhere it's a fallback.
-            cands += nasa[:8] if cands else nasa
-        random.shuffle(cands)
+        while videos or images:
+            for _ in range(2):
+                if videos:
+                    cands.append(videos.pop())
+            if images:
+                cands.append(images.pop())
         self._search_cache[query] = cands
         return cands
 

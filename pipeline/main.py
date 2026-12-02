@@ -52,8 +52,9 @@ def build_description(script, kind, niche, credits, voice, music_name):
     credit_line = ", ".join(sorted(c for c in credits if c))[:600]
     return (
         f"{script['description']}\n\n{tags}\n\n"
-        f"---\nFootage: {credit_line or 'Pexels / Pixabay / NASA'}. "
-        "Stock footage used under the Pexels and Pixabay licenses; NASA imagery is public domain.\n"
+        f"---\nFootage and images: {credit_line or 'Pixabay / NASA / Wikimedia Commons'}. "
+        "Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or "
+        "public domain (NASA).\n"
         "Narration uses an AI voice. Script researched with AI assistance and fact-checked; "
         "if you spot an error, tell us in the comments and we'll correct it.\n"
         + ("Music: original generated ambient track.\n" if music_name == "generated ambient pad" else "")
