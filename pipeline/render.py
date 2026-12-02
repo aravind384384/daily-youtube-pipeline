@@ -58,7 +58,11 @@ def build_visuals(timeline, total, kind, finder, workdir):
             d = random.uniform(*fmt["shot"])
             if seg_end - t - d < fmt["shot"][0] * 0.6:  # don't leave a tiny sliver
                 d = seg_end - t
-            asset = finder.get(seg["visual"]) or last_asset
+            asset = finder.get(seg.get("visuals", []), seg.get("specific", False))
+            if asset is None:
+                # nothing relevant left: keep showing the previous clip rather than
+                # cutting to something unrelated
+                asset = last_asset or finder.fallback()
             out = shots_dir / f"shot{idx:04d}.mp4"
             try:
                 if asset is None:

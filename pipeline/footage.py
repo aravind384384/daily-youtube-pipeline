@@ -63,6 +63,7 @@ def _pexels_videos(query, orientation):
         good = [f for f in files if min(f["width"], f["height"]) >= 1080] or files[-1:]
         if good:
             out.append({"id": f"pexels{v['id']}", "url": good[0]["link"], "kind": "video",
+                        "text": v.get("url", "").rstrip("/").rsplit("/", 1)[-1].replace("-", " "),
                         "credit": f"{v.get('user', {}).get('name', 'Pexels')} (Pexels)"})
     return out
 
@@ -81,6 +82,7 @@ def _pixabay_videos(query):
         f = vids.get("large") if vids.get("large", {}).get("url") else vids.get("medium")
         if f and f.get("url") and h.get("duration", 0) >= 3:
             out.append({"id": f"pixabay{h['id']}", "url": f["url"], "kind": "video",
+                        "text": h.get("tags", ""),
                         "credit": f"{h.get('user', 'Pixabay')} (Pixabay)"})
     return out
 
@@ -112,7 +114,8 @@ def _nasa_images(query):
         big = href.replace("~thumb.jpg", "~large.jpg").replace("~medium.jpg", "~large.jpg")
         out.append({"id": f"nasa{data.get('nasa_id', href)}", "url": big, "fallback": href,
                     "manifest": it.get("href"),
-                    "kind": "image", "credit": "NASA (public domain)"})
+                    "kind": "image", "credit": "NASA (public domain)",
+                    "text": " ".join([str(data.get("title", ""))] + [str(k) for k in data.get("keywords", [])])})
     return out
 
 
@@ -126,7 +129,7 @@ def _pixabay_images(query):
     if r.status_code != 200:
         return []
     return [{"id": f"pixabayimg{h['id']}", "url": h.get("largeImageURL"), "kind": "image",
-             "credit": f"{h.get('user', 'Pixabay')} (Pixabay)"}
+             "credit": f"{h.get('user', 'Pixabay')} (Pixabay)", "text": h.get("tags", "")}
             for h in r.json().get("hits", []) if h.get("largeImageURL")]
 
 
@@ -160,7 +163,9 @@ def _wikimedia_images(query):
         artist = " ".join(artist.split())[:60] or "Unknown"
         out.append({"id": f"wiki{pg.get('pageid')}", "url": info.get("thumburl") or info.get("url"),
                     "kind": "image",
-                    "credit": f"{artist} / Wikimedia Commons ({lic})"})
+                    "credit": f"{artist} / Wikimedia Commons ({lic})",
+                    "text": str(pg.get("title", "")) + " " + re.sub(
+                        r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:300]})
     return out
 
 
@@ -180,6 +185,34 @@ def _nasa_best_urls(manifest_url):
     return ranked[:3]
 
 
+STOP = set("""a an the of in on at to and or with for from by is are was were be this that
+these those it its into over under near up down very big small huge giant view close closeup
+shot footage video image photo picture background slow motion 4k hd""".split())
+
+
+def _words(text):
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        if w in STOP or len(w) < 3:
+            continue
+        out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
+    return out
+
+
+def _rank(query, cands):
+    """Keep only results whose tags/title share a keyword with the query, best first."""
+    q = _words(query)
+    if not q:
+        return cands
+    scored = []
+    for c in cands:
+        hits = len(q & _words(c.get("text", "")))
+        if hits:
+            scored.append((hits + random.random() * 0.5, c))
+    scored.sort(key=lambda x: -x[0])
+    return [c for _, c in scored]
+
+
 class FootageFinder:
     def __init__(self, kind, niche, cache_dir):
         self.kind = kind
@@ -191,9 +224,12 @@ class FootageFinder:
         self.credits = set()
         self._search_cache = {}
 
-    def _candidates(self, query):
-        if query in self._search_cache:
-            return self._search_cache[query]
+    def _search(self, query, prefer_images):
+        """All candidates for one query, most relevant first. Irrelevant results
+        (no shared keyword with the query) are thrown away."""
+        key = (query, prefer_images)
+        if key in self._search_cache:
+            return self._search_cache[key]
         videos, images = [], []
         for name, fn in (("pexels", lambda: _pexels_videos(query, self.orientation)),
                          ("pixabay", lambda: _pixabay_videos(query))):
@@ -201,43 +237,53 @@ class FootageFinder:
                 videos += fn()
             except Exception as e:  # noqa: BLE001
                 print(f"[footage] {name} search error '{query}': {e}")
-        if self.niche == "space":
-            images += _nasa_images(query)[:10]
-        if len(videos) < 4:
-            # Not enough moving footage: fill with photos (shown with a slow zoom).
+        if self.niche == "space" or prefer_images or len(videos) < 4:
+            images += _nasa_images(query)[:12]
+        if prefer_images or len(videos) < 4:
+            images += _wikimedia_images(query)[:10]
             try:
                 images += _pixabay_images(query)[:8]
             except Exception as e:  # noqa: BLE001
                 print(f"[footage] pixabay images error: {e}")
-            images += _wikimedia_images(query)[:8]
-            if not images and self.niche != "space":
-                images += _nasa_images(query)[:6]
-        random.shuffle(videos)
-        random.shuffle(images)
-        # Mostly video, with a still photo roughly every third shot when available.
-        cands = []
-        while videos or images:
-            for _ in range(2):
-                if videos:
-                    cands.append(videos.pop())
-            if images:
-                cands.append(images.pop())
-        self._search_cache[query] = cands
+        videos = _rank(query, videos)
+        images = _rank(query, images)
+        if prefer_images:
+            # Named things (Saturn, T. rex, Hubble...) look right in real photos.
+            cands = images + videos
+        else:
+            # Mostly video, with a matching still roughly every third shot.
+            cands = []
+            while videos or images:
+                for _ in range(2):
+                    if videos:
+                        cands.append(videos.pop(0))
+                if images:
+                    cands.append(images.pop(0))
+        self._search_cache[key] = cands
         return cands
 
-    def get(self, query):
-        """Return one unused downloaded Asset for this query (or a niche fallback)."""
-        queries = [q for q in [query, " ".join(query.split()[:2])] if q]
-        queries += random.sample(NICHE_FALLBACK.get(self.niche, ["nature"]),
-                                 k=min(3, len(NICHE_FALLBACK.get(self.niche, ["nature"]))))
-        for q in queries:
-            for c in self._candidates(q):
+    def get(self, queries, specific=False):
+        """Best unused clip for a segment. `queries` go from most specific to most
+        general. Returns None if nothing relevant exists (the caller then keeps
+        showing the previous clip instead of cutting to something unrelated)."""
+        if isinstance(queries, str):
+            queries = [queries]
+        for i, q in enumerate([q for q in queries if q]):
+            for c in self._search(q, prefer_images=specific and i == 0):
                 if c["id"] in self.used:
                     continue
                 self.used.add(c["id"])
                 asset = self._fetch(c)
                 if asset:
                     return asset
+        return None
+
+    def fallback(self):
+        """Only used if the very first shot of a video finds nothing at all."""
+        for q in random.sample(NICHE_FALLBACK.get(self.niche, ["nature"]), k=3):
+            a = self.get([q])
+            if a:
+                return a
         return None
 
     def _fetch(self, c):
@@ -275,7 +321,10 @@ class FakeFinder:
         self.i = 0
         self.credits = {"Generated test footage"}
 
-    def get(self, query):
+    def fallback(self):
+        return self.get("x")
+
+    def get(self, query, specific=False):
         src = self.SOURCES[self.i % len(self.SOURCES)]
         dest = self.cache / f"fake{self.i}.mp4"
         self.i += 1

@@ -41,12 +41,16 @@ ANGLES = [
 ]
 
 VISUAL_RULES = (
-    "For each segment give a 'visual' field: 2-4 plain English words to search a "
-    "free stock-footage site (Pexels/Pixabay) or NASA's image library. Use concrete "
-    "filmable things that really exist on stock sites, e.g. 'starry night sky', "
-    "'spiral galaxy', 'ocean waves aerial', 'dinosaur fossil skeleton', 'volcano lava', "
-    "'fern forest', 'human brain scan', 'telescope at night'. Never name a specific "
-    "person, film or brand. Vary the visuals between segments."
+    "The visuals must match what is being SAID in each segment, so viewers see what "
+    "they hear. For each segment give 'visuals': a list of 3 short search phrases "
+    "(1-3 words each) for free stock/NASA/Wikimedia libraries, ordered from most exact "
+    "to most general. 1st = the exact subject named in that segment (e.g. 'Saturn', "
+    "'Tyrannosaurus skeleton', 'Hubble Space Telescope', 'monarch butterfly'). "
+    "2nd = a close visual match ('ringed planet', 'dinosaur fossil', 'telescope'). "
+    "3rd = a broad but still related scene ('night sky', 'museum fossils', 'flowers'). "
+    "Also give 'specific': true when the segment is about a named real object, "
+    "species, place or spacecraft (real photos are better), else false. "
+    "Never name a person, film, game or brand. Vary the subjects between segments."
 )
 
 
@@ -102,7 +106,7 @@ Return JSON exactly like:
   "tags": ["8-12 relevant tags"],
   "hashtags": ["#3", "#relevant", "#hashtags"],
   "thumbnail_text": "2-4 punchy words",
-  "segments": [{{"text": "narration...", "visual": "stock search words"}}]
+  "segments": [{{"text": "narration...", "visuals": ["exact subject", "close match", "broad scene"], "specific": true}}]
 }}"""
     script = llm.ask(prompt)
     return fact_check(script, niche)
@@ -113,7 +117,7 @@ def fact_check(script, niche):
 Check every claim in this video script. Fix anything wrong, exaggerated or unverifiable
 by rewriting that sentence to be accurate (keep the same tone and roughly the same length).
 Speculative ideas must be clearly framed as ideas. Keep the JSON structure identical
-and keep each segment's 'visual'. Return only the corrected JSON.
+and keep each segment's 'visuals' and 'specific'. Return only the corrected JSON.
 
 {json.dumps(script, ensure_ascii=False)}"""
     try:
@@ -131,7 +135,11 @@ def validate(script):
         raise ValueError("Script has too few segments")
     for s in segs:
         s["text"] = " ".join(str(s["text"]).split())
-        s["visual"] = str(s.get("visual") or "").strip()
+        vis = s.get("visuals") or s.get("visual") or []
+        if isinstance(vis, str):
+            vis = [vis]
+        s["visuals"] = [str(v).strip() for v in vis if str(v).strip()][:4]
+        s["specific"] = bool(s.get("specific", False))
     script["segments"] = segs
     script["title"] = str(script.get("title", "Untitled"))[:95]
     script.setdefault("description", "")

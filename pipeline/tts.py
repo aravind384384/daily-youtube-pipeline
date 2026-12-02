@@ -130,7 +130,8 @@ def narrate(segments, workdir):
         if not words:
             words = _estimate_words(seg["text"], dur)
         timeline.append({
-            "start": t, "end": t + dur, "text": seg["text"], "visual": seg.get("visual", ""),
+            "start": t, "end": t + dur, "text": seg["text"], "visuals": seg.get("visuals", []),
+            "specific": seg.get("specific", False),
             "words": [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words],
         })
         parts.append(mp3)
