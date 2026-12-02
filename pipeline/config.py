@@ -90,8 +90,8 @@ MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"
 FORMATS = {
     "short": dict(w=1080, h=1920, words=(135, 165), shot=(2.2, 3.6),
                   segments=(6, 9), caption="big"),
-    "long": dict(w=1920, h=1080, words=(1250, 1500), shot=(4.0, 6.5),
-                 segments=(24, 34), caption="bottom"),
+    "long": dict(w=1920, h=1080, words=(1550, 1800), shot=(4.0, 6.5),
+                 segments=(28, 40), caption="bottom"),
 }
 
 FAKE = env("PIPELINE_FAKE", "0") == "1"   # offline test mode: no network needed
