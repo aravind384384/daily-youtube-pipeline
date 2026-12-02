@@ -2,7 +2,7 @@
 
 Every day makes one 8-10 minute video, cuts its 3 best moments into Shorts, and
 makes 2 brand-new Shorts (6 uploads, the most YouTube's free daily API quota allows), about space, nature,
-biocentrism or dinosaurs, using only free tools, and uploads them to YouTube.
+dinosaurs, animals, insects or birds (set in `topics.txt`), using only free tools, and uploads them to YouTube.
 
 **First time? Follow [SETUP.md](SETUP.md).**
 
