@@ -202,10 +202,10 @@ def make_music(duration, workdir):
 # ---------------------------------------------------------------- final
 def finalize(visuals, narration, subs, music, total, out):
     fade_out = max(0.0, total - 0.8)
-    inputs = ["-i", str(visuals), "-i", str(narration)]
+    inputs = ["-i", str(visuals.resolve()), "-i", str(narration.resolve())]
     afilter = "[1:a]aresample=44100,apad[voice]"
     if music:
-        inputs += ["-i", str(music)]
+        inputs += ["-i", str(music.resolve())]
         afilter += (f";[2:a]volume=0.11,afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=0.8[bg]"
                     ";[voice][bg]amix=inputs=2:duration=first:normalize=0[mix]")
     else:

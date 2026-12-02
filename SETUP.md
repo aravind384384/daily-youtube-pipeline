@@ -122,7 +122,7 @@ Once a week:
 | `NICHES` | `space,nature,biocentrism,dinosaurs` | Topics to rotate through |
 | `UPLOAD_PRIVACY` | `public` / `unlisted` / `private` | How new videos are posted |
 | `AUTO_UPLOAD` | `false` | Make videos but don't upload |
-| `TTS_VOICES` | `en-US-AndrewMultilingualNeural` | Narrator voice(s) |
+| `KOKORO_VOICES` | `am_michael,af_heart` | Narrator voice(s), picked at random each video |
 | `BACKGROUND_MUSIC` | `off` | Turn off the soft background music |
 | `DECLARE_SYNTHETIC_MEDIA` | `true` | Ticks YouTube's "altered or synthetic content" label |
 

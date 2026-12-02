@@ -11,7 +11,8 @@ How each video is made:
    fresh topic and angle it hasn't covered (`data/history.json` remembers past videos).
 2. **Script**: Gemini writes the narration, then a second pass fact-checks it.
    Groq is used as a backup if Gemini fails.
-3. **Voice**: free Microsoft neural voices via `edge-tts`, with word timings.
+3. **Voice**: Kokoro, an open-source voice (Apache-2.0, commercial use allowed) that
+   runs on the GitHub machine itself, so there is no character limit.
 4. **Footage**: Pixabay stock video (Pexels too if you have a key), plus NASA
    public-domain images and Wikimedia Commons photos (CC0 / CC BY, credited)
    with a slow zoom, matched to each sentence.

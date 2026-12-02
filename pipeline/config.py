@@ -35,6 +35,11 @@ VOICES = [v.strip() for v in env(
     "en-US-AvaMultilingualNeural,en-GB-RyanNeural,en-US-EmmaMultilingualNeural",
 ).split(",") if v.strip()]
 TTS_RATE = env("TTS_RATE", "+4%")
+TTS_ENGINE = env("TTS_ENGINE", "kokoro").lower()        # kokoro (default) | edge
+KOKORO_VOICES = [v.strip() for v in env(
+    "KOKORO_VOICES", "af_heart,af_bella,am_michael,am_fenrir,bm_george,bf_emma",
+).split(",") if v.strip()]
+TTS_SPEED = float(env("TTS_SPEED", "1.0"))
 
 # ---- channel ----
 NICHES = [n.strip() for n in env("NICHES", "space,nature,biocentrism,dinosaurs").split(",") if n.strip()]

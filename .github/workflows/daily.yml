@@ -46,6 +46,12 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
+      - name: Reuse the downloaded voice model (Kokoro, ~350 MB)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
       - name: Make and upload videos
         env:
           PYTHONUNBUFFERED: "1"
@@ -60,6 +66,8 @@ jobs:
           UPLOAD_PRIVACY: ${{ vars.UPLOAD_PRIVACY }}
           NICHES: ${{ vars.NICHES }}
           TTS_VOICES: ${{ vars.TTS_VOICES }}
+          TTS_ENGINE: ${{ vars.TTS_ENGINE }}
+          KOKORO_VOICES: ${{ vars.KOKORO_VOICES }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           DECLARE_SYNTHETIC_MEDIA: ${{ vars.DECLARE_SYNTHETIC_MEDIA }}
