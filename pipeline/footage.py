@@ -104,6 +104,7 @@ def _nasa_images(query):
         # thumbnails are '~thumb.jpg'; '~large.jpg' usually exists and is a good size
         big = href.replace("~thumb.jpg", "~large.jpg").replace("~medium.jpg", "~large.jpg")
         out.append({"id": f"nasa{data.get('nasa_id', href)}", "url": big, "fallback": href,
+                    "manifest": it.get("href"),
                     "kind": "image", "credit": "NASA (public domain)"})
     return out
 
@@ -154,6 +155,22 @@ def _wikimedia_images(query):
                     "kind": "image",
                     "credit": f"{artist} / Wikimedia Commons ({lic})"})
     return out
+
+
+
+def _nasa_best_urls(manifest_url):
+    """NASA lists every size of an image in a small JSON file; pick big JPEGs."""
+    try:
+        r = requests.get(manifest_url.replace("http://", "https://"), headers=UA, timeout=30)
+        r.raise_for_status()
+        files = [u.replace("http://", "https://") for u in r.json() if isinstance(u, str)]
+    except Exception as e:  # noqa: BLE001
+        print(f"[footage] nasa manifest failed: {e}")
+        return []
+    ranked = []
+    for size in ("~large.jpg", "~medium.jpg", "~orig.jpg"):
+        ranked += [u for u in files if u.lower().endswith(size)]
+    return ranked[:3]
 
 
 class FootageFinder:
@@ -220,7 +237,10 @@ class FootageFinder:
         ext = ".mp4" if c["kind"] == "video" else ".jpg"
         name = hashlib.md5(c["id"].encode()).hexdigest()[:16] + ext
         dest = self.cache / name
-        for url in [c["url"], c.get("fallback")]:
+        urls = [c["url"], c.get("fallback")]
+        if c.get("manifest"):
+            urls = _nasa_best_urls(c["manifest"]) + urls
+        for url in urls:
             if not url:
                 continue
             try:

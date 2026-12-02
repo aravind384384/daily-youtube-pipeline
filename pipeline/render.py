@@ -6,7 +6,7 @@ from . import config
 from .util import probe_duration, run
 
 FPS = 30
-ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+ENC = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p",
        "-r", str(FPS), "-an"]
 
 
@@ -215,7 +215,7 @@ def finalize(visuals, narration, subs, music, total, out):
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
          "-filter_complex", vfilter + ";" + afilter,
          "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
          "-movflags", "+faststart", str(out.resolve())], cwd=subs.parent)
     return out

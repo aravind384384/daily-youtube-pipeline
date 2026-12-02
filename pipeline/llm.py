@@ -76,7 +76,7 @@ def _gemini_call(prompt, want_json, model):
     }
     if want_json:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=180)
+    r = requests.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=100)
     if r.status_code != 200:
         raise LLMError(f"Gemini {r.status_code}: {r.text[:300]}")
     data = r.json()
@@ -116,7 +116,7 @@ def _groq_call(prompt, want_json, model):
         body["response_format"] = {"type": "json_object"}
     r = requests.post("https://api.groq.com/openai/v1/chat/completions",
                       headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"},
-                      json=body, timeout=180)
+                      json=body, timeout=100)
     if r.status_code != 200:
         raise LLMError(f"Groq {r.status_code}: {r.text[:300]}")
     return r.json()["choices"][0]["message"]["content"]
@@ -173,7 +173,15 @@ def ask(prompt, want_json=True, retries=3):
         for name, fn in providers:
             try:
                 out = fn(prompt, want_json)
-                return _parse_json(out) if want_json else out
+                if not want_json:
+                    return out
+                data = _parse_json(out)
+                # some models wrap the answer in a list: [{...}]
+                if isinstance(data, list) and data and isinstance(data[0], dict):
+                    data = data[0]
+                if want_json and not isinstance(data, dict):
+                    raise LLMError(f"expected a JSON object, got {type(data).__name__}")
+                return data
             except Exception as e:  # noqa: BLE001
                 last = e
                 print(f"[llm] {name} failed (attempt {attempt + 1}): {e}")

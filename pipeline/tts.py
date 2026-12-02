@@ -2,6 +2,7 @@
 import asyncio
 import json
 import random
+import time
 
 from . import config
 from .util import probe_duration, run
@@ -62,7 +63,8 @@ def narrate(segments, workdir):
                     if mp3.stat().st_size > 1000:
                         break
                 except Exception as e:  # noqa: BLE001
-                    print(f"[tts] retry {attempt + 1}: {e}")
+                    print(f"[tts] retry {attempt + 1}: {str(e)[:120]}")
+                    time.sleep(3 * (attempt + 1))
             else:
                 raise RuntimeError("edge-tts failed repeatedly")
         dur = probe_duration(mp3)
