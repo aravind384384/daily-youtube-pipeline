@@ -1,6 +1,7 @@
 """Picks a fresh topic and writes a fact-checked narration script with the LLM."""
 import json
 import random
+import re
 
 from . import config, llm
 
@@ -25,6 +26,24 @@ NICHE_GUIDE = {
         "Dinosaurs and prehistoric life: species, fossils, discoveries, extinction "
         "events, evolution of birds, the Mesozoic world. Say clearly when something "
         "is a scientific estimate or still debated."
+    ),
+    "animals": (
+        "Unique, little-known facts about animals (mammals, reptiles, amphibians, fish, "
+        "sea creatures). Focus on one specific species and an unusual ability, behaviour "
+        "or body feature backed by real research. Avoid overused trivia (e.g. octopus has "
+        "three hearts, cows have best friends, elephants never forget)."
+    ),
+    "insects": (
+        "Unique, little-known facts about insects and other small invertebrates (spiders, "
+        "centipedes...). Focus on one specific species and a surprising behaviour, "
+        "survival trick or body part, backed by real research. Avoid overused trivia "
+        "(e.g. ants can lift 50 times their weight, bees dance)."
+    ),
+    "birds": (
+        "Unique, little-known facts about birds. Focus on one specific species and a "
+        "surprising behaviour, skill, sense or record, backed by real research. Avoid "
+        "overused trivia (e.g. owls turn their heads, hummingbirds fly backwards, crows "
+        "are smart) unless you add a genuinely new angle."
     ),
 }
 
@@ -75,7 +94,9 @@ def pick_topic(kind, niche, history):
     if idea:
         print(f"[script] using your idea from topics.txt: {idea}")
         return {"topic": idea, "angle": angle, "from_file": True}
-    recent = [h["title"] for h in history[-120:] if h.get("niche") == niche]
+    # Every past title (all subjects), so similar subjects like nature/animals never overlap.
+    recent = [h["title"] for h in history[-300:]] + [h.get("topic", "") for h in history[-300:]]
+    recent = [t for t in dict.fromkeys(recent) if t]
     length = "a 45-60 second YouTube Short" if kind == "short" else "an 8-10 minute YouTube video"
     prompt = f"""You plan videos for an English educational YouTube channel.
 Niche: {niche}. {guide(niche)}
@@ -83,9 +104,27 @@ Format: {length}. Angle: {angle}.
 Already covered (do NOT repeat or closely paraphrase any of these):
 {json.dumps(recent, ensure_ascii=False)}
 
-Suggest ONE specific, curiosity-driven topic that real people search for.
+Suggest ONE specific, curiosity-driven topic. It must be UNIQUE: a surprising,
+little-known but true and checkable fact or story that most viewers have never heard,
+not a common "top facts" item. Prefer one specific species, object or event.
 Return JSON: {{"topic": "...", "angle": "{angle}", "why_interesting": "..."}}"""
-    return llm.ask(prompt)
+    topic = llm.ask(prompt)
+    if _too_similar(str(topic.get("topic", "")), recent):
+        print(f"[script] '{topic.get('topic')}' is too close to an old video, asking again")
+        topic = llm.ask(prompt + "\nYour first idea was too close to an old video. Pick a clearly different subject.")
+    return topic
+
+
+def _too_similar(topic, past):
+    """True if the topic shares most of its key words with an earlier video."""
+    def words(t):
+        return {w for w in re.findall(r"[a-z]{4,}", t.lower())} - {
+            "what", "would", "happen", "with", "that", "this", "your", "from", "have",
+            "they", "their", "does", "really", "about", "when", "into", "than", "most"}
+    tw = words(topic)
+    if not tw:
+        return False
+    return any(len(tw & words(p)) / len(tw) >= 0.6 for p in past)
 
 
 def write_script(kind, niche, topic):

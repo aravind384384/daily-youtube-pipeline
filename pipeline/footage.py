@@ -25,6 +25,9 @@ NICHE_FALLBACK = {
                     "human eye macro", "galaxy", "neurons"],
     "dinosaurs": ["dinosaur fossil", "dinosaur skeleton museum", "volcano", "fern forest",
                   "desert canyon", "crocodile"],
+    "animals": ["wildlife", "animal close up", "savanna animals", "coral reef fish", "forest animal"],
+    "insects": ["insect macro", "beetle", "butterfly", "ant colony", "bee flower"],
+    "birds": ["bird flying", "bird close up", "flock of birds", "bird nest", "parrot"],
 }
 
 
