@@ -83,9 +83,28 @@ def _gemini_call(prompt, want_json, model):
         raise LLMError(f"Gemini returned no text: {str(data)[:300]}")
 
 
-def _groq(prompt, want_json):
+_groq_models = None
+
+
+def _groq_model_list():
+    """Configured model first, then other large chat models Groq currently offers."""
+    r = requests.get("https://api.groq.com/openai/v1/models",
+                     headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"}, timeout=60)
+    r.raise_for_status()
+    ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+    bad = ("whisper", "tts", "guard", "embed", "vision", "audio", "playai", "orpheus")
+    ids = [i for i in ids if not any(b in i.lower() for b in bad)]
+
+    def size(i):
+        m = re.search(r"(\d+)b", i.lower())
+        return int(m.group(1)) if m else 0
+
+    return sorted(ids, key=size, reverse=True)[:5]
+
+
+def _groq_call(prompt, want_json, model):
     body = {
-        "model": config.GROQ_MODEL,
+        "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.9,
         "max_tokens": 8000,
@@ -98,6 +117,32 @@ def _groq(prompt, want_json):
     if r.status_code != 200:
         raise LLMError(f"Groq {r.status_code}: {r.text[:300]}")
     return r.json()["choices"][0]["message"]["content"]
+
+
+def _groq(prompt, want_json):
+    """Backup writer. Tries other Groq models if one is retired, busy or over quota."""
+    global _groq_models
+    if _groq_models is None:
+        _groq_models = [config.GROQ_MODEL]
+        try:
+            _groq_models += [m for m in _groq_model_list() if m != config.GROQ_MODEL]
+        except Exception as e:  # noqa: BLE001
+            print(f"[llm] could not list Groq models: {e}")
+    last = None
+    for model in list(_groq_models):
+        try:
+            return _groq_call(prompt, want_json, model)
+        except LLMError as e:
+            last = e
+            text = str(e)
+            if "decommission" in text or "model_not_found" in text or text[5:8] == "404":
+                if model in _groq_models:
+                    _groq_models.remove(model)
+            if text[5:8] in ("400", "404", "413", "429", "500", "503"):
+                print(f"[llm] groq {model} gave {text[5:8]}, trying next model")
+                continue
+            raise
+    raise last or LLMError("no Groq model available")
 
 
 def _parse_json(text):
