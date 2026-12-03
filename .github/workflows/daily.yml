@@ -2,8 +2,12 @@ name: Daily videos
 
 on:
   schedule:
-    # Every day at 14:00 UTC (good time for US + Europe viewers). Change if you like.
-    - cron: "0 14 * * *"
+    # Every day at 13:37 UTC (7:07 PM India). GitHub sometimes drops runs scheduled
+    # exactly on the hour, so we use an odd minute, plus two backup times. A backup
+    # run does nothing if today's videos were already made.
+    - cron: "37 13 * * *"
+    - cron: "23 15 * * *"
+    - cron: "11 17 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -52,7 +56,20 @@ jobs:
           path: models
           key: kokoro-v1.0
 
+      - name: Skip if today's videos were already made (backup schedule)
+        id: guard
+        run: |
+          git pull -q origin main || true   # see the latest history, even if queued
+          if [ "${{ github.event_name }}" = "schedule" ] && python - <<'PY'
+          import json, datetime, sys
+          today = datetime.datetime.utcnow().date().isoformat()
+          h = json.load(open("data/history.json"))
+          sys.exit(0 if any(x.get("date") == today and x.get("kind") == "long" for x in h) else 1)
+          PY
+          then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Already done today."; fi
+
       - name: Make and upload videos
+        if: steps.guard.outputs.skip != 'true'
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
