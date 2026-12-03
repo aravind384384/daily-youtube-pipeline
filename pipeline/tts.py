@@ -8,6 +8,7 @@ import asyncio
 import json
 import random
 import re
+import subprocess
 import time
 import urllib.request
 
@@ -58,6 +59,64 @@ def _sentences(text):
     return [p for p in parts if p.strip()]
 
 
+def _audio_problem(samples, sr, text):
+    """Why this sentence's audio looks wrong, or None. Catches dropouts (long silence
+    inside speech) and skipped words (audio far too short for the text)."""
+    import numpy as np
+    n_words = max(1, len(text.split()))
+    dur = len(samples) / sr
+    if not np.isfinite(samples).all():
+        return "invalid audio values"
+    frame = int(0.02 * sr)
+    usable = len(samples) // frame * frame
+    if usable == 0:
+        return "no audio"
+    rms = np.sqrt((samples[:usable].reshape(-1, frame) ** 2).mean(1))
+    if rms.max() < 1e-3:
+        return "silent"
+    quiet = rms < rms.max() * 0.01          # 40 dB below the loudest part
+    longest = run = 0
+    for q in quiet:
+        run = run + 1 if q else 0
+        longest = max(longest, run)
+    if longest * 0.02 > 0.8:
+        return f"{longest * 0.02:.1f}s silence inside the sentence"
+    if n_words >= 4 and dur < n_words * 0.17:
+        return f"too short ({dur:.1f}s for {n_words} words, words probably skipped)"
+    if dur > n_words * 0.9 + 1.5:
+        return f"too long ({dur:.1f}s for {n_words} words)"
+    return None
+
+
+def _speak_checked(k, sent, voice):
+    """Synthesize one sentence; if it sounds broken, retry in smaller pieces."""
+    import numpy as np
+    lang = voice_lang(voice)
+
+    def synth(text, speed):
+        audio, sr = k.create(text, voice=voice, speed=speed, lang=lang)
+        return np.nan_to_num(np.asarray(audio, dtype="float32")), sr
+
+    samples, sr = synth(sent, config.TTS_SPEED)
+    problem = _audio_problem(samples, sr, sent)
+    if not problem:
+        return samples, sr
+    print(f"[tts] problem ({problem}) in: {sent[:80]!r}; retrying in pieces")
+    pieces = [p for p in re.split(r"(?<=[,;:])\s+|\s+[-\u2013\u2014]\s+", sent) if p.strip()]
+    for speed in (config.TTS_SPEED, config.TTS_SPEED * 0.95):
+        parts, bad = [], None
+        for piece in pieces:
+            a, sr = synth(piece, speed)
+            bad = bad or _audio_problem(a, sr, piece)
+            parts += [a, np.zeros(int(0.08 * sr), dtype="float32")]
+        joined = np.concatenate(parts[:-1])
+        if not bad:
+            print("[tts] fixed")
+            return joined, sr
+    print(f"[tts] WARNING could not fully fix: {sent[:80]!r}")
+    return joined, sr
+
+
 def _kokoro_speak(text, voice, path):
     """Speak sentence by sentence so caption timing stays close to the voice."""
     import numpy as np
@@ -66,8 +125,7 @@ def _kokoro_speak(text, voice, path):
     pause = 0.12
     chunks, words, t, sr = [], [], 0.0, 24000
     for sent in _sentences(text):
-        samples, sr = k.create(sent, voice=voice, speed=config.TTS_SPEED, lang=voice_lang(voice))
-        samples = np.asarray(samples, dtype="float32")
+        samples, sr = _speak_checked(k, sent, voice)
         dur = len(samples) / sr
         words += [{**w, "start": w["start"] + t, "end": w["end"] + t}
                   for w in _estimate_words(sent, dur, lead=0.08)]
@@ -75,6 +133,24 @@ def _kokoro_speak(text, voice, path):
         t += dur + pause
     sf.write(str(path), np.concatenate(chunks[:-1]) if chunks else np.zeros(sr), sr)
     return words
+
+
+def check_narration(path, timeline):
+    """Log any silence over 1 second in the finished narration, with the sentence
+    it falls in, so problems are visible in the run log."""
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
+                          "silencedetect=noise=-40dB:d=1.0", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", out)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", out)]
+    gaps = []
+    for st, en in zip(starts, ends):
+        seg = next((s for s in timeline if s["start"] - 0.5 <= st <= s["end"]), None)
+        gaps.append((st, en - st, (seg or {}).get("text", "")[:60]))
+        print(f"[check] {en - st:.1f}s silence at {st:.1f}s near: {(seg or {}).get('text', '')[:60]!r}")
+    if not gaps:
+        print("[check] narration has no gaps")
+    return gaps
 
 
 def voice_lang(voice):
@@ -152,4 +228,5 @@ def narrate(segments, workdir, voice=None):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", str(listfile), "-c", "copy", str(out)])
     (workdir / "timeline.json").write_text(json.dumps(timeline, indent=1))
+    check_narration(out, timeline)
     return out, probe_duration(out), timeline, voice

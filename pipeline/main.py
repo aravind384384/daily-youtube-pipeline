@@ -87,6 +87,13 @@ def render_and_publish(kind, niche, script, narration, audio_len, timeline, voic
         "tags": script.get("tags", []),
     }
     final.with_suffix(".json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+    # Keep every script in the repo so any video can be checked later.
+    scripts = config.DATA / "scripts"
+    scripts.mkdir(parents=True, exist_ok=True)
+    (scripts / (final.stem + ".json")).write_text(json.dumps(
+        {"meta": meta, "segments": [{"start": round(s["start"], 2), "text": s["text"],
+                                     "visuals": s.get("visuals", [])} for s in timeline]},
+        indent=1, ensure_ascii=False))
 
     video_id = None
     if do_upload:
