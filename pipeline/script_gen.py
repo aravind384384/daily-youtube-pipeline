@@ -201,7 +201,8 @@ def fact_check(script, niche):
     prompt = f"""You are a careful science fact-checker for a {niche} education channel.
 Check every claim in this video script. Fix anything wrong, exaggerated or unverifiable
 by rewriting that sentence to be accurate (keep the same tone and roughly the same length).
-Speculative ideas must be clearly framed as ideas. Keep the JSON structure identical
+Speculative ideas must be clearly framed as ideas. Also fix any spelling or grammar mistakes in the title,
+description and narration, and make sure the title only promises what the video shows. Keep the JSON structure identical
 and keep each segment's 'visuals' and 'specific'. Return only the corrected JSON.
 
 {json.dumps(script, ensure_ascii=False)}"""
