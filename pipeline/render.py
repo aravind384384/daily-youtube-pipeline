@@ -110,7 +110,9 @@ def _chunks(words, max_words):
         yield chunk
 
 
-def write_captions(timeline, kind, path):
+def write_captions(timeline, kind, path, headline=None):
+    """Burned-in captions. For Shorts, `headline` is shown big at the top for the
+    first seconds so a scrolling viewer instantly knows why to stay."""
     fmt = config.FORMATS[kind]
     w, h = fmt["w"], fmt["h"]
     if fmt["caption"] == "big":
@@ -128,9 +130,18 @@ def write_captions(timeline, kind, path):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        style, "", "[Events]",
+        style,
+        # Top headline: black text on a yellow box.
+        "Style: Hook,DejaVu Sans,74,&H00000000,&H00000000,&H0000E5FF,&H0000E5FF,"
+        "-1,0,0,0,100,100,0,0,3,18,0,8,90,90,190,1",
+        "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    if headline and fmt["caption"] == "big":
+        text = _clean(re.sub(r"#\w+", "", headline)).strip().upper()
+        if text:
+            lines.append("Dialogue: 1,0:00:00.00,0:00:03.20,Hook,,0,0,0,,"
+                         "{\\fad(0,250)\\fscx90\\fscy90\\t(0,150,\\fscx100\\fscy100)}" + text)
     for seg in timeline:
         chunks = list(_chunks(seg["words"], max_words))
         for ci, ch in enumerate(chunks):

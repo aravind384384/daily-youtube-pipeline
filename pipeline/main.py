@@ -45,13 +45,26 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:50] or "video"
 
 
-def build_description(script, kind, niche, credits, voice, music_name):
-    tags = " ".join(h if h.startswith("#") else f"#{h}" for h in script.get("hashtags", [])[:5])
+def chapters(timeline):
+    """YouTube chapters ('0:00 Intro' ...) from the segments the script marked."""
+    marks = [(s["start"], s.get("chapter")) for s in timeline if s.get("chapter")]
+    if len(marks) < 3:
+        return ""
+    marks[0] = (0.0, marks[0][1])
+    lines = [f"{int(t // 60)}:{int(t % 60):02d} {name}" for t, name in marks]
+    return "Chapters:\n" + "\n".join(lines) + "\n\n"
+
+
+def build_description(script, kind, niche, credits, voice, music_name, timeline=None):
+    tags = " ".join(h if h.startswith("#") else f"#{h}" for h in script.get("hashtags", [])[:3])
     if kind == "short" and "#shorts" not in tags.lower():
         tags = "#Shorts " + tags
     credit_line = ", ".join(sorted(c for c in credits if c))[:600]
+    chap = chapters(timeline or []) if kind == "long" else ""
+    question = ("\n\nWhich fact surprised you most? Tell us in the comments."
+                if kind == "long" else "")
     return (
-        f"{script['description']}\n\n{tags}\n\n"
+        f"{script['description']}{question}\n\n{chap}{tags}\n\n"
         f"---\nFootage and images: {credit_line or 'Pixabay / NASA / Wikimedia Commons'}. "
         "Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or "
         "public domain (NASA).\n"
@@ -68,7 +81,8 @@ def render_and_publish(kind, niche, script, narration, audio_len, timeline, voic
     total = audio_len + 0.8
     finder = footage.make_finder(kind, niche, config.WORK / "cache")
     visuals = render.build_visuals(timeline, total, kind, finder, work)
-    subs = render.write_captions(timeline, kind, work / "subs.ass")
+    headline = (script.get("headline") or script.get("title", "")) if kind == "short" else None
+    subs = render.write_captions(timeline, kind, work / "subs.ass", headline=headline)
     srt = render.write_srt(timeline, work / "captions.srt")
     music, music_name = (render.make_music(total, work) if config.MUSIC else (None, ""))
     day = dt.date.today().isoformat()
@@ -83,7 +97,7 @@ def render_and_publish(kind, niche, script, narration, audio_len, timeline, voic
     meta = {
         "title": script["title"][:100] if kind == "long" else script["title"][:90],
         "description": (extra_desc + build_description(script, kind, niche, finder.credits,
-                                                       voice, music_name)),
+                                                       voice, music_name, timeline)),
         "tags": script.get("tags", []),
     }
     final.with_suffix(".json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
@@ -176,9 +190,14 @@ def pick_clip_windows(timeline, count, lo=None, hi=59.0):
 def clip_metadata(long_script, texts):
     prompt = f"""These are {len(texts)} excerpts from a longer YouTube video titled
 "{long_script['title']}". Each excerpt will be posted as its own YouTube Short.
-For each one write a catchy but honest Short title (max 70 characters, no clickbait lies),
-a 1-2 sentence description, and 3 hashtags.
-Return JSON: {{"clips": [{{"title": "...", "description": "...", "hashtags": ["#a","#b","#c"]}}]}}
+For each one write:
+- "title": a catchy but 100% honest Short title, max 50 characters. Put the key subject
+  (animal, planet, place) in the first 3 words and create curiosity, e.g. "This Moon Has
+  Geysers Taller Than Everest". No ALL CAPS words, no fake claims, at most one ? or !.
+- "headline": 3-6 punchy words shown on screen during the first 3 seconds so a scrolling
+  viewer instantly knows why to stay (e.g. "A MOON THAT SNOWS UPWARD"). Must be true.
+- "description": 1-2 sentences, and 3 relevant hashtags.
+Return JSON: {{"clips": [{{"title": "...", "headline": "...", "description": "...", "hashtags": ["#a","#b","#c"]}}]}}
 
 {json.dumps(texts, ensure_ascii=False, indent=1)}"""
     try:
@@ -191,6 +210,7 @@ Return JSON: {{"clips": [{{"title": "...", "description": "...", "hashtags": ["#
         c = clips[k] if k < len(clips) and isinstance(clips[k], dict) else {}
         out.append({
             "title": str(c.get("title") or f"{long_script['title'][:60]} (part {k + 1})"),
+            "headline": str(c.get("headline") or "")[:45],
             "description": str(c.get("description") or long_script.get("description", "")),
             "hashtags": c.get("hashtags") or long_script.get("hashtags", []),
             "tags": long_script.get("tags", []),

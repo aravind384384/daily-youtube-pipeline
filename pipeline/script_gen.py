@@ -141,15 +141,25 @@ def write_script(kind, niche, topic):
     slo, shi = fmt["segments"]
     if kind == "short":
         style = (
-            "Open with a hook in the first sentence that creates curiosity (no 'Hey guys', "
-            "no 'In this video'). Short punchy sentences. End with a satisfying payoff "
-            "or a question that invites comments. No calls to subscribe."
+            "RETENTION RULES FOR SHORTS: The FIRST sentence is the hook, max 12 words, "
+            "spoken in under 3 seconds: start straight with the most surprising part "
+            "(a shocking fact, a bold claim you then prove, or a 'this X can do Y' line). "
+            "Never start with 'Did you know', 'Hey guys', 'In this video' or a slow setup. "
+            "Every 2-3 sentences add a new surprise so viewers keep watching. Short, "
+            "punchy sentences. LOOP ENDING: the last sentence must flow naturally back into "
+            "the first sentence, so that when the Short replays it sounds continuous "
+            "(e.g. ending '...and that is exactly why' when the video starts 'this bird "
+            "can vanish in plain sight'). No calls to subscribe, no outro."
         )
     else:
         style = (
-            "Structure: a strong hook in the first 15 seconds, a brief promise of what the "
-            "viewer will learn, then 4-6 clear chapters that build on each other, with "
-            "concrete examples, numbers and analogies, and a memorable conclusion. "
+            "Structure: open with the single most surprising moment or question of the "
+            "story in the first 2 sentences (no greeting, no 'in this video'), then a "
+            "one-sentence promise of what the viewer will find out, then 5-7 chapters that "
+            "each end with a reason to keep watching (an open question answered in the next "
+            "chapter), with concrete examples, numbers and analogies, and a memorable "
+            "conclusion. Put a 'chapter' field (2-5 word chapter name) on the FIRST segment "
+            "of each chapter; the first segment's chapter is 'Intro'. "
             "Conversational, warm, documentary tone. Mention a call to subscribe only "
             "once, near the end, in one short sentence."
         )
@@ -167,15 +177,40 @@ Rules:
 
 Return JSON exactly like:
 {{
-  "title": "catchy but honest title, max 70 characters, no clickbait lies",
-  "description": "2-3 sentence YouTube description",
-  "tags": ["8-12 relevant tags"],
+  "title": "working title",
+  "description": "2-3 sentences. The first sentence must contain the main search words people would type to find this (e.g. the species or object name).",
+  "tags": ["10-15 search phrases people actually type, from specific to broad"],
   "hashtags": ["#3", "#relevant", "#hashtags"],
   "thumbnail_text": "2-4 punchy words",
+  "headline": "3-6 punchy, true words shown on screen in the first 3 seconds of a Short (e.g. A FROG THAT FREEZES SOLID)",
   "segments": [{{"text": "narration...", "visuals": ["exact subject", "close match", "broad scene"], "specific": true}}]
 }}"""
     script = llm.ask(prompt)
-    return fact_check(script, niche)
+    script = fact_check(script, niche)
+    script["title"] = best_title(script, kind) or script.get("title", "")
+    return script
+
+
+def best_title(script, kind):
+    """Write several honest, clickable titles and keep the strongest one."""
+    limit = 50 if kind == "short" else 65
+    text = " ".join(s.get("text", "") for s in script.get("segments", []))[:3000]
+    prompt = f"""Write 6 YouTube titles for this {'Short' if kind == 'short' else 'video'}, then pick the best.
+Rules: max {limit} characters; put the key subject (species/object name) near the start;
+create a curiosity gap or show a surprising number/contrast; must be 100% true to the
+script (no promise the video doesn't deliver, no ALL CAPS, max one '?' or '!');
+plain words a 12-year-old understands.
+Script: {text}
+Return JSON: {{"titles": ["..."], "best": 0}}"""
+    try:
+        r = llm.ask(prompt)
+        titles = [t for t in r.get("titles", []) if isinstance(t, str) and 10 < len(t) <= limit + 10]
+        if titles:
+            i = r.get("best", 0)
+            return titles[i] if isinstance(i, int) and 0 <= i < len(titles) else titles[0]
+    except Exception as e:  # noqa: BLE001
+        print(f"[script] title step failed, keeping the draft title: {e}")
+    return None
 
 
 def extend(script, niche, extra_words):
@@ -202,14 +237,14 @@ def fact_check(script, niche):
 Check every claim in this video script. Fix anything wrong, exaggerated or unverifiable
 by rewriting that sentence to be accurate (keep the same tone and roughly the same length).
 Speculative ideas must be clearly framed as ideas. Also fix any spelling or grammar mistakes in the title,
-description and narration, and make sure the title only promises what the video shows. Keep the JSON structure identical
-and keep each segment's 'visuals' and 'specific'. Return only the corrected JSON.
+headline, description and narration, and make sure the title and headline only promise what the video shows. Keep the JSON structure identical
+and keep each segment's 'visuals', 'specific' and 'chapter'. Return only the corrected JSON.
 
 {json.dumps(script, ensure_ascii=False)}"""
     try:
         checked = llm.ask(prompt)
         if checked.get("segments") and len(checked["segments"]) >= len(script["segments"]) // 2:
-            return checked
+            return {**script, **checked}   # keep any field the checker dropped
     except Exception as e:  # noqa: BLE001
         print(f"[script] fact-check pass failed, keeping draft: {e}")
     return script
@@ -226,10 +261,12 @@ def validate(script):
             vis = [vis]
         s["visuals"] = [str(v).strip() for v in vis if str(v).strip()][:4]
         s["specific"] = bool(s.get("specific", False))
+        s["chapter"] = str(s.get("chapter") or "").strip()[:40]
     script["segments"] = segs
     script["title"] = str(script.get("title", "Untitled"))[:95]
     script.setdefault("description", "")
     script.setdefault("tags", [])
     script.setdefault("hashtags", [])
     script.setdefault("thumbnail_text", script["title"][:30])
+    script["headline"] = str(script.get("headline") or "").strip()[:45]
     return script

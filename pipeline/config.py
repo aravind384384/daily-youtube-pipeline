@@ -83,6 +83,10 @@ NEW_SHORTS = int(env("NEW_SHORTS", "2"))
 SHORT_MIN_SECONDS = float(env("SHORT_MIN_SECONDS", "45"))
 DAILY_QUOTA = int(env("YT_DAILY_QUOTA", "10000"))
 UPLOAD_PRIVACY = env("UPLOAD_PRIVACY", "public")         # public | unlisted | private
+# Videos are uploaded right after they are made, but go public at these times (UTC),
+# one per slot, so they reach US + UK evenings and India nights instead of all at once.
+# 14:30 UTC = 8 PM India / 2:30 PM UK / 9:30 AM New York. Set to "off" to publish at once.
+PUBLISH_TIMES = env("PUBLISH_TIMES", "14:30,16:00,17:30,19:00,21:00,23:00")
 CATEGORY_ID = env("YT_CATEGORY_ID", "28")                # 28 = Science & Technology
 DECLARE_SYNTHETIC = env("DECLARE_SYNTHETIC_MEDIA", "false").lower() == "true"
 MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"

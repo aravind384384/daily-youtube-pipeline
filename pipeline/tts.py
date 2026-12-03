@@ -208,6 +208,7 @@ def narrate(segments, workdir, voice=None):
         timeline.append({
             "start": t, "end": t + dur, "text": seg["text"], "visuals": seg.get("visuals", []),
             "specific": seg.get("specific", False),
+            "chapter": seg.get("chapter", ""),
             "words": [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words],
         })
         parts.append(mp3)

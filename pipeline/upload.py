@@ -1,5 +1,7 @@
 """Uploads to YouTube with the official YouTube Data API (free quota: 10,000 units/day;
 one upload costs about 1,600, so 2 videos a day fits easily)."""
+import datetime as dt
+
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
@@ -17,6 +19,37 @@ COST_UPLOAD, COST_THUMB, COST_CAPTIONS = 1600, 50, 400
 
 def can_upload():
     return used_units + COST_UPLOAD <= config.DAILY_QUOTA
+
+
+_used_slots = set()
+
+
+def next_publish_time(now=None):
+    """The next free publish slot (UTC) at least 20 minutes away, or None = publish now."""
+    if config.PUBLISH_TIMES.lower() in ("off", "none", "no", "") or config.UPLOAD_PRIVACY != "public":
+        return None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    slots = []
+    for t in config.PUBLISH_TIMES.split(","):
+        try:
+            hh, mm = (int(x) for x in t.strip().split(":"))
+        except ValueError:
+            continue
+        for day in (0, 1):   # a slot after midnight UTC belongs to the next day
+            when = (now + dt.timedelta(days=day)).replace(hour=hh, minute=mm, second=0,
+                                                          microsecond=0)
+            if when - now >= dt.timedelta(minutes=20) and when - now <= dt.timedelta(hours=14):
+                slots.append(when)
+                break
+    for when in sorted(slots):
+        if when not in _used_slots:
+            _used_slots.add(when)
+            return when
+    if _used_slots:   # more videos than slots: space the rest 75 minutes apart
+        when = max(_used_slots) + dt.timedelta(minutes=75)
+        _used_slots.add(when)
+        return when
+    return None
 
 
 def ready():
@@ -41,6 +74,7 @@ def upload(video_path, meta, thumbnail=None, srt=None):
         return None
     yt = _client()
     used_units += COST_UPLOAD
+    when = next_publish_time()
     body = {
         "snippet": {
             "title": meta["title"][:100],
@@ -56,6 +90,11 @@ def upload(video_path, meta, thumbnail=None, srt=None):
             "containsSyntheticMedia": config.DECLARE_SYNTHETIC,
         },
     }
+    if when:
+        # YouTube's way of scheduling: upload as private with a publish time.
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = when.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        print(f"[upload] scheduled to go public at {when:%H:%M} UTC")
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024,
                             resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
