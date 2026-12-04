@@ -46,12 +46,3 @@ jobs:
           name: oneoff-video
           path: out/
           retention-days: 14
-      - name: Save the finished files on this branch
-        run: |
-          mkdir -p oneoff/output && cp out/* oneoff/output/
-          git config user.name "video-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -- data || true
-          git add oneoff/output
-          git commit -m "One-off video output [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
