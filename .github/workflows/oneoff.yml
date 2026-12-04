@@ -1,0 +1,56 @@
+name: One-off video (review only, never uploads)
+
+# Runs only on this branch, when the one-off script changes. Does not touch the
+# daily run, its history or YouTube.
+on:
+  push:
+    branches: [claude/project-thread-f69l7c]
+    paths: [oneoff/*.json, .github/workflows/oneoff.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oneoff-video
+  cancel-in-progress: true
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Make the video (no upload)
+        env:
+          PYTHONUNBUFFERED: "1"
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          KOKORO_VOICES: ${{ vars.KOKORO_VOICES }}
+          LONG_MIN_SECONDS: "150"
+        run: python -m pipeline.main --kind long --niche earth --no-upload --script-file oneoff/sahara-feeds-amazon.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oneoff-video
+          path: out/
+          retention-days: 14
+      - name: Save the finished files on this branch
+        run: |
+          mkdir -p oneoff/output && cp out/* oneoff/output/
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add oneoff/output
+          git commit -m "One-off video output [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

@@ -1,0 +1,216 @@
+{
+ "title": "How the Sahara Desert Feeds the Amazon Rainforest",
+ "thumbnail_text": "DESERT FEEDS JUNGLE",
+ "description": "The world's largest rainforest gets part of its fertilizer from the world's largest hot desert. NASA's CALIPSO satellite measured how much African dust crosses the Atlantic, and the phosphorus inside it may roughly balance what the Amazon loses to rain each year. Here is where that dust comes from, and why scientists now think the famous source in Chad may not be the main one.",
+ "tags": [
+  "amazon rainforest",
+  "sahara dust",
+  "nasa calipso",
+  "phosphorus",
+  "bodele depression",
+  "earth science",
+  "nature documentary",
+  "lake mega chad"
+ ],
+ "hashtags": [
+  "#earthscience",
+  "#amazon",
+  "#sahara"
+ ],
+ "pinned_question": "Which surprised you more: the dead lake in Chad, or the laser satellite that measured the dust?",
+ "sources": [
+  {
+   "source": "NASA: NASA Satellite Reveals How Much Saharan Dust Feeds Amazon's Plants (2015)",
+   "url": "https://www.nasa.gov/science-research/earth-science/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/"
+  },
+  {
+   "source": "Yu et al. 2015, Geophysical Research Letters (CALIPSO dust and phosphorus estimate)",
+   "url": "https://doi.org/10.1002/2015GL063040"
+  },
+  {
+   "source": "NASA Scientific Visualization Studio: Satellite Tracks Saharan Dust to Amazon in 3-D",
+   "url": "https://svs.gsfc.nasa.gov/11775"
+  },
+  {
+   "source": "NASA Earth Observatory: Another Dusty Day in Chad (Bodélé Depression, Lake Mega-Chad, diatoms)",
+   "url": "https://science.nasa.gov/earth/earth-observatory/another-dusty-day-in-chad-147816/"
+  },
+  {
+   "source": "Yu et al. 2020, Geophysical Research Letters: Disproving the Bodélé Depression as the Primary Source of Dust Fertilizing the Amazon",
+   "url": "https://doi.org/10.1029/2020GL088020"
+  }
+ ],
+ "segments": [
+  {
+   "chapter": "A desert feeding a forest",
+   "text": "The greenest place on Earth is being fed by a desert. Every year, millions of tonnes of dust blow out of the Sahara, cross the Atlantic Ocean, and fall on the Amazon rainforest.",
+   "visuals": [
+    "amazon rainforest aerial",
+    "sahara desert dust storm",
+    "sand dunes wind"
+   ]
+  },
+  {
+   "text": "That sounds backwards. The Amazon is wet and packed with life. Why would it need a desert?",
+   "visuals": [
+    "rainforest canopy",
+    "jungle river",
+    "tropical forest"
+   ]
+  },
+  {
+   "chapter": "Why the Amazon is hungry",
+   "text": "The answer is in the soil. Much of the Amazon grows on very old ground, and millions of years of warm rain have washed many nutrients away.",
+   "visuals": [
+    "rainforest floor",
+    "tropical rain",
+    "rain on leaves"
+   ]
+  },
+  {
+   "text": "One nutrient matters most here: phosphorus. Plants need it to build DNA and to move energy inside their cells.",
+   "visuals": [
+    "green leaves close up",
+    "plant growing",
+    "leaf veins"
+   ]
+  },
+  {
+   "text": "And every year, rain and floods carry some of that phosphorus out to sea. The forest has a slow leak.",
+   "visuals": [
+    "amazon river",
+    "flooded forest",
+    "river aerial"
+   ]
+  },
+  {
+   "chapter": "Measured from space",
+   "text": "To see what refills it, NASA scientists used a satellite called CALIPSO, which fires laser pulses through the air and maps dust in three dimensions.",
+   "visuals": [
+    "CALIPSO satellite",
+    "satellite orbit earth",
+    "earth from space"
+   ],
+   "specific": true
+  },
+  {
+   "text": "From seven years of data, a team led by Hongbin Yu estimated that about one hundred and eighty-two million tonnes of dust leave the Sahara's western edge each year.",
+   "visuals": [
+    "Saharan dust plume Atlantic",
+    "dust storm satellite",
+    "west africa coast from space"
+   ],
+   "specific": true
+  },
+  {
+   "text": "Much of it falls into the ocean. Their best estimate is that around twenty-eight million tonnes settle over the Amazon basin, though the real figure could be much lower or higher.",
+   "visuals": [
+    "atlantic ocean from space",
+    "clouds over ocean",
+    "amazon from space"
+   ]
+  },
+  {
+   "text": "Inside that dust is about twenty-two thousand tonnes of phosphorus a year. That is roughly what the forest loses to rain and flooding.",
+   "visuals": [
+    "amazon rainforest aerial",
+    "rainforest mist",
+    "jungle trees"
+   ]
+  },
+  {
+   "text": "In other words, the desert may be quietly patching the rainforest's leak, year after year.",
+   "visuals": [
+    "sahara desert",
+    "rainforest sunrise",
+    "desert sunset"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "chapter": "A dead lake in Chad",
+   "text": "So where does dust like that come from? One famous source is the Bodélé Depression in Chad, one of the dustiest spots on the planet.",
+   "visuals": [
+    "Bodele Depression",
+    "Chad desert",
+    "dust storm Chad"
+   ],
+   "specific": true
+  },
+  {
+   "text": "About seven thousand years ago, this spot lay under Lake Mega-Chad, which covered more area than all of North America's Great Lakes combined.",
+   "visuals": [
+    "Lake Chad",
+    "lake aerial",
+    "great lakes from space"
+   ]
+  },
+  {
+   "text": "The lake held diatoms, microscopic algae with glassy, phosphorus-rich shells. As the Sahara dried, the lake vanished, leaving their remains as a pale, powdery lakebed.",
+   "visuals": [
+    "diatoms microscope",
+    "diatom",
+    "dry lake bed"
+   ],
+   "specific": true
+  },
+  {
+   "text": "Winds squeeze through a gap between the Tibesti and Ennedi mountains and race across it. By one estimate, dust storms rise there about one hundred days a year.",
+   "visuals": [
+    "desert wind sand",
+    "Tibesti mountains",
+    "dust storm desert"
+   ]
+  },
+  {
+   "chapter": "The twist",
+   "text": "For years, this dead lake was called the Amazon's main fertilizer. But a 2020 study in Geophysical Research Letters challenged that.",
+   "visuals": [
+    "scientist satellite data",
+    "earth from space africa",
+    "Bodele Depression"
+   ]
+  },
+  {
+   "text": "Its models suggest much of the Bodélé dust falls out over Africa or is washed out by rain before crossing the ocean. The authors pointed instead to El Djouf, a desert region far to the west.",
+   "visuals": [
+    "Mauritania desert",
+    "Sahara dunes aerial",
+    "rain clouds"
+   ]
+  },
+  {
+   "text": "So which desert sends what is still being worked out. But African dust does reach the Amazon, and it carries phosphorus with it.",
+   "visuals": [
+    "Saharan dust plume Atlantic",
+    "amazon rainforest aerial",
+    "earth from space"
+   ]
+  },
+  {
+   "chapter": "A fragile delivery",
+   "text": "The delivery isn't steady, either. In those seven years, the dust crossing the ocean swung by eighty-six percent between the dustiest year and the calmest.",
+   "visuals": [
+    "dust haze sky",
+    "ocean horizon",
+    "desert storm"
+   ]
+  },
+  {
+   "text": "It seemed tied to rain in the Sahel, just south of the Sahara. A wetter year there tended to mean less dust the next year, and nobody is sure why.",
+   "visuals": [
+    "Sahel savanna",
+    "african savanna rain",
+    "dry grassland"
+   ]
+  },
+  {
+   "text": "So the health of the world's largest rainforest may depend, in part, on the weather in a dry land on another continent, carried across an ocean by the wind.",
+   "visuals": [
+    "amazon rainforest aerial",
+    "earth from space clouds",
+    "wind over sand"
+   ]
+  }
+ ]
+}
