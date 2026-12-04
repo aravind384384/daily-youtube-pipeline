@@ -81,6 +81,7 @@ CLIPS_PER_LONG = int(env("CLIPS_PER_LONG", "2"))
 NEW_SHORTS = int(env("NEW_SHORTS", "3"))
 # YouTube gives 10,000 API units a day; one upload costs 1,600, a thumbnail 50.
 SHORT_MIN_SECONDS = float(env("SHORT_MIN_SECONDS", "45"))
+LONG_MIN_SECONDS = float(env("LONG_MIN_SECONDS", "360"))   # 6 minutes
 DAILY_QUOTA = int(env("YT_DAILY_QUOTA", "10000"))
 UPLOAD_PRIVACY = env("UPLOAD_PRIVACY", "public")         # public | unlisted | private
 # Videos are uploaded right after they are made, but go public at these times (UTC),
@@ -96,7 +97,7 @@ FORMATS = {
     # Short: 50-60 s. Long: 6-8 min. One new shot every 2-3 s (Short) / 3-5 s (long).
     "short": dict(w=1080, h=1920, words=(130, 150), shot=(2.0, 3.0),
                   segments=(6, 9), caption="big"),
-    "long": dict(w=1920, h=1080, words=(900, 1200), shot=(3.0, 5.0),
+    "long": dict(w=1920, h=1080, words=(1100, 1350), shot=(3.0, 5.0),
                  segments=(20, 30), caption="bottom"),
 }
 

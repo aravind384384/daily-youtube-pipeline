@@ -305,7 +305,8 @@ def verify_sources(sources):
             r = requests.get(url, timeout=15, allow_redirects=True, stream=True,
                              headers={"User-Agent": "Mozilla/5.0 (source check)"})
             r.close()
-            if r.status_code < 400:
+            # 401/403/429: the site blocks robots but the page is there. 404 = made up.
+            if r.status_code < 400 or r.status_code in (401, 403, 429):
                 ok.append({"claim": str(src.get("claim", ""))[:200],
                            "source": str(src.get("source", ""))[:120], "url": r.url})
             else:
@@ -339,8 +340,8 @@ Return JSON: {{"titles": ["..."], "best": 0}}"""
 
 
 def extend(script, niche, extra_words):
-    """Make a too-short Short longer by about extra_words, keeping it accurate."""
-    prompt = f"""This YouTube Short script is too short. Add about {extra_words} more words of
+    """Make a too-short script longer by about extra_words, keeping it accurate."""
+    prompt = f"""This YouTube video script is too short. Add about {extra_words} more words of
 genuinely interesting, accurate detail (not filler, not repetition) so it flows naturally,
 keeping the hook at the start and the payoff at the end. You may add new segments or
 lengthen existing ones. Keep the same JSON structure, including each segment's

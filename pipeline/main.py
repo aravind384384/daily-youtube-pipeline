@@ -148,9 +148,10 @@ def make_video(kind, niche, history, do_upload, script_file=None, topic=None,
     narration, audio_len, timeline, voice = tts.narrate(script["segments"], work / "audio")
     print(f"[{kind}] narration {audio_len:.1f}s, voice {voice}")
     tries = 0
-    while kind == "short" and audio_len < config.SHORT_MIN_SECONDS and tries < 2:
+    min_len = config.SHORT_MIN_SECONDS if kind == "short" else config.LONG_MIN_SECONDS
+    while audio_len < min_len and tries < 2:
         tries += 1
-        missing = config.SHORT_MIN_SECONDS - audio_len
+        missing = min_len - audio_len
         print(f"[{kind}] too short ({audio_len:.0f}s), adding about {missing + 5:.0f}s of script")
         script = script_gen.validate(script_gen.extend(script, niche, int((missing + 6) * 2.7)))
         (work / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
