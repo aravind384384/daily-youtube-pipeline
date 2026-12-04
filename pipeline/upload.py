@@ -126,3 +126,11 @@ def upload(video_path, meta, thumbnail=None, srt=None):
         except Exception as e:  # noqa: BLE001
             print(f"[upload] captions skipped: {e}")
     return vid
+
+
+def set_thumbnail(video_id, thumbnail):
+    """Add a thumbnail to a video that is already on YouTube (50 units)."""
+    global used_units
+    used_units += COST_THUMB
+    _client().thumbnails().set(videoId=video_id,
+                               media_body=MediaFileUpload(str(thumbnail))).execute()
