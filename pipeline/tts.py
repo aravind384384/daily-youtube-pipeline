@@ -208,22 +208,31 @@ def narrate(segments, workdir, voice=None):
         timeline.append({
             "start": t, "end": t + dur, "text": seg["text"], "visuals": seg.get("visuals", []),
             "specific": seg.get("specific", False),
-            "chapter": seg.get("chapter", ""),
+            "chapter": seg.get("chapter", ""), "clip": seg.get("clip", 0),
+            "pause_after": seg.get("pause_after", 0),
             "words": [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words],
         })
         parts.append(mp3)
-        t += dur + GAP
+        t += dur + GAP + float(seg.get("pause_after") or 0)
 
     # Join all parts with short pauses into one wav.
     listfile = workdir / "audio_list.txt"
-    silence = workdir / "gap.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-         "anullsrc=r=24000:cl=mono", "-t", str(GAP), str(silence)])
+    silences = {}
+
+    def silence(sec):
+        """A silent wav of `sec` seconds (made once per length)."""
+        key = round(sec, 2)
+        if key not in silences:
+            silences[key] = workdir / f"gap{int(key * 100)}.wav"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                 "anullsrc=r=24000:cl=mono", "-t", str(key), str(silences[key])])
+        return silences[key]
+
     wavs = []
-    for p in parts:
+    for p, seg in zip(parts, segments):
         w = p.with_name(p.stem + "_n.wav")
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-ar", "24000", "-ac", "1", str(w)])
-        wavs += [w, silence]
+        wavs += [w, silence(GAP + float(seg.get("pause_after") or 0))]
     listfile.write_text("".join(f"file '{w.name}'\n" for w in wavs))
     out = workdir / "narration.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",

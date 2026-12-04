@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "Which videos to make (daily = 1 long + 3 clips from it + 2 new Shorts)"
+        description: "Which videos to make (daily = 1 long + 2 Shorts re-edited from it + 3 new related Shorts)"
         type: choice
         options: [daily, both, short, long]
         default: daily

@@ -76,9 +76,9 @@ NICHES = [n.strip().lower() for n in env("NICHES", "").split(",") if n.strip()] 
 TOPIC_IDEAS = [(n, i) if n in NICHES or n == "any" else ("any", f"{n}: {i}")
                for n, i in TOPIC_IDEAS]
 
-# ---- daily plan: 1 long video, its best moments as Shorts, plus brand-new Shorts ----
-CLIPS_PER_LONG = int(env("CLIPS_PER_LONG", "3"))
-NEW_SHORTS = int(env("NEW_SHORTS", "2"))
+# ---- daily batch: 1 long video, 2 Shorts re-edited from it, 3 related new Shorts ----
+CLIPS_PER_LONG = int(env("CLIPS_PER_LONG", "2"))
+NEW_SHORTS = int(env("NEW_SHORTS", "3"))
 # YouTube gives 10,000 API units a day; one upload costs 1,600, a thumbnail 50.
 SHORT_MIN_SECONDS = float(env("SHORT_MIN_SECONDS", "45"))
 DAILY_QUOTA = int(env("YT_DAILY_QUOTA", "10000"))
@@ -93,10 +93,11 @@ MUSIC = env("BACKGROUND_MUSIC", "on").lower() != "off"
 
 # ---- formats ----
 FORMATS = {
-    "short": dict(w=1080, h=1920, words=(150, 180), shot=(2.2, 3.6),
+    # Short: 50-60 s. Long: 6-8 min. One new shot every 2-3 s (Short) / 3-5 s (long).
+    "short": dict(w=1080, h=1920, words=(130, 150), shot=(2.0, 3.0),
                   segments=(6, 9), caption="big"),
-    "long": dict(w=1920, h=1080, words=(1550, 1800), shot=(4.0, 6.5),
-                 segments=(28, 40), caption="bottom"),
+    "long": dict(w=1920, h=1080, words=(900, 1200), shot=(3.0, 5.0),
+                 segments=(20, 30), caption="bottom"),
 }
 
 FAKE = env("PIPELINE_FAKE", "0") == "1"   # offline test mode: no network needed

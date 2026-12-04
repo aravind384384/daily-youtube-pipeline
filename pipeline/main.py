@@ -1,6 +1,6 @@
 """Makes (and optionally uploads) today's videos.
 
-    python -m pipeline.main                        # daily: 1 long + 3 clips + 2 new Shorts
+    python -m pipeline.main                        # daily batch: 1 long + 2 clip Shorts + 3 new Shorts
     python -m pipeline.main --kind both            # a Short and a long video
     python -m pipeline.main --kind short --no-upload
     python -m pipeline.main --kind short --niche space --script-file my_script.json
@@ -61,10 +61,13 @@ def build_description(script, kind, niche, credits, voice, music_name, timeline=
         tags = "#Shorts " + tags
     credit_line = ", ".join(sorted(c for c in credits if c))[:600]
     chap = chapters(timeline or []) if kind == "long" else ""
-    question = ("\n\nWhich fact surprised you most? Tell us in the comments."
-                if kind == "long" else "")
+    q = script.get("pinned_question") or ("Which part surprised you most?" if kind == "long" else "")
+    question = f"\n\n{q} Tell us in the comments." if q else ""
+    srcs = [x for x in script.get("sources", []) if isinstance(x, dict) and x.get("url")]
+    sources = ("Sources:\n" + "\n".join(f"- {x.get('source') or x.get('claim', '')}: {x['url']}"
+                                         for x in srcs[:6]) + "\n\n") if srcs else ""
     return (
-        f"{script['description']}{question}\n\n{chap}{tags}\n\n"
+        f"{script['description']}{question}\n\n{chap}{sources}{tags}\n\n"
         f"---\nFootage and images: {credit_line or 'Pixabay / NASA / Wikimedia Commons'}. "
         "Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or "
         "public domain (NASA).\n"
@@ -99,6 +102,7 @@ def render_and_publish(kind, niche, script, narration, audio_len, timeline, voic
         "description": (extra_desc + build_description(script, kind, niche, finder.credits,
                                                        voice, music_name, timeline)),
         "tags": script.get("tags", []),
+        "pinned_comment": script.get("pinned_question", ""),
     }
     final.with_suffix(".json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     # Keep every script in the repo so any video can be checked later.
@@ -116,25 +120,27 @@ def render_and_publish(kind, niche, script, narration, audio_len, timeline, voic
         else:
             video_id = upload.upload(final, meta, thumbnail=thumb, srt=srt if kind == "long" else None)
     history.append({"date": day, "kind": label, "niche": niche, "title": script["title"],
-                    "topic": topic or "", "video_id": video_id, "file": final.name})
+                    "topic": topic or "", "video_id": video_id, "file": final.name,
+                    "hook": script.get("hook_type", ""), "links_to": script.get("links_to", "")})
     save_history(history)
     return final, video_id
 
 
-def make_video(kind, niche, history, do_upload, script_file=None):
+def make_video(kind, niche, history, do_upload, script_file=None, topic=None,
+               hook_type=None, extra_desc=""):
     """Write, voice, edit and upload one new video. Returns a context dict."""
     day = dt.date.today().isoformat()
     work = config.WORK / f"{day}-{kind}-{niche}-{random.randint(1000, 9999)}"
     work.mkdir(parents=True)
     config.OUT.mkdir(parents=True, exist_ok=True)
 
-    topic = None
     if script_file:
         script = json.loads(open(script_file).read())
     else:
-        topic = script_gen.pick_topic(kind, niche, history)
-        print(f"[{kind}] niche={niche} topic={topic.get('topic')}")
-        script = script_gen.write_script(kind, niche, topic)
+        topic = topic or script_gen.pick_topic(kind, niche, history)
+        print(f"[{kind}] niche={niche} topic={topic.get('topic')} hook={hook_type or '-'}")
+        print(f"[{kind}] original angle: {topic.get('original_angle', '')}")
+        script = script_gen.write_script(kind, niche, topic, hook_type=hook_type)
     script = script_gen.validate(script)
     (work / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
     print(f"[{kind}] title: {script['title']}")
@@ -156,7 +162,7 @@ def make_video(kind, niche, history, do_upload, script_file=None):
     if kind == "short" and audio_len > 178:
         raise RuntimeError("Short is longer than 3 minutes; script too long")
     final, vid = render_and_publish(kind, niche, script, narration, audio_len, timeline, voice,
-                                    work, history, do_upload,
+                                    work, history, do_upload, extra_desc=extra_desc,
                                     topic=(topic or {}).get("topic"))
     return {"script": script, "narration": narration, "timeline": timeline, "voice": voice,
             "niche": niche, "video_id": vid, "work": work}
@@ -187,64 +193,92 @@ def pick_clip_windows(timeline, count, lo=None, hi=59.0):
     return sorted(chosen)
 
 
-def clip_metadata(long_script, texts):
-    prompt = f"""These are {len(texts)} excerpts from a longer YouTube video titled
-"{long_script['title']}". Each excerpt will be posted as its own YouTube Short.
-For each one write:
-- "title": a catchy but 100% honest Short title, max 50 characters. Put the key subject
-  (animal, planet, place) in the first 3 words and create curiosity, e.g. "This Moon Has
-  Geysers Taller Than Everest". No ALL CAPS words, no fake claims, at most one ? or !.
-- "headline": 3-6 punchy words shown on screen during the first 3 seconds so a scrolling
-  viewer instantly knows why to stay (e.g. "A MOON THAT SNOWS UPWARD"). Must be true.
-- "description": 1-2 sentences, and 3 relevant hashtags.
-Return JSON: {{"clips": [{{"title": "...", "headline": "...", "description": "...", "hashtags": ["#a","#b","#c"]}}]}}
+def clip_candidates(timeline, count):
+    """The passages the script marked as stand-alone moments ('clip' numbers),
+    falling back to evenly spread windows of whole segments."""
+    groups = {}
+    for k, seg in enumerate(timeline):
+        if seg.get("clip"):
+            groups.setdefault(seg["clip"], []).append(k)
+    found = []
+    for ks in groups.values():
+        i, j = min(ks), max(ks)
+        # Too short once re-voiced? Take in the next segment(s) too.
+        while timeline[j]["end"] - timeline[i]["start"] < 34 and j + 1 < len(timeline):
+            j += 1
+        dur = timeline[j]["end"] - timeline[i]["start"]
+        if 25 <= dur <= 60 and all(j < f[0] or i > f[1] for f in found):
+            found.append((i, j, dur))
+    if len(found) < count:
+        extra = pick_clip_windows(timeline, count, lo=32, hi=50)
+        found += [w for w in extra if all(w[1] < f[0] or w[0] > f[1] for f in found)]
+    if len(found) <= count:
+        return sorted(found)[:count]
+    step = len(found) / count    # spread across the video
+    return sorted(sorted(found)[int(k * step)] for k in range(count))
+
+
+def rewrite_clip(long_script, texts):
+    """Turn a passage of the long video into a stand-alone Short script."""
+    prompt = f"""This passage comes from a longer YouTube video titled "{long_script['title']}".
+It will become its own YouTube Short (40-58 seconds, 110-145 words in total).
+Re-edit it so it stands alone:
+- "hook": a NEW 1-2 line opening (max 20 words) so it makes sense with no context.
+- "texts": the passage's {len(texts)} parts, in order, with any line that depends on
+  earlier parts of the long video trimmed or rewritten. Keep facts exactly as they are.
+- "end_line": one curiosity line pointing to the full video on this channel, e.g.
+  "The full story of how it got there is in our full video." Never ask to subscribe.
+- "title": honest, max 50 characters, key subject in the first 3 words, no ALL CAPS.
+- "headline": 3-6 true, punchy words shown on screen in the first 2 seconds.
+- "description": 1-2 sentences, and 3 relevant "hashtags".
+Never use: {", ".join(script_gen.BANNED_PHRASES)}.
+Return JSON: {{"hook": "...", "texts": ["..."], "end_line": "...", "title": "...", "headline": "...", "description": "...", "hashtags": ["#a"]}}
 
 {json.dumps(texts, ensure_ascii=False, indent=1)}"""
-    try:
-        clips = llm.ask(prompt).get("clips", [])
-    except Exception as e:  # noqa: BLE001
-        print(f"[clips] title writing failed, using simple titles: {e}")
-        clips = []
-    out = []
-    for k, t in enumerate(texts):
-        c = clips[k] if k < len(clips) and isinstance(clips[k], dict) else {}
-        out.append({
-            "title": str(c.get("title") or f"{long_script['title'][:60]} (part {k + 1})"),
-            "headline": str(c.get("headline") or "")[:45],
-            "description": str(c.get("description") or long_script.get("description", "")),
-            "hashtags": c.get("hashtags") or long_script.get("hashtags", []),
-            "tags": long_script.get("tags", []),
-            "thumbnail_text": "",
-        })
-    return out
+    r = llm.ask(prompt)
+    if not isinstance(r.get("texts"), list) or len(r["texts"]) != len(texts):
+        r["texts"] = texts
+    return r
 
 
 def make_clips(ctx, count, history, do_upload):
+    """2 Shorts re-edited from the long video: new hook, stand-alone lines, closing
+    line pointing to the full video. Re-voiced with the same voice."""
     timeline = ctx["timeline"]
-    windows = pick_clip_windows(timeline, count)
+    windows = clip_candidates(timeline, count)
     if not windows:
         print("[clips] no suitable moments found")
         return 0
-    texts = [" ".join(timeline[k]["text"] for k in range(i, j + 1)) for i, j, _ in windows]
-    metas = clip_metadata(ctx["script"], texts)
-    link = (f"Watch the full video: https://youtu.be/{ctx['video_id']}\n\n"
-            if ctx.get("video_id") else "")
+    link = full_video_link(ctx)
     made = 0
-    for n, ((i, j, dur), meta) in enumerate(zip(windows, metas), 1):
+    for n, (i, j, dur) in enumerate(windows, 1):
         label = f"clip{n}"
         try:
+            src = timeline[i:j + 1]
+            r = rewrite_clip(ctx["script"], [x["text"] for x in src])
+            segs = [{"text": r.get("hook") or "", "visuals": src[0]["visuals"],
+                     "specific": src[0].get("specific", False)}]
+            segs += [{"text": t, "visuals": x["visuals"], "specific": x.get("specific", False),
+                      "pause_after": x.get("pause_after", 0)} for t, x in zip(r["texts"], src)]
+            segs.append({"text": r.get("end_line") or "The full story is in our full video.",
+                         "visuals": src[-1]["visuals"], "specific": src[-1].get("specific", False)})
+            script = script_gen.remove_banned(script_gen.validate({
+                "title": r.get("title") or ctx["script"]["title"][:50],
+                "headline": r.get("headline") or "",
+                "description": r.get("description") or ctx["script"].get("description", ""),
+                "hashtags": r.get("hashtags") or ctx["script"].get("hashtags", []),
+                "tags": ctx["script"].get("tags", []),
+                "sources": ctx["script"].get("sources", []),
+                "pinned_question": ctx["script"].get("pinned_question", ""),
+                "segments": segs}))
+            script["hook_type"], script["links_to"] = "clip: new hook", "long video"
             work = ctx["work"] / label
-            work.mkdir(parents=True, exist_ok=True)
-            start, end = timeline[i]["start"], timeline[j]["end"]
-            audio = work / "narration.wav"
-            run_ffmpeg_cut(ctx["narration"], start, end - start, audio)
-            sub = []
-            for seg in timeline[i:j + 1]:
-                sub.append({**seg, "start": seg["start"] - start, "end": seg["end"] - start,
-                            "words": [{**w, "start": w["start"] - start, "end": w["end"] - start}
-                                      for w in seg["words"]]})
-            print(f"[{label}] {dur:.0f}s from the long video: {meta['title']}")
-            render_and_publish("short", ctx["niche"], meta, audio, end - start, sub, ctx["voice"],
+            narration, audio_len, sub, voice = tts.narrate(script["segments"], work / "audio",
+                                                          voice=ctx["voice"])
+            if audio_len < config.SHORT_MIN_SECONDS - 5 or audio_len > 90:
+                raise RuntimeError(f"re-edited clip is {audio_len:.0f}s, outside 40-90s")
+            print(f"[{label}] {audio_len:.0f}s re-edited from the long video: {script['title']}")
+            render_and_publish("short", ctx["niche"], script, narration, audio_len, sub, voice,
                                work, history, do_upload, extra_desc=link, label=label)
             made += 1
         except Exception:  # noqa: BLE001
@@ -253,10 +287,86 @@ def make_clips(ctx, count, history, do_upload):
     return made
 
 
+FULL_LINK_PLACEHOLDER = "{FULL_VIDEO_LINK}"
+
+
+def full_video_link(ctx):
+    if not ctx:
+        return ""
+    if ctx.get("video_id"):
+        return f"Watch the full video: https://youtu.be/{ctx['video_id']}\n\n"
+    # Not uploaded yet (review mode): filled in by the "Retry uploads" workflow.
+    return f"Watch the full video: {FULL_LINK_PLACEHOLDER}\n\n"
+
+
+def write_batch_summary(day, history):
+    """data/batches/<day>.md: one table to check that no two videos feel alike,
+    plus the questions to pin and sources to check (open it on GitHub)."""
+    rows = [h for h in history if h.get("date") == day]
+    if not rows:
+        return
+    lines = [f"# Batch {day}", "", "| Video | Type | Hook style | Title | Links to | YouTube |",
+             "|---|---|---|---|---|---|"]
+    for h in rows:
+        vid = f"https://youtu.be/{h['video_id']}" if h.get("video_id") else "not uploaded"
+        kind = "Long-form" if h["kind"] == "long" else ("Clip Short" if h["kind"].startswith("clip")
+                                                         else "Original Short")
+        lines.append(f"| {h['kind']} | {kind} | {h.get('hook', '')} | {h['title']} | "
+                     f"{h.get('links_to', '')} | {vid} |")
+    for f in sorted(config.OUT.glob(f"{day}-*.json")):
+        try:
+            meta = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        lines += ["", f"## {meta['title']}", "", f"Question to pin: {meta.get('pinned_comment', '')}",
+                  "", meta.get("description", "").split("---")[0].strip()]
+    out = config.DATA / "batches" / f"{day}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[:4 + len(rows)]))
+
+
 def run_ffmpeg_cut(src, start, dur, out):
     from .util import run
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}",
          "-i", str(src), "-ac", "1", "-ar", "24000", str(out)])
+
+
+def daily_batch(niche_arg, history, do_upload):
+    """1 long video, 2 Shorts re-edited from it, 3 new related Shorts that each use a
+    different hook type and point to the long video. Returns the number of failures."""
+    failures = 0
+    niche = niche_arg if niche_arg != "auto" else choose_niche("long", history)
+    ctx = None
+    try:
+        ctx = make_video("long", niche, history, do_upload)
+    except Exception:  # noqa: BLE001
+        failures += 1
+        print("[long] FAILED")
+        traceback.print_exc()
+    if ctx and config.CLIPS_PER_LONG > 0:
+        failures += config.CLIPS_PER_LONG - make_clips(ctx, config.CLIPS_PER_LONG, history, do_upload)
+
+    hooks = random.sample(list(script_gen.HOOK_TYPES), k=min(config.NEW_SHORTS, 5))
+    topics = (script_gen.related_topics(ctx["script"], niche, history, config.NEW_SHORTS)
+              if ctx else [])
+    link = full_video_link(ctx)
+    for k in range(config.NEW_SHORTS):
+        hook = hooks[k % len(hooks)]
+        topic = topics[k] if k < len(topics) else None
+        n = niche if topic else (niche_arg if niche_arg != "auto"
+                                 else choose_niche("short", history, [niche]))
+        try:
+            make_video("short", n, history, do_upload, topic=topic, hook_type=hook,
+                       extra_desc=link if topic else "")
+            if topic:
+                history[-1]["links_to"] = "long video"
+                save_history(history)
+        except Exception:  # noqa: BLE001
+            failures += 1
+            print(f"[short {k + 1}] FAILED")
+            traceback.print_exc()
+    return failures
 
 
 def main():
@@ -270,25 +380,22 @@ def main():
     do_upload = not args.no_upload
 
     history = load_history()
-    if args.kind == "daily":
-        plan = ["long"] + ["short"] * config.NEW_SHORTS
-    elif args.kind == "both":
-        plan = ["long", "short"]
-    else:
-        plan = [args.kind]
-
+    day = dt.date.today().isoformat()
     failures, taken = 0, []
-    for kind in plan:
-        niche = args.niche if args.niche != "auto" else choose_niche(kind, history, taken)
-        taken.append(niche)
-        try:
-            ctx = make_video(kind, niche, history, do_upload, args.script_file)
-            if kind == "long" and args.kind == "daily" and config.CLIPS_PER_LONG > 0:
-                make_clips(ctx, config.CLIPS_PER_LONG, history, do_upload)
-        except Exception:  # noqa: BLE001
-            failures += 1
-            print(f"[{kind}] FAILED")
-            traceback.print_exc()
+    if args.kind == "daily" and not args.script_file:
+        failures = daily_batch(args.niche, history, do_upload)
+    else:
+        plan = ["long", "short"] if args.kind == "both" else [args.kind]
+        for kind in plan:
+            niche = args.niche if args.niche != "auto" else choose_niche(kind, history, taken)
+            taken.append(niche)
+            try:
+                make_video(kind, niche, history, do_upload, args.script_file)
+            except Exception:  # noqa: BLE001
+                failures += 1
+                print(f"[{kind}] FAILED")
+                traceback.print_exc()
+    write_batch_summary(day, history)
     print(f"[done] YouTube API units used: {upload.used_units} of {config.DAILY_QUOTA}")
     sys.exit(1 if failures else 0)
 
