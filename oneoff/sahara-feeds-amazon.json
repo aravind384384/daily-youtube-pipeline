@@ -68,7 +68,7 @@
    ]
   },
   {
-   "text": "One nutrient matters most here: phosphorus. Plants need it to build DNA and to move energy inside their cells.",
+   "text": "One nutrient matters most here: phosphorus. Plants need it to build DNA and to move energy inside their cells. When it runs short, trees grow more slowly.",
    "visuals": [
     "green leaves close up",
     "plant growing",
@@ -191,25 +191,33 @@
    "chapter": "A fragile delivery",
    "text": "The delivery isn't steady, either. In those seven years, the dust crossing the ocean swung by eighty-six percent between the dustiest year and the calmest.",
    "visuals": [
-    "dust haze sky",
-    "ocean horizon",
-    "desert storm"
+    "Saharan dust haze",
+    "sand storm desert",
+    "hazy desert sky"
    ]
   },
   {
    "text": "It seemed tied to rain in the Sahel, just south of the Sahara. A wetter year there tended to mean less dust the next year, and nobody is sure why.",
    "visuals": [
-    "Sahel savanna",
-    "african savanna rain",
-    "dry grassland"
+    "Sahel",
+    "acacia savanna africa",
+    "rain clouds savanna"
    ]
   },
   {
    "text": "So the health of the world's largest rainforest may depend, in part, on the weather in a dry land on another continent, carried across an ocean by the wind.",
    "visuals": [
-    "amazon rainforest aerial",
-    "earth from space clouds",
-    "wind over sand"
+    "amazon river aerial",
+    "rainforest canopy drone",
+    "earth from space clouds"
+   ]
+  },
+  {
+   "text": "A dried-up lake, a laser in orbit, and a forest that needs a desert. Our planet is far more connected than it looks.",
+   "visuals": [
+    "earth from space",
+    "sahara desert",
+    "amazon rainforest"
    ]
   }
  ]
