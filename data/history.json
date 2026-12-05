@@ -266,5 +266,71 @@
   "file": "2026-12-04-short-epaulette-shark-survives-hours-out-of-water.mp4",
   "hook": "surprising number",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "long",
+  "niche": "dinosaurs",
+  "title": "Oviraptor: The dinosaur framed for 70 years",
+  "topic": "Oviraptor – the ‘egg thief’ that actually brooded soft‑shelled eggs",
+  "video_id": "ceqs7BH-114",
+  "file": "2026-12-05-long-oviraptor-the-dinosaur-framed-for-70-years.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "clip1",
+  "niche": "dinosaurs",
+  "title": "Oviraptor: The dinosaur blamed for egg theft",
+  "topic": "",
+  "video_id": "53eMCLtHKpE",
+  "file": "2026-12-05-clip1-oviraptor-the-dinosaur-blamed-for-egg-theft.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "clip2",
+  "niche": "dinosaurs",
+  "title": "Oviraptor dinosaur framed for 70 years",
+  "topic": "",
+  "video_id": "0cbxsLRy30E",
+  "file": "2026-12-05-clip2-oviraptor-dinosaur-framed-for-70-years.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Dinosaur eggs found while hunting early humans!",
+  "topic": "The Gobi Expedition was Hunting Humans, Not Dinosaurs",
+  "video_id": "Vz7sz9p4y9c",
+  "file": "2026-12-05-short-dinosaur-eggs-found-while-hunting-early-humans.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Dinosaur eggs were actually bright blue!",
+  "topic": "Oviraptorids Laid Blue-Green Eggs",
+  "video_id": "F-YWyDQ31qQ",
+  "file": "2026-12-05-short-dinosaur-eggs-were-actually-bright-blue.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-05",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Velociraptor buried mid-fight 75M years ago!",
+  "topic": "The Fighting Dinosaurs Preserved Mid-Combat",
+  "video_id": "f8-UJRVUvYo",
+  "file": "2026-12-05-short-velociraptor-buried-mid-fight-75m-years-ago.mp4",
+  "hook": "action scene",
+  "links_to": "long video"
  }
 ]
