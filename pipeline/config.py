@@ -97,7 +97,7 @@ FORMATS = {
     # Short: 50-60 s. Long: 6-8 min. One new shot every 2-3 s (Short) / 3-5 s (long).
     "short": dict(w=1080, h=1920, words=(130, 150), shot=(2.0, 3.0),
                   segments=(6, 9), caption="big"),
-    "long": dict(w=1920, h=1080, words=(1100, 1350), shot=(3.0, 5.0),
+    "long": dict(w=1920, h=1080, words=(1250, 1450), shot=(3.0, 5.0),
                  segments=(20, 30), caption="bottom"),
 }
 
