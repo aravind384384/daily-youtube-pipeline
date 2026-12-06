@@ -332,5 +332,71 @@
   "file": "2026-12-05-short-velociraptor-buried-mid-fight-75m-years-ago.mp4",
   "hook": "action scene",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "long",
+  "niche": "nature",
+  "title": "Forest fungi keep trees alive: what if they vanished?",
+  "topic": "The hidden ‘Wood Wide Web’: What if the global mycorrhizal fungal network vanished overnight?",
+  "video_id": "I3C38Nza2eQ",
+  "file": "2026-12-06-long-forest-fungi-keep-trees-alive-what-if-they-vanishe.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "clip1",
+  "niche": "nature",
+  "title": "Forest fungi keep ancient trees alive",
+  "topic": "",
+  "video_id": "a8lZ_ZSpp1E",
+  "file": "2026-12-06-clip1-forest-fungi-keep-ancient-trees-alive.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "clip2",
+  "niche": "nature",
+  "title": "Forest fungi and our changing weather",
+  "topic": "",
+  "video_id": "ZyXzkfdVaTE",
+  "file": "2026-12-06-clip2-forest-fungi-and-our-changing-weather.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Ghost Pipe: the plant that steals tree food",
+  "topic": "The 'Vampire' Plant That Hacks the Wood Wide Web",
+  "video_id": "rk_N7XWyxtE",
+  "file": "2026-12-06-short-ghost-pipe-the-plant-that-steals-tree-food.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Chernobyl Fungi Eat Deadly Radiation",
+  "topic": "The Fungi That Eat Chernobyl's Radiation",
+  "video_id": "CCn4fMvEKH0",
+  "file": "2026-12-06-short-chernobyl-fungi-eat-deadly-radiation.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-06",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Orchid seed’s secret: fungus feeds it",
+  "topic": "Why Orchids Steal Food to Sprout",
+  "video_id": "eNOUn11e0jM",
+  "file": "2026-12-06-short-orchid-seed-s-secret-fungus-feeds-it.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
  }
 ]
