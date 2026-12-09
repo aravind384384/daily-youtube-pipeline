@@ -1,0 +1,243 @@
+{
+ "meta": {
+  "title": "Astronauts don't freeze in space like movies show",
+  "description": "Discover what really happens to an unprotected human body in a space vacuum at one astronomical unit. We analyze the thermodynamics of thermal radiation, the Armstrong limit, and why vacuum insulation prevents instant freezing.\n\nIf you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow? Tell us in the comments.\n\nChapters:\n0:00 Intro\n1:53 The Three Thermal Roads\n3:34 Boiling Liquids and Pressure\n5:03 The Solar Flux Trap\n6:25 The Real Space Verdict\n\nSources:\n- NASA Earth Observatory SORCE Mission Data: https://science.nasa.gov/earth/earth-observatory/\n\n#SpaceScience #Thermodynamics #Astronomy\n\n---\nFootage and images: 11514282 (Pixabay), 13639865 (Pixabay), 2427999 (Pixabay), AdisResic (Pixabay), AiVreaSaStii (Pixabay), AngelaL_17 (Pixabay), Animateon (Pixabay), BlenderTimer (Pixabay), Cosmic_Level (Pixabay), Coverr-Free-Footage (Pixabay), D_V_Rensburg (Pixabay), Evgeniy_Z (Pixabay), Exceptional_3D (Pixabay), F1Digitals (Pixabay), FuriousPhoenixAU (Pixabay), Genty (Pixabay), Hans (Pixabay), Jacques_Barrette (Pixabay), JuliusH (Pixabay), Life-Of-Vids (Pixabay), Mikkehouse (Pixabay), MrBeliever (Pixabay), NASA (public domain), NASA / Wikimedia Commons (Public domain), NASA Johnson Space Center / Wikimedia Com. Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "space vacuum human body",
+   "would you freeze in space",
+   "vacuum thermodynamics",
+   "armstrong limit",
+   "nasa vacuum chamber incident 1965",
+   "space science myth",
+   "heat transfer in space"
+  ],
+  "pinned_comment": "If you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "If an astronaut steps out of the International Space Station without a protective spacesuit, science fiction movies insist they turn into a solid human ice sculpture within a matter of seconds. That famous cinematic image of a flash-frozen body drifting past Earth is standard Hollywood storytelling. But fundamental physics tells a completely different and far more counterintuitive story about how heat actually behaves in empty space.",
+   "visuals": [
+    "International Space Station",
+    "space station orbit",
+    "earth from orbit"
+   ]
+  },
+  {
+   "start": 27.08,
+   "text": "Temperature is not an invisible mist floating through the cosmos; it is a direct measurement of kinetic energy within physical matter. In deep space, empty vacuum has no temperature in the traditional thermodynamic sense because there are no gas or liquid molecules present to hold kinetic energy or conduct it away from your body. You simply cannot freeze instantly when there is virtually no matter around to touch you.",
+   "visuals": [
+    "space vacuum void",
+    "deep space background",
+    "starry night sky"
+   ]
+  },
+  {
+   "start": 52.73,
+   "text": "To understand why your body will not freeze solid, we have to look closely at how heat energy moves through the universe. On Earth, dense air molecules constantly collide with your skin, rapidly carrying away thermal energy whenever you step into a cold breeze. In the near-perfect void of low Earth orbit, those colliding air molecules vanish entirely from your immediate environment.",
+   "visuals": [
+    "low earth orbit",
+    "planet earth sphere",
+    "atmosphere layer earth"
+   ]
+  },
+  {
+   "start": 75.63,
+   "text": "Without air molecules to collide with your skin, two primary methods of heat transfer—conduction and convection—completely shut down. The vacuum surrounding your body acts as a powerful insulator, effectively trapping your body heat inside. Your body becomes largely isolated from conductive and convective heat loss in an instant.",
+   "visuals": [
+    "thermos vacuum insulation",
+    "insulated flask diagram",
+    "heat isolation graphic"
+   ]
+  },
+  {
+   "start": 96.46,
+   "text": "So what actually happens to an unprotected human exposed to the cold void of space near Earth? The real physical process is far more counterintuitive than Hollywood ever admitted, starting not with freezing cold, but with the fundamental mechanics of thermal radiation.",
+   "visuals": [
+    "astronaut in space",
+    "spacewalk view",
+    "cosmic void background"
+   ]
+  },
+  {
+   "start": 113.81,
+   "text": "Thermodynamics governs every warm object in the universe through three distinct mechanisms: conduction, convection, and thermal radiation. Conduction happens when fast-moving atoms in a hot object directly strike slower atoms in a cooler object, like your hand touching a cold metal handrail. Convection occurs when moving liquids or gases physically transport thermal energy from warm areas to cool ones.",
+   "visuals": [
+    "heat conduction demonstration",
+    "thermal camera hand",
+    "heat transfer graphic"
+   ]
+  },
+  {
+   "start": 140.35,
+   "text": "Both conduction and convection rely entirely on a physical medium made of matter. Strip away atmospheric gas, and two out of those three thermal escape routes instantly cease to function. That leaves thermal radiation as the primary remaining pathway for an unprotected body to release heat into the vast vacuum of outer space.",
+   "visuals": [
+    "earth atmospheric glow",
+    "vacuum chamber interior",
+    "space void blackness"
+   ]
+  },
+  {
+   "start": 161.37,
+   "text": "Thermal radiation works by emitting energy in the form of electromagnetic waves, mostly in the infrared spectrum. A living human body generates roughly one hundred watts of metabolic heat while continuously radiating infrared energy outward into space. Compared to direct contact with cold air or water, radiant heat loss alone is a remarkably slow process.",
+   "visuals": [
+    "infrared thermal human",
+    "incandescent light bulb",
+    "heat radiation spectrum"
+   ]
+  },
+  {
+   "start": 185.11,
+   "text": "Radiating heat purely through infrared light is a gradual physical process compared to jumping into freezing water. To cool an adult human body down to freezing purely through infrared radiation would take hours, rather than a few dramatic seconds.",
+   "visuals": [
+    "infrared camera body",
+    "human body outline",
+    "dark space environment"
+   ]
+  },
+  {
+   "start": 201.31,
+   "text": "But while your body is slowly shedding infrared light into the void, another immediate physical reaction begins taking place on your skin and inside your lungs long before your core temperature ever drops.",
+   "visuals": [
+    "human skin micro surface",
+    "lungs breathing diagram",
+    "space environment silhouette"
+   ]
+  },
+  {
+   "start": 214.21,
+   "text": "Water boils when its internal vapor pressure matches the surrounding atmospheric pressure around it. At sea level on Earth, atmospheric pressure pushes inward at roughly one hundred and one kilopascals, keeping your bodily fluids in a stable liquid state up to one hundred degrees Celsius.",
+   "visuals": [
+    "boiling water beaker",
+    "barometer pressure gauge",
+    "ocean sea level sky"
+   ]
+  },
+  {
+   "start": 231.68,
+   "text": "If you remove that external atmospheric pressure completely, the boiling point of liquid drops dramatically. In a near-perfect vacuum, water boils at normal human body temperature, which sits at roughly thirty-seven degrees Celsius. In aerospace medicine, the altitude threshold where ambient pressure drops this low is known as the Armstrong limit.",
+   "visuals": [
+    "Armstrong limit altitude graph",
+    "high altitude earth edge",
+    "stratosphere curved earth"
+   ]
+  },
+  {
+   "start": 253.42,
+   "text": "When exposed to vacuum, surface moisture on your eyes, tongue, and throat instantly begins to boil away into gas. Because boiling requires thermal energy, this rapid phase change pulls heat directly from your skin, causing an effect known as evaporative cooling.",
+   "visuals": [
+    "water evaporation vapor",
+    "ice frost forming surface",
+    "moisture evaporating experiment"
+   ]
+  },
+  {
+   "start": 270.08,
+   "text": "This localized cooling can form a thin layer of frost on moist exposed surfaces within seconds. This brief surface frost is a likely physical origin of the myth that humans freeze solid in space, even though the internal temperature of your body remains warm.",
+   "visuals": [
+    "ice crystals macro",
+    "frost surface detail",
+    "cold temperature texture"
+   ]
+  },
+  {
+   "start": 286.99,
+   "text": "Deep inside your body, your blood remains pressurized by your elastic circulatory system, preventing it from boiling in your veins. But as surface moisture evaporates off your skin, another major thermal factor comes into play in Earth orbit: direct sunlight.",
+   "visuals": [
+    "human blood vessels artwork",
+    "vascular system diagram",
+    "sun glowing space"
+   ]
+  },
+  {
+   "start": 303.47,
+   "text": "At Earth's distance from the sun, known as one astronomical unit, raw sunlight delivers approximately thirteen hundred and sixty-one watts of energy per square meter. On Earth, our thick atmosphere and protective ozone layer reflect and absorb a significant fraction of that incoming solar radiation before it reaches the ground.",
+   "visuals": [
+    "Sun from space view",
+    "solar radiation Earth diagram",
+    "Earth atmosphere sunlight"
+   ]
+  },
+  {
+   "start": 324.22,
+   "text": "In space, without an atmosphere to block those solar rays, direct sunlight hits exposed surfaces with full intensity. Human skin absorbs a large portion of that incoming solar energy, delivering intense thermal radiation directly to the side facing the sun.",
+   "visuals": [
+    "sun rays direct space",
+    "solar flare intensity",
+    "bright sunlight space"
+   ]
+  },
+  {
+   "start": 341.04,
+   "text": "In the vacuum of space, your body can only shed energy outward through thermal radiation. While radiating heat into the cold void from all sides, the side exposed to direct sunlight absorbs hundreds of watts of solar power.",
+   "visuals": [
+    "solar flux diagram",
+    "thermal radiation balance",
+    "space orbit sun"
+   ]
+  },
+  {
+   "start": 355.25,
+   "text": "Instead of flash-freezing, an unprotected human drifting in direct sunlight near Earth faces severe solar radiation and surface heating. The side facing the sun receives intense thermal energy, while the overall vacuum prevents rapid conductive cooling.",
+   "visuals": [
+    "sun bright solar disk",
+    "orbiting earth sunlight",
+    "space radiation energy"
+   ]
+  },
+  {
+   "start": 371.77,
+   "text": "If you were trapped in direct sunlight near Earth, your exposed skin would suffer severe sunburns and rapid thermal buildup. You would face dangerous surface heating on the sunlit side long before your core could ever freeze.",
+   "visuals": [
+    "sun surface flares NASA",
+    "solar radiation spectrum",
+    "sun light space view"
+   ]
+  },
+  {
+   "start": 385.52,
+   "text": "NASA historical records provide clear evidence of what real vacuum exposure looks like. In nineteen sixty-five, a spacesuit technician working inside a giant vacuum chamber at NASA's Johnson Space Center suffered an accidental suit disconnect, exposing him to near-total vacuum.",
+   "visuals": [
+    "Johnson Space Center vacuum chamber",
+    "NASA altitude chamber historical",
+    "NASA Apollo era facility"
+   ]
+  },
+  {
+   "start": 403.75,
+   "text": "Before losing consciousness in about twelve seconds, the technician felt the saliva on his tongue begin to boil. Emergency crew members quickly repressurized the vacuum chamber within twenty-five seconds, and the technician regained consciousness with no lasting injuries.",
+   "visuals": [
+    "vacuum chamber gauge panel",
+    "NASA control room historic",
+    "pressure gauge dial"
+   ]
+  },
+  {
+   "start": 419.85,
+   "text": "Real space exposure demonstrates that the primary killer in a vacuum is neither freezing cold nor exploding blood, but asphyxiation. Deprived of surrounding air pressure, oxygen rapidly diffuses out of your blood through your lungs, leaving your brain without oxygen in about fifteen seconds.",
+   "visuals": [
+    "oxygen diffusion diagram",
+    "human brain circulation",
+    "medical oxygen flow"
+   ]
+  },
+  {
+   "start": 438.19,
+   "text": "If you ever drift out of an airlock without a spacesuit at one astronomical unit, oxygen loss will cause unconsciousness in seconds. Yet your physical body will remain warm, floating through space as its internal thermal energy slowly radiates away over hours.",
+   "visuals": [
+    "airlock hatch door space",
+    "International Space Station airlock",
+    "drift in space view"
+   ]
+  },
+  {
+   "start": 454.59,
+   "text": "The vast emptiness of space is not a freezing ocean waiting to turn your body into glass. It is a near-perfect thermal insulator, holding onto your body heat until the slow physics of radiation gradually dissipates it.",
+   "visuals": [
+    "deep universe stars nebula",
+    "earth horizon space dark",
+    "cosmos milky way background"
+   ]
+  }
+ ]
+}

@@ -464,5 +464,49 @@
   "file": "2026-12-08-short-honeybees-defeat-giant-hornets-without-stinging.mp4",
   "hook": "myth correction",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-09",
+  "kind": "long",
+  "niche": "space",
+  "title": "Astronauts don't freeze in space like movies show",
+  "topic": "The 'Instant Freezing in Vacuum' Myth and the Thermodynamics of Unprotected Space Exposure",
+  "video_id": "QQQbcR1pfro",
+  "file": "2026-12-09-long-astronauts-don-t-freeze-in-space-like-movies-show.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-09",
+  "kind": "clip1",
+  "niche": "space",
+  "title": "Astronauts don’t freeze in space – the real physics",
+  "topic": "",
+  "video_id": "u9IADW9OK08",
+  "file": "2026-12-09-clip1-astronauts-don-t-freeze-in-space-the-real-physics.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-09",
+  "kind": "clip2",
+  "niche": "space",
+  "title": "Boiling body fluids in the vacuum of space",
+  "topic": "",
+  "video_id": "QbbHp7UTxQY",
+  "file": "2026-12-09-clip2-boiling-body-fluids-in-the-vacuum-of-space.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-09",
+  "kind": "short",
+  "niche": "space",
+  "title": "Space station overheats in -270°C space",
+  "topic": "Why Spacecraft Cook Themselves Without Giant Ammonia Radiators",
+  "video_id": "rZ7tBLNHx7M",
+  "file": "2026-12-09-short-space-station-overheats-in-270-c-space.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
  }
 ]

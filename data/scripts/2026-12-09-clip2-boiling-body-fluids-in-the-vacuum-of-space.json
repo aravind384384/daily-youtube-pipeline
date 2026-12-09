@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "title": "Boiling body fluids in the vacuum of space",
+  "description": "Watch the full video: https://youtu.be/QQQbcR1pfro\n\nAt the Armstrong limit, the lack of atmospheric pressure causes water to boil at normal human body temperature. Learn the real physics of vacuum exposure.\n\nIf you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow? Tell us in the comments.\n\nSources:\n- NASA Earth Observatory SORCE Mission Data: https://science.nasa.gov/earth/earth-observatory/\n\n#Shorts #SpaceScience #Physics #Astronomy\n\n---\nFootage and images: Engin_Akyurt (Pixabay), FuriousPhoenixAU (Pixabay), Life-Of-Vids (Pixabay), NASA (public domain), Solarselle77 (Pixabay), XiaosKitchen (Pixabay), Ylloh (Pixabay), anncapictures (Pixabay), fabriciosena2020 (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "space vacuum human body",
+   "would you freeze in space",
+   "vacuum thermodynamics",
+   "armstrong limit",
+   "nasa vacuum chamber incident 1965",
+   "space science myth",
+   "heat transfer in space"
+  ],
+  "pinned_comment": "If you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Without a spacesuit, your bodily fluids would boil before you ever had the chance to freeze.",
+   "visuals": [
+    "boiling water beaker",
+    "barometer pressure gauge",
+    "ocean sea level sky"
+   ]
+  },
+  {
+   "start": 5.23,
+   "text": "Water boils when its internal vapor pressure matches the surrounding atmospheric pressure around it. At sea level on Earth, atmospheric pressure pushes inward at roughly one hundred and one kilopascals, keeping your bodily fluids in a stable liquid state up to one hundred degrees Celsius.",
+   "visuals": [
+    "boiling water beaker",
+    "barometer pressure gauge",
+    "ocean sea level sky"
+   ]
+  },
+  {
+   "start": 22.7,
+   "text": "If you remove that external atmospheric pressure completely, the boiling point of liquid drops dramatically. In a near-perfect vacuum, water boils at normal human body temperature, which sits at roughly thirty-seven degrees Celsius. In aerospace medicine, the altitude threshold where ambient pressure drops this low is known as the Armstrong limit.",
+   "visuals": [
+    "Armstrong limit altitude graph",
+    "high altitude earth edge",
+    "stratosphere curved earth"
+   ]
+  },
+  {
+   "start": 44.44,
+   "text": "See what actually happens to an unprotected human body in space in our full video.",
+   "visuals": [
+    "Armstrong limit altitude graph",
+    "high altitude earth edge",
+    "stratosphere curved earth"
+   ]
+  }
+ ]
+}

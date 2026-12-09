@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "title": "Astronauts don’t freeze in space – the real physics",
+  "description": "Watch the full video: https://youtu.be/QQQbcR1pfro\n\nSpace is a vacuum, not a freezer. Discover why an exposed astronaut won’t instantly become an ice statue.\n\nIf you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow? Tell us in the comments.\n\nSources:\n- NASA Earth Observatory SORCE Mission Data: https://science.nasa.gov/earth/earth-observatory/\n\n#Shorts #SpaceScience #Astronomy #MythBusting\n\n---\nFootage and images: Caspar_ (Pixabay), D_V_Rensburg (Pixabay), Genty (Pixabay), Jacques_Barrette (Pixabay), Mikkehouse (Pixabay), MisamAliRizvi (Pixabay), NASA (public domain), NASA / montage by Emily Lakdawalla / Wikimedia Commons (Public domain), NASA-Imagery (Pixabay), NASA/Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0), NASA/Nichole Ayers / Wikimedia Commons (Public domain), Photoman61 (Pixabay), Scott Kelly / Wikimedia Commons (Public domain), TH-DARK-Media (Pixabay), Vimeo-Free-Videos (Pixabay), WikiImages (Pixabay), jeremiah7 (Pixabay), spacetrip (Pixabay), victorsteep (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "space vacuum human body",
+   "would you freeze in space",
+   "vacuum thermodynamics",
+   "armstrong limit",
+   "nasa vacuum chamber incident 1965",
+   "space science myth",
+   "heat transfer in space"
+  ],
+  "pinned_comment": "If you were stranded in low Earth orbit without a suit, would you choose to face direct sunlight or Earth's shadow?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Ever wondered if an astronaut would instantly turn into ice in space?",
+   "visuals": [
+    "International Space Station",
+    "space station orbit",
+    "earth from orbit"
+   ]
+  },
+  {
+   "start": 4.16,
+   "text": "If an astronaut steps out of the International Space Station without a protective spacesuit, science‑fiction movies insist they turn into a solid human ice sculpture within a matter of seconds. That famous cinematic image of a flash‑frozen body drifting past Earth is standard Hollywood storytelling. But fundamental physics tells a completely different and far more counterintuitive story about how heat actually behaves in empty space.",
+   "visuals": [
+    "International Space Station",
+    "space station orbit",
+    "earth from orbit"
+   ]
+  },
+  {
+   "start": 31.37,
+   "text": "Temperature is not an invisible mist floating through the cosmos; it is a direct measurement of kinetic energy within physical matter. In deep space, empty vacuum has no temperature in the traditional thermodynamic sense because there are no gas or liquid molecules present to hold kinetic energy or conduct it away from your body. You simply cannot freeze instantly when there is virtually no matter around to touch you.",
+   "visuals": [
+    "space vacuum void",
+    "deep space background",
+    "starry night sky"
+   ]
+  },
+  {
+   "start": 57.02,
+   "text": "Watch the full story of why they don’t freeze in our complete video.",
+   "visuals": [
+    "space vacuum void",
+    "deep space background",
+    "starry night sky"
+   ]
+  }
+ ]
+}

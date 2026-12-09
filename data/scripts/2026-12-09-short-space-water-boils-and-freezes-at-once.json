@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "title": "Space water boils and freezes at once!",
+  "description": "Watch the full video: https://youtu.be/QQQbcR1pfro\n\nDiscover why liquid wastewater dumped from spacecraft boils and freezes at the same time in space. Atmospheric pressure keeps water liquid on Earth, but the vacuum of space forces rapid evaporative cooling. Learn how astronauts witness liquid turn into glittering ice storms in orbit.\n\nIf you could observe an ice cloud in orbit, what celestial object would you want to photograph next to it? Tell us in the comments.\n\nSources:\n- NASA History Division: https://www.nasa.gov/history/SP-4225/documentation/water/water.htm\n- NASA Technical Reports Server (NTRS): https://ntrs.nasa.gov/citations/19720005245\n\n#Shorts #space #physics #astronomy\n\n---\nFootage and images: AlonaMalakh (Pixabay), Engin_Akyurt (Pixabay), FreeCreativeStuff (Pixabay), Hans (Pixabay), LisaRedfern (Pixabay), MilanWulf (Pixabay), NASA (public domain), NASA / Wikimedia Commons (Public domain), NASA / montage by Emily Lakdawalla / Wikimedia Commons (Public domain), NASA Johnson Space Center / Kayla Barron / Wikimedia Commons (Public domain), NASA/Goddard Space Flight Center / Wikimedia Commons (CC BY 2.0), National Aeronautics and Space Administration / Wikimedia Commons (Public domain), StefWithAnF (Pixabay), WikiImages (Pixabay), motionstock (Pixabay), skarletmotion (Pixabay), tommyvid. Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "liquid in space",
+   "boiling water in space",
+   "space vacuum",
+   "flash freezing in space",
+   "space science",
+   "physics in zero pressure",
+   "astronomy short"
+  ],
+  "pinned_comment": "If you could observe an ice cloud in orbit, what celestial object would you want to photograph next to it?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "When liquid wastewater is vented into the vacuum of space, the complete lack of atmospheric pressure causes it to instantly begin boiling.",
+   "visuals": [
+    "International Space Station",
+    "space station exterior",
+    "earth orbit"
+   ]
+  },
+  {
+   "start": 8.62,
+   "text": "In the vacuum of space, water can boil even at near-freezing temperatures as energetic molecules rapidly escape from the surface.",
+   "visuals": [
+    "boiling liquid macro",
+    "water drop floating",
+    "zero gravity liquid"
+   ]
+  },
+  {
+   "start": 17.05,
+   "text": "As these fast molecules escape into space, they carry thermal energy away from the remaining liquid through evaporative cooling.",
+   "visuals": [
+    "water evaporation",
+    "steam particle simulation",
+    "physics animation"
+   ]
+  },
+  {
+   "start": 25.47,
+   "text": "The liquid loses heat so fast that its temperature plummets rapidly. This intense boiling actually freezes the remaining water solid.",
+   "visuals": [
+    "ice crystals forming",
+    "flash freezing liquid",
+    "frost macro"
+   ]
+  },
+  {
+   "start": 33.48,
+   "text": "Instead of a lasting vapor cloud outside their windows, astronauts have observed glittering clouds of fine ice crystals spreading into space.",
+   "visuals": [
+    "cupola module window",
+    "astronaut looking window",
+    "space station window view"
+   ]
+  },
+  {
+   "start": 42.95,
+   "text": "These frozen specks catch the bright sunlight, drifting through orbit like tiny glowing diamonds.",
+   "visuals": [
+    "glittering dust particles",
+    "sunlight through space",
+    "deep space background"
+   ]
+  },
+  {
+   "start": 49.07,
+   "text": "In the vacuum of space, extreme boiling leads directly to rapid freezing, right as...",
+   "visuals": [
+    "International Space Station",
+    "spacecraft in orbit",
+    "earth view from space"
+   ]
+  }
+ ]
+}

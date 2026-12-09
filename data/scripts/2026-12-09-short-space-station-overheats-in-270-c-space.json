@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "title": "Space station overheats in -270°C space",
+  "description": "Watch the full video: https://youtu.be/QQQbcR1pfro\n\nSpacecraft face a hidden threat in orbit: overheating in the vacuum of space. Learn how the International Space Station uses liquid ammonia and giant radiator panels to stay cool.\n\nDid you know that space acts more like an insulator than a giant freezer? Tell us in the comments.\n\nSources:\n- NASA - Active Thermal Control System: https://www.nasa.gov/international-space-station/\n\n#Shorts #space #astronomy #science\n\n---\nFootage and images: Caspar_ (Pixabay), D_V_Rensburg (Pixabay), Felix-Mittermeier (Pixabay), Genty (Pixabay), NASA (public domain), NASA / Wikimedia Commons (Public domain), NASA-Imagery (Pixabay), NASA/Nichole Ayers / Wikimedia Commons (Public domain), National Aeronautics and Space Administration. Lyndon B. Joh / Wikimedia Commons (Public domain), PaftDrunk (Pixabay), Solarselle77 (Pixabay), WikiImages (Pixabay), computergottyt (Pixabay), olenchic (Pixabay), spacetrip (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "international space station",
+   "iss thermal control",
+   "space cooling system",
+   "ammonia radiators space",
+   "space science",
+   "astronomy facts",
+   "nasa technology"
+  ],
+  "pinned_comment": "Did you know that space acts more like an insulator than a giant freezer?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Deep space sits near negative two hundred seventy degrees Celsius. Yet the International Space Station in Earth orbit is constantly in danger of overheating.",
+   "visuals": [
+    "International Space Station",
+    "spacecraft in orbit",
+    "Earth from space"
+   ]
+  },
+  {
+   "start": 9.87,
+   "text": "In the vacuum of space, there is no surrounding air to carry heat away through conduction or convection. That acts like a giant thermos, trapping energy inside.",
+   "visuals": [
+    "vacuum of space",
+    "orbital sunrise",
+    "deep space background"
+   ]
+  },
+  {
+   "start": 19.69,
+   "text": "Inside the station, high-powered electronics and human bodies produce tens of thousands of watts of waste heat. Without cooling, internal rooms would quickly become dangerously hot.",
+   "visuals": [
+    "astronaut working inside ISS",
+    "space station interior",
+    "electronics control panel"
+   ]
+  },
+  {
+   "start": 30.71,
+   "text": "Internal water loops gather this excess heat from computers and cabin air. Heat exchangers then transfer that heat into external closed loops of liquid ammonia.",
+   "visuals": [
+    "thermal control system pipe",
+    "spacecraft cooling hardware",
+    "space station modules"
+   ]
+  },
+  {
+   "start": 40.39,
+   "text": "Mechanical pumps push the liquid ammonia through massive exterior radiator panels. These metal wings extend over twenty-four meters into space.",
+   "visuals": [
+    "ISS radiator panels",
+    "space station exterior structure",
+    "space station spacewalk"
+   ]
+  },
+  {
+   "start": 49.85,
+   "text": "The panels shed thermal energy away as infrared radiation. This continuous cooling keeps internal equipment running and astronauts safe in orbit.",
+   "visuals": [
+    "infrared camera space",
+    "space station orbiting Earth",
+    "starry space background"
+   ]
+  }
+ ]
+}
