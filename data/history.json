@@ -508,5 +508,71 @@
   "file": "2026-12-09-short-space-station-overheats-in-270-c-space.mp4",
   "hook": "surprising number",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "long",
+  "niche": "earth",
+  "title": "The Amazon River used to flow into the Pacific Ocean",
+  "topic": "The Amazon River Used to Flow Backwards into the Pacific Ocean",
+  "video_id": "NXaaAxISsI0",
+  "file": "2026-12-10-long-the-amazon-river-used-to-flow-into-the-pacific-oce.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "clip1",
+  "niche": "earth",
+  "title": "Amazon River Used to Flow West",
+  "topic": "",
+  "video_id": "qHsNtKyKqCY",
+  "file": "2026-12-10-clip1-amazon-river-used-to-flow-west.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "clip2",
+  "niche": "earth",
+  "title": "Amazon River used to flow into the Pacific",
+  "topic": "",
+  "video_id": "AeQ4cEtuWZA",
+  "file": "2026-12-10-clip2-amazon-river-used-to-flow-into-the-pacific.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "short",
+  "niche": "earth",
+  "title": "River dolphins can turn their heads 90 degrees!",
+  "topic": "How Ocean Dolphins Got Trapped Inland to Become Amazon River Dolphins",
+  "video_id": "mwtz_lsavcs",
+  "file": "2026-12-10-short-river-dolphins-can-turn-their-heads-90-degrees.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "short",
+  "niche": "earth",
+  "title": "Why the Amazon Rainforest relies on a desert",
+  "topic": "The Ancient Dried African Lake Bed That Feeds the Amazon Rainforest",
+  "video_id": "6OSBsBiZwxo",
+  "file": "2026-12-10-short-why-the-amazon-rainforest-relies-on-a-desert.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "short",
+  "niche": "earth",
+  "title": "Amazon reef thrives under 2,000 tons of mud",
+  "topic": "The Massive Reef Thriving Hidden Beneath the Amazon's Muddy River Mouth",
+  "video_id": "C6PfVunbOto",
+  "file": "2026-12-10-short-amazon-reef-thrives-under-2-000-tons-of-mud.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
  }
 ]
