@@ -574,5 +574,71 @@
   "file": "2026-12-10-short-amazon-reef-thrives-under-2-000-tons-of-mud.mp4",
   "hook": "surprising number",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "long",
+  "niche": "birds",
+  "title": "Bar-tailed godwits shrink their organs to fly 11,000 km",
+  "topic": "How the Bar-tailed Godwit Voluntarily Dissolves Its Internal Organs to Fly Non-Stop Across the Pacific Ocean",
+  "video_id": "eCGrG2nzM8M",
+  "file": "2026-12-11-long-bar-tailed-godwits-shrink-their-organs-to-fly-11-0.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "clip1",
+  "niche": "birds",
+  "title": "Bar-tailed godwits shrink organs for flight",
+  "topic": "",
+  "video_id": "plF81IC2pOo",
+  "file": "2026-12-11-clip1-bar-tailed-godwits-shrink-organs-for-flight.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "clip2",
+  "niche": "birds",
+  "title": "Bar-tailed godwits shrink organs to fly",
+  "topic": "",
+  "video_id": "pum0LbcBB3c",
+  "file": "2026-12-11-clip2-bar-tailed-godwits-shrink-organs-to-fly.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "short",
+  "niche": "birds",
+  "title": "Globe skimmer: a 5 cm bug flying 18,000 km",
+  "topic": "The Globe Skimmer Dragonfly's Trans-Oceanic Indian Ocean Migration",
+  "video_id": "t_WpUHJQSno",
+  "file": "2026-12-11-short-globe-skimmer-a-5-cm-bug-flying-18-000-km.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "short",
+  "niche": "birds",
+  "title": "Robins can actually see Earth's magnetic field!",
+  "topic": "Quantum Magnetoreception via Cryptochrome 4 in Migratory Bird Retinas",
+  "video_id": "-XJsc7r4oLY",
+  "file": "2026-12-11-short-robins-can-actually-see-earth-s-magnetic-field.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-11",
+  "kind": "short",
+  "niche": "birds",
+  "title": "Alpine swifts sleep in mid-air for 200 days",
+  "topic": "Alpine Swifts Remaining Airborne for Seven Months Without Landing",
+  "video_id": "b4ZLObAKplA",
+  "file": "2026-12-11-short-alpine-swifts-sleep-in-mid-air-for-200-days.mp4",
+  "hook": "action scene",
+  "links_to": "long video"
  }
 ]
