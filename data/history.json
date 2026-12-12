@@ -640,5 +640,71 @@
   "file": "2026-12-11-short-alpine-swifts-sleep-in-mid-air-for-200-days.mp4",
   "hook": "action scene",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "long",
+  "niche": "animals",
+  "title": "Hagfish Slime Expands 10,000 Times in Half a Second",
+  "topic": "The Volumetric Explosion of Pacific Hagfish Slime",
+  "video_id": "6wx6LcJH_T8",
+  "file": "2026-12-12-long-hagfish-slime-expands-10-000-times-in-half-a-secon.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "clip1",
+  "niche": "animals",
+  "title": "Hagfish slime expands 10,000 times to choke sharks",
+  "topic": "",
+  "video_id": "Qo5AGz_GZW0",
+  "file": "2026-12-12-clip1-hagfish-slime-expands-10-000-times-to-choke-sharks.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "clip2",
+  "niche": "animals",
+  "title": "Hagfish slime weaponizes a predator's own bite",
+  "topic": "",
+  "video_id": "WskTq1wXXBg",
+  "file": "2026-12-12-clip2-hagfish-slime-weaponizes-a-predator-s-own-bite.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "short",
+  "niche": "animals",
+  "title": "Hagfish slime expands 10,000x to make armor?",
+  "topic": "Synthetic Hagfish Silk as a Sustainable Kevlar Alternative",
+  "video_id": "GF55233mkz4",
+  "file": "2026-12-12-short-hagfish-slime-expands-10-000x-to-make-armor.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "short",
+  "niche": "animals",
+  "title": "Hagfish use knots to pull flesh without jaws",
+  "topic": "The Traveling Overhand Knot: How Hagfish Escape Their Own Slime",
+  "video_id": "6w1GquOs2VQ",
+  "file": "2026-12-12-short-hagfish-use-knots-to-pull-flesh-without-jaws.mp4",
+  "hook": "action scene",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-12",
+  "kind": "short",
+  "niche": "animals",
+  "title": "Velvet worm: slow crawler, lightning-fast net",
+  "topic": "The Velvet Worm's Passive Hydrodynamic Slime Cannons",
+  "video_id": "TVPS52I9kFo",
+  "file": "2026-12-12-short-velvet-worm-slow-crawler-lightning-fast-net.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
  }
 ]
