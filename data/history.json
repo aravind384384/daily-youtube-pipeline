@@ -706,5 +706,71 @@
   "file": "2026-12-12-short-velvet-worm-slow-crawler-lightning-fast-net.mp4",
   "hook": "sensory moment",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "long",
+  "niche": "dinosaurs",
+  "title": "This fossil looked so fake they used a particle beam",
+  "topic": "The particle accelerator test that proved Halszkaraptor wasn't a black-market fake",
+  "video_id": "SVoODyLe2Gw",
+  "file": "2026-12-13-long-this-fossil-looked-so-fake-they-used-a-particle-be.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "clip1",
+  "niche": "dinosaurs",
+  "title": "Fossil forgery mystery: Is this dinosaur real?",
+  "topic": "",
+  "video_id": "ntz9_yfzDKg",
+  "file": "2026-12-13-clip1-fossil-forgery-mystery-is-this-dinosaur-real.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "clip2",
+  "niche": "dinosaurs",
+  "title": "Raptor fossil scans reveal an aquatic hunter",
+  "topic": "",
+  "video_id": "-3rrv0o3NAg",
+  "file": "2026-12-13-clip2-raptor-fossil-scans-reveal-an-aquatic-hunter.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Natovenator proves some dinos were built for water",
+  "topic": "Natovenator: The Goose-Necked Dinosaur Built Like a Diving Penguin",
+  "video_id": "TyPhzoWlJio",
+  "file": "2026-12-13-short-natovenator-proves-some-dinos-were-built-for-water.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Tarbosaurus fossil sold for $1M, then seized!",
+  "topic": "The Manhattan Dinosaur Smuggling Bust That Changed Paleontology",
+  "video_id": "gpGworpi7ag",
+  "file": "2026-12-13-short-tarbosaurus-fossil-sold-for-1m-then-seized.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-13",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Microraptor colors revealed by 150M-year copper?",
+  "topic": "Using Particle Accelerators to Map Dinosaur Pigment Chemistry",
+  "video_id": "QtU886ZKCYU",
+  "file": "2026-12-13-short-microraptor-colors-revealed-by-150m-year-copper.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
  }
 ]
