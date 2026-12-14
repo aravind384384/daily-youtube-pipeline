@@ -772,5 +772,71 @@
   "file": "2026-12-13-short-microraptor-colors-revealed-by-150m-year-copper.mp4",
   "hook": "surprising number",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "long",
+  "niche": "nature",
+  "title": "Dodder: The vampire plant that hacks host genes",
+  "topic": "The parasitic Dodder vine (Cuscuta) hijacks neighbor plants by injecting functional microRNA to reprogram their genetic defenses",
+  "video_id": "3-azAV8YbT0",
+  "file": "2026-12-14-long-dodder-the-vampire-plant-that-hacks-host-genes.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "clip1",
+  "niche": "nature",
+  "title": "Dodder plant parasite hacks host genes",
+  "topic": "",
+  "video_id": "9VZwTOWYFjg",
+  "file": "2026-12-14-clip1-dodder-plant-parasite-hacks-host-genes.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "clip2",
+  "niche": "nature",
+  "title": "Dodder parasite plant disarms host defenses",
+  "topic": "",
+  "video_id": "4V8-w4g5VgU",
+  "file": "2026-12-14-clip2-dodder-parasite-plant-disarms-host-defenses.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Rafflesia flower stole 2% of its host's DNA",
+  "topic": "The Giant Flower That Stole Its Host's Genome",
+  "video_id": "wCUxX83QbLA",
+  "file": "2026-12-14-short-rafflesia-flower-stole-2-of-its-host-s-dna.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Dodder vine steals food but warns neighbors!",
+  "topic": "Dodder as an Inter-Plant Defense Network",
+  "video_id": "sQR7b_OATNo",
+  "file": "2026-12-14-short-dodder-vine-steals-food-but-warns-neighbors.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-14",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Wild tomato kills its own cells to stay alive!",
+  "topic": "The Wild Tomato's Dodder Detection Radar",
+  "video_id": "h2hypIL51V0",
+  "file": "2026-12-14-short-wild-tomato-kills-its-own-cells-to-stay-alive.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
  }
 ]
