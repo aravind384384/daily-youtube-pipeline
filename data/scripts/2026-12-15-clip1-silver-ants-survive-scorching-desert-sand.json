@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "title": "Silver ants survive scorching desert sand",
+  "description": "Watch the full video: https://youtu.be/ZO1H8Rogr2Y\n\nSilver ants use a reflective shell, elevated legs, and heat‑shock proteins to thrive on sand hotter than 50 °C.\n\nIf the sand gets too hot, could the ant evolve thicker hairs, or will it simply shift its activity to cooler times of day? Tell us in the comments.\n\nSources:\n- Nature Communications, Wehner et al. 2015: https://www.nature.com/articles/ncomms8612\n- Journal of the Royal Society Interface, Pires et al. 2015: https://royalsocietypublishing.org/doi/10.1098/rsif.2014.1048\n- NASA Earth Observatory: https://science.nasa.gov/earth/earth-observatory/\n- IPCC Sixth Assessment Report: https://www.ipcc.ch/report/ar6/wg2/\n\n#Shorts #SilverAnts #DesertSurvival #HeatAdaptation\n\n---\nFootage and images: 9991096 (Pixabay), Hans (Pixabay), Mohamed_hassan (Pixabay), Nick_the_Photographer (Pixabay), Nova2000 (Pixabay), PIRO4D (Pixabay), RoyBuri (Pixabay), TRAPHITHO (Pixabay), Zapeyron (Pixabay), adege (Pixabay), analogicus (Pixabay), fotoblend (Pixabay), jLasWilson (Pixabay), schauhi (Pixabay), tommyvideo (Pixabay), wserrano (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "Saharan silver ant",
+   "Cataglyphis bombycina",
+   "insect thermoregulation",
+   "desert ants",
+   "climate change insects",
+   "entomology facts"
+  ],
+  "pinned_comment": "If the sand gets too hot, could the ant evolve thicker hairs, or will it simply shift its activity to cooler times of day?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Watch how silver ants survive desert sand hotter than a pizza oven.",
+   "visuals": [
+    "radiation spectrum graphic",
+    "mid infrared radiation model",
+    "ant body cooling"
+   ]
+  },
+  {
+   "start": 4.27,
+   "text": "This structure does two distinct jobs. It bounces visible light and solar heat radiation away from the body. At the same time, it radiates excess thermal heat outward into the cool sky using mid-infrared wavelengths.",
+   "visuals": [
+    "radiation spectrum graphic",
+    "mid infrared radiation model",
+    "ant body cooling"
+   ]
+  },
+  {
+   "start": 17.82,
+   "text": "The ant also relies on distance. It has extraordinarily long legs compared to its body size. These legs elevate its torso just four millimeters above the blistering sand.",
+   "visuals": [
+    "ant long legs side view",
+    "sand surface boundary layer",
+    "macro side shot ant"
+   ]
+  },
+  {
+   "start": 28.39,
+   "text": "That tiny distance matters. Sand traps intense heat right at the surface. Elevating the body by four millimeters exposes the ant to air that is up to ten degrees Celsius cooler than the sand surface.",
+   "visuals": [
+    "thermal gradient diagram",
+    "air temperature layers",
+    "ant sprinting"
+   ]
+  },
+  {
+   "start": 40.65,
+   "text": "Before leaving the nest, the ant prepares internally. It synthesizes heat shock proteins in advance. These molecules act like internal scaffolding, shielding cellular machinery from sudden temperature spikes.",
+   "visuals": [
+    "heat shock protein molecular model",
+    "nest entrance underground",
+    "ant preparing to leave nest"
+   ]
+  },
+  {
+   "start": 52.96,
+   "text": "The full story of how they endure the blaze is in our full video.",
+   "visuals": [
+    "heat shock protein molecular model",
+    "nest entrance underground",
+    "ant preparing to leave nest"
+   ]
+  }
+ ]
+}

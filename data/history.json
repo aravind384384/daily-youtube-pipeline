@@ -838,5 +838,71 @@
   "file": "2026-12-14-short-wild-tomato-kills-its-own-cells-to-stay-alive.mp4",
   "hook": "direct question",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "long",
+  "niche": "insects",
+  "title": "Silver ants run on sand hotter than a pizza oven.",
+  "topic": "The Saharan silver ant (Cataglyphis bombycina) – its ultra‑reflective silver hairs that keep its body cool while sprinting across 70 °C sand",
+  "video_id": "ZO1H8Rogr2Y",
+  "file": "2026-12-15-long-silver-ants-run-on-sand-hotter-than-a-pizza-oven.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "clip1",
+  "niche": "insects",
+  "title": "Silver ants survive scorching desert sand",
+  "topic": "",
+  "video_id": "zufu-7oItYI",
+  "file": "2026-12-15-clip1-silver-ants-survive-scorching-desert-sand.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "clip2",
+  "niche": "insects",
+  "title": "Silver ants survive scorching sand",
+  "topic": "",
+  "video_id": "sXoBR3gfzB4",
+  "file": "2026-12-15-clip2-silver-ants-survive-scorching-sand.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "short",
+  "niche": "insects",
+  "title": "Ants Use a Biological Pedometer in 60°C Heat",
+  "topic": "How Desert Ants Count Their Steps to Avoid Baking Alive",
+  "video_id": "4ftDWEwUzvU",
+  "file": "2026-12-15-short-ants-use-a-biological-pedometer-in-60-c-heat.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "short",
+  "niche": "insects",
+  "title": "Pompeii worm survives 80°C: bacteria do the work",
+  "topic": "The Pompeii Worm's 80°C Bacterial Heat Shield",
+  "video_id": "u7bvtY8U_MA",
+  "file": "2026-12-15-short-pompeii-worm-survives-80-c-bacteria-do-the-work.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-15",
+  "kind": "short",
+  "niche": "insects",
+  "title": "Silver ants stay cool on sand that cooks an egg",
+  "topic": "Bio-Inspired Materials That Chill Buildings in Direct Sunlight",
+  "video_id": "nJMtcQPLOus",
+  "file": "2026-12-15-short-silver-ants-stay-cool-on-sand-that-cooks-an-egg.mp4",
+  "hook": "action scene",
+  "links_to": "long video"
  }
 ]
