@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "title": "Solar Sail: How 90 µN Moves a Spacecraft",
+  "description": "Watch the full video: https://youtu.be/ayaSi5QiARE\n\nSolar sails use sunlight to propel spacecraft without fuel, a technique demonstrated by missions like IKAROS and LightSail 2. Learn how photon pressure creates a tiny but endless push that can change a probe’s orbit across the solar system.\n\nWhat destination would you send a solar‑sail probe to first? Tell us in the comments.\n\n#Shorts #SolarSail #PhotonPush #SpaceExploration\n\n---\nFootage and images: 19168820 (Pixabay), AdisResic (Pixabay), AiVreaSaStii (Pixabay), ChristianBodhi (Pixabay), GrantMuller (Pixabay), Luis_Humanoide (Pixabay), NASA (public domain), NASA-Imagery (Pixabay), Nerd_Nonsense (Pixabay), NickyPe (Pixabay), PIRO4D (Pixabay), TatianaTz (Pixabay), UniverseUnique (Pixabay), olenchic (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "solar sail",
+   "photon pressure",
+   "IKAROS",
+   "LightSail 2",
+   "space propulsion",
+   "NASA solar sail",
+   "spacecraft thrust",
+   "propellantless"
+  ],
+  "pinned_comment": "What destination would you send a solar‑sail probe to first?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "The sail snaps open, and the probe instantly feels a push.",
+   "visuals": [
+    "solar sail opening",
+    "sail deployment",
+    "spacecraft"
+   ]
+  },
+  {
+   "start": 3.65,
+   "text": "Every second, sunlight strikes the mirrored cloth, transferring photon momentum. Even a tiny flash of light delivers momentum.",
+   "visuals": [
+    "photon momentum",
+    "sunlight reflection",
+    "sunlight"
+   ]
+  },
+  {
+   "start": 11.94,
+   "text": "Because the photons are reflected, the cloth experiences a tiny, continuous force as long as sunlight reaches it.",
+   "visuals": [
+    "solar sail force",
+    "radiation pressure",
+    "space physics"
+   ]
+  },
+  {
+   "start": 19.5,
+   "text": "At Earth’s distance the pressure is about nine micronewtons per square metre, so a sail with an area of about 10 m² generates roughly ninety micronewtons—enough to change a spacecraft’s velocity by a few millimetres per second each day.",
+   "visuals": [
+    "solar radiation pressure 1 AU",
+    "micronewton sail",
+    "spacecraft propulsion"
+   ]
+  },
+  {
+   "start": 36.12,
+   "text": "Japan’s IKAROS unfurled a 20‑metre‑square sail in 2010 and drifted outward without using its onboard fuel for propulsion.",
+   "visuals": [
+    "IKAROS spacecraft",
+    "Japanese solar sail",
+    "solar sail"
+   ]
+  },
+  {
+   "start": 45.31,
+   "text": "Two years later, NASA’s LightSail 2 raised its orbit by more than a hundred kilometres using only solar‑radiation pressure.",
+   "visuals": [
+    "LightSail 2",
+    "NASA solar sail",
+    "spacecraft orbit"
+   ]
+  },
+  {
+   "start": 53.89,
+   "text": "The same photon push that opened the sail now carries it farther, suggesting we can sail the void without burning fuel.",
+   "visuals": [
+    "solar sail thrust",
+    "spacecraft sailing",
+    "outer space"
+   ]
+  }
+ ]
+}

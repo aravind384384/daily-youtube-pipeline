@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "title": "Hitting the Sun takes double the rocket fuel",
+  "description": "Watch the full video: https://youtu.be/ayaSi5QiARE\n\nReaching the Sun requires double the propulsive energy of leaving the solar system entirely. Here is why the rocket equation makes direct solar missions so difficult.\n\nWould you have guessed that flying into the Sun takes more rocket energy than leaving the solar system completely? Tell us in the comments.\n\nSources:\n- NASA Solar System Exploration Mechanics: https://science.nasa.gov/mission/parker-solar-probe/\n\n#Shorts #Spaceflight #Astronomy #Physics\n\n---\nFootage and images: NASA (public domain), NASA-Imagery (Pixabay), ParentRap (Pixabay), Souzi-B (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "parker solar probe",
+   "why hard to fall into sun",
+   "orbital mechanics explained",
+   "rocket fuel sun vs interstellar",
+   "venus gravity assist",
+   "fastest spacecraft speed",
+   "nasa space science",
+   "solar probe orbit"
+  ],
+  "pinned_comment": "Would you have guessed that flying into the Sun takes more rocket energy than leaving the solar system completely?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Why is flying directly into the Sun twice as hard as leaving the solar system entirely?",
+   "visuals": [
+    "Voyager 1 spacecraft",
+    "deep space probe",
+    "outer planet flyby"
+   ]
+  },
+  {
+   "start": 6.53,
+   "text": "In spaceflight, energy is measured in delta-v, the total velocity change a rocket can produce. Sending Voyager out of the solar system only required breaking Earth's orbital speed and using planetary gravity assists.",
+   "visuals": [
+    "Voyager 1 spacecraft",
+    "deep space probe",
+    "outer planet flyby"
+   ]
+  },
+  {
+   "start": 22.12,
+   "text": "Reaching the Sun requires double that propulsive effort. Because of the rocket equation, canceling Earth's thirty-kilometer-per-second speed with standard thrusters demands millions of tonnes of propellant for a small probe.",
+   "visuals": [
+    "rocket engine test",
+    "chemical thruster burn",
+    "spacecraft propulsion"
+   ]
+  },
+  {
+   "start": 36.79,
+   "text": "Building a rocket that massive is impossible today. For decades, direct flights to the Sun were off the table until engineers found a clever way to shed orbital speed without carrying extra fuel.",
+   "visuals": [
+    "NASA control center",
+    "space mission planning",
+    "spacecraft design"
+   ]
+  },
+  {
+   "start": 51.21,
+   "text": "How engineers solved this orbital puzzle is in our full video.",
+   "visuals": [
+    "NASA control center",
+    "space mission planning",
+    "spacecraft design"
+   ]
+  }
+ ]
+}

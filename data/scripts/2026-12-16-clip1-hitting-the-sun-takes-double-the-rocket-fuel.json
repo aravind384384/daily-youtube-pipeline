@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "title": "Hitting the Sun takes double the rocket fuel",
+  "description": "Watch the full video: https://youtu.be/ayaSi5QiARE\n\nReaching the Sun requires canceling out Earth's massive orbital velocity. Learn why crashing into our central star takes extreme amounts of rocket energy.\n\nWould you have guessed that flying into the Sun takes more rocket energy than leaving the solar system completely? Tell us in the comments.\n\nSources:\n- NASA Solar System Exploration Mechanics: https://science.nasa.gov/mission/parker-solar-probe/\n\n#Shorts #space #physics #astronomy\n\n---\nFootage and images: Crystal_Blair (Pixabay), Department of Defense Gravitational Experiment / Wikimedia Commons (Public domain), GSFC team, cropped & up-sampled by Jason Harwell / Wikimedia Commons (Public domain), IAU/E. Guinan / Wikimedia Commons (CC BY 4.0), Jebulon / Wikimedia Commons (CC0), NASA (public domain), NASA Hubble / Wikimedia Commons (CC BY 2.0), NASA/New Horizons/S. A. Stern et al., 2019 / Wikimedia Commons (Public domain), NASA/SDO (AIA) / Wikimedia Commons (Public domain), National Aeronautics and Space Administration (NASA) / Wikimedia Commons (Public domain), Vishal8110 (Pixabay), jplenio (Pix. Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "parker solar probe",
+   "why hard to fall into sun",
+   "orbital mechanics explained",
+   "rocket fuel sun vs interstellar",
+   "venus gravity assist",
+   "fastest spacecraft speed",
+   "nasa space science",
+   "solar probe orbit"
+  ],
+  "pinned_comment": "Would you have guessed that flying into the Sun takes more rocket energy than leaving the solar system completely?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "Hitting the Sun with a rocket is far harder than escaping our solar system completely.",
+   "visuals": [
+    "Sun",
+    "star glowing",
+    "solar surface"
+   ]
+  },
+  {
+   "start": 5.74,
+   "text": "If you point a rocket straight at the Sun and fire, you will miss completely. In fact, falling into the Sun demands roughly double the velocity change needed to escape our solar system forever.",
+   "visuals": [
+    "Sun",
+    "star glowing",
+    "solar surface"
+   ]
+  },
+  {
+   "start": 18.28,
+   "text": "This feels counterintuitive because the Sun's massive gravity pulls on everything. Yet sending a probe past Pluto into interstellar space requires far less energy than dropping that same craft onto the solar surface.",
+   "visuals": [
+    "Pluto",
+    "dwarf planet",
+    "outer solar system"
+   ]
+  },
+  {
+   "start": 32.99,
+   "text": "The obstacle is orbital speed. Earth travels around the Sun at one hundred seven thousand kilometres per hour, and any rocket launching from our planet inherits that exact sideways momentum.",
+   "visuals": [
+    "Earth from space",
+    "blue marble planet",
+    "planet orbit"
+   ]
+  },
+  {
+   "start": 46.58,
+   "text": "Watch our full video to discover how spacecraft finally shed that immense speed.",
+   "visuals": [
+    "Earth from space",
+    "blue marble planet",
+    "planet orbit"
+   ]
+  }
+ ]
+}

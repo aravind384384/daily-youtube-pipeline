@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "title": "Parker Probe: 7 Venus flybys bring it near the Sun",
+  "description": "Watch the full video: https://youtu.be/ayaSi5QiARE\n\nWatch how NASA uses Venus gravity assists to lower the Parker Solar Probe’s orbital energy so it can plunge close to the Sun at record speeds. Learn the orbital mechanics behind humanity’s fastest spacecraft.\n\nWhat other planet could act as a giant cosmic brake? Tell us in the comments.\n\nSources:\n- NASA Science: https://science.nasa.gov/mission/parker-solar-probe/\n- NASA Jet Propulsion Laboratory: https://www.jpl.nasa.gov/missions/parker-solar-probe\n- European Space Agency: https://www.esa.int/\n\n#Shorts #space #nasa #astronomy\n\n---\nFootage and images: 51581 (Pixabay), AiVreaSaStii (Pixabay), BlenderTimer (Pixabay), MarcosJH (Pixabay), Myriams-Fotos (Pixabay), NASA (public domain), NASA/ODPO / Wikimedia Commons (Public domain), Osckar (Pixabay), Pablo Carlos Budassi / Wikimedia Commons (CC BY 4.0), SYG_Anime (Pixabay), mrpixel000 (Pixabay), ninosouza (Pixabay), tommyvideo (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "parker solar probe",
+   "nasa sun mission",
+   "venus gravity assist",
+   "fastest spacecraft",
+   "solar corona",
+   "astronomy",
+   "space"
+  ],
+  "pinned_comment": "What other planet could act as a giant cosmic brake?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "To get to the Sun you need to reduce your orbital angular momentum – which often means increasing your speed relative to the Sun.",
+   "visuals": [
+    "Sun",
+    "star",
+    "space"
+   ]
+  },
+  {
+   "start": 7.85,
+   "text": "When a spacecraft leaves Earth it inherits Earth’s orbital speed of about 30 km/s, which is too much angular momentum to fall straight into the Sun.",
+   "visuals": [
+    "Earth orbit",
+    "planet",
+    "orbit"
+   ]
+  },
+  {
+   "start": 17.67,
+   "text": "That sideways momentum keeps the spacecraft in a solar orbit unless it is removed by a maneuver or a gravity assist.",
+   "visuals": [
+    "solar system",
+    "planets",
+    "space"
+   ]
+  },
+  {
+   "start": 25.52,
+   "text": "The Parker Solar Probe therefore performs seven Venus flybys over about seven years.",
+   "visuals": [
+    "Venus",
+    "planet",
+    "spacecraft"
+   ]
+  },
+  {
+   "start": 31.11,
+   "text": "Each Venus gravity assist changes the probe’s trajectory, lowering its heliocentric orbital energy without any significant loss of momentum for Venus.",
+   "visuals": [
+    "gravity assist",
+    "planet",
+    "orbit"
+   ]
+  },
+  {
+   "start": 41.88,
+   "text": "With less orbital energy, the probe’s orbit becomes more elliptical, bringing its perihelion ever closer to the Sun.",
+   "visuals": [
+    "Parker Solar Probe",
+    "spacecraft",
+    "Sun"
+   ]
+  },
+  {
+   "start": 49.2,
+   "text": "As it approaches perihelion, solar gravity accelerates it to roughly 192 km/s (about 692,000 km/h), the fastest speed of any human-made object relative to the Sun.",
+   "visuals": [
+    "solar flare",
+    "corona",
+    "star"
+   ]
+  },
+  {
+   "start": 64.26,
+   "text": "Thus, to get close to the Sun the spacecraft first reduces its angular momentum, which then allows solar gravity to speed it up dramatically.",
+   "visuals": [
+    "Parker Solar Probe",
+    "spacecraft",
+    "Sun"
+   ]
+  }
+ ]
+}

@@ -904,5 +904,49 @@
   "file": "2026-12-15-short-silver-ants-stay-cool-on-sand-that-cooks-an-egg.mp4",
   "hook": "action scene",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "long",
+  "niche": "space",
+  "title": "Why hitting the Sun takes double the rocket fuel",
+  "topic": "Why It Takes More Rocket Fuel to Crash into the Sun Than to Leave the Solar System",
+  "video_id": "ayaSi5QiARE",
+  "file": "2026-12-16-long-why-hitting-the-sun-takes-double-the-rocket-fuel.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "clip1",
+  "niche": "space",
+  "title": "Hitting the Sun takes double the rocket fuel",
+  "topic": "",
+  "video_id": "juRIU06uqUI",
+  "file": "2026-12-16-clip1-hitting-the-sun-takes-double-the-rocket-fuel.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "clip2",
+  "niche": "space",
+  "title": "Hitting the Sun takes double the rocket fuel",
+  "topic": "",
+  "video_id": "ALu5VzykOhg",
+  "file": "2026-12-16-clip2-hitting-the-sun-takes-double-the-rocket-fuel.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "short",
+  "niche": "space",
+  "title": "Parker Probe: 7 Venus flybys bring it near the Sun",
+  "topic": "The Parker Solar Probe's record-breaking speed during its close solar encounters",
+  "video_id": "c_iMD_pCvaI",
+  "file": "2026-12-16-short-parker-probe-7-venus-flybys-bring-it-near-the-sun.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
  }
 ]

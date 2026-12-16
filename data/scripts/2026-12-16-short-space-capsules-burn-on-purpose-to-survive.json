@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "title": "Space capsules burn on purpose to survive",
+  "description": "Watch the full video: https://youtu.be/ayaSi5QiARE\n\nSpacecraft re-entry violently compresses upper atmospheric gases into glowing plasma hotter than volcanic lava. Discover how ablative heat shields protect returning capsules from hypersonic shockwaves during orbital descent.\n\nWhat seems more terrifying to you: the cold vacuum of space or the fire of re-entry? Tell us in the comments.\n\nSources:\n- NASA Ames Research Center - Entry Systems and Technology Division: https://www.nasa.gov/ames/entry-systems-and-technology-division/\n- NASA Thermal Protection Materials Branch: https://www.nasa.gov/exploration/technology/thermal-protection-materials/\n- European Space Agency - Reentry Technologies: https://www.esa.int/directorates/about-us/directorates/space-transportation\n\n#Shorts #SpaceScience #NASA #Physics\n\n---\nFootage and images: 19168820 (Pixabay), DragonPiao (Pixabay), Gylfi (Pixabay), Jacques_Barrette (Pixabay), JuliusH (Pixabay), LadislavBur (Pixabay), NASA (public domain), NASA / Wikimedia Commons (Public domain), NASA Johnson Space Center / Wikimedia Commons (Public domain), NASA-Imagery (Pixabay), UniverseUnique (Pixabay), doktorkleinmusic (Pixabay), olenchic (Pixabay), tommyvideo (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "spacecraft reentry",
+   "atmospheric entry",
+   "heat shield technology",
+   "orbital mechanics",
+   "aerodynamic heating",
+   "NASA engineering",
+   "hypersonic flight"
+  ],
+  "pinned_comment": "What seems more terrifying to you: the cold vacuum of space or the fire of re-entry?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "At twenty-eight thousand kilometres per hour, even the thinnest layer of air generates immense resistance.",
+   "visuals": [
+    "Spacecraft atmospheric entry",
+    "Orbital re-entry",
+    "Earth atmosphere glow"
+   ]
+  },
+  {
+   "start": 7.19,
+   "text": "Spacecraft returning from orbit do not simply glide through gas; they compress it ahead of them with tremendous force.",
+   "visuals": [
+    "Orion spacecraft reentry",
+    "Space capsule entry",
+    "Earth upper atmosphere"
+   ]
+  },
+  {
+   "start": 15.52,
+   "text": "This extreme ram compression creates a bow shock that heats atmospheric gas into an incandescent layer of plasma.",
+   "visuals": [
+    "Hypersonic shockwave plasma",
+    "Plasma wind tunnel",
+    "Glowing plasma arc"
+   ]
+  },
+  {
+   "start": 24.04,
+   "text": "Shock-layer temperatures rapidly surpass sixteen hundred degrees Celsius, significantly hotter than typical volcanic basalt lava.",
+   "visuals": [
+    "Molten basalt lava",
+    "Volcanic lava flow",
+    "Volcano eruption night"
+   ]
+  },
+  {
+   "start": 33.71,
+   "text": "That sudden thermal load would rapidly weaken or melt conventional aerospace aluminum, destroying unprotected structures in seconds.",
+   "visuals": [
+    "Melting aerospace metal",
+    "Thermal stress testing",
+    "Aircraft structural frame"
+   ]
+  },
+  {
+   "start": 43.21,
+   "text": "To safely brake against the atmosphere, capsules rely on specialized thermal protection systems, such as ablative carbon composites.",
+   "visuals": [
+    "PICA heat shield",
+    "Spacecraft heat shield",
+    "Carbon composite weave"
+   ]
+  },
+  {
+   "start": 52.71,
+   "text": "The shield's outer layers deliberately char and vaporize, absorbing the immense thermal energy and carrying it away into the wake.",
+   "visuals": [
+    "Arc jet ablative test",
+    "Heat shield charring",
+    "Thermal protection laboratory"
+   ]
+  },
+  {
+   "start": 61.96,
+   "text": "This controlled ablation dissipates extreme heat, safely bleeding off orbital energy until parachutes can safely deploy.",
+   "visuals": [
+    "Apollo command module landing",
+    "Space capsule parachutes",
+    "Ocean splashdown capsule"
+   ]
+  }
+ ]
+}
