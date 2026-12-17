@@ -41,7 +41,9 @@ from pipeline.util import probe_duration, run  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FG_W = 1188              # movie frame is slightly zoomed (10%) and cropped to the width
-FG_Y = 520               # top of the movie frame on the vertical canvas
+FG_Y = 520               # top of a 16:9 movie frame on the vertical canvas
+FG_MAX_H = 1100          # tallest the movie frame may be (keeps captions clear)
+FG_TOP_MIN = 170
 CAPTION_Y = 1380         # captions sit under the movie frame
 ORIGINAL_UNDER_VOICE = 0.12   # movie sound level while the AI voice talks
 ENC_V = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -65,18 +67,24 @@ def frame_size(path):
 def vertical_filter(src, zoom_punch=False, flash=False):
     """Movie frame centred on a blurred copy of itself, sized for a 9:16 Short."""
     sw, sh = frame_size(src)
-    fg_h = min(int(W * 1.2), int(round(FG_W * sh / sw / 2)) * 2)
+    # Wide frames are zoomed 10% and cropped to the width; tall frames (already
+    # vertical edits) are fitted into a box that leaves room for captions below.
+    fg_w = FG_W
+    if FG_W * sh / sw > FG_MAX_H:
+        fg_w = int(FG_MAX_H * sw / sh / 2) * 2
+    fg_h = int(round(fg_w * sh / sw / 2)) * 2
+    crop_w = min(W, fg_w)
     if zoom_punch:
         # quick push-in at the start of each edit shot
-        fg = (f"scale=w='trunc({FG_W}*(1+0.3*max(0,1-t/0.22))/2)*2':h=-2:eval=frame,"
-              f"crop={W}:{fg_h}")
+        fg = (f"scale=w='trunc({fg_w}*(1+0.3*max(0,1-t/0.22))/2)*2':h=-2:eval=frame,"
+              f"crop={crop_w}:{fg_h}")
     else:
-        fg = f"scale={FG_W}:-2,crop={W}:{fg_h}"
+        fg = f"scale={fg_w}:-2,crop={crop_w}:{fg_h}"
     f = (f"[0:v]fps={FPS},setsar=1,split[a][b];"
          f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
          f"boxblur=24:3,eq=brightness=-0.18:saturation=0.8[bg];"
          f"[b]{fg}[fg];"
-         f"[bg][fg]overlay=(W-w)/2:{FG_Y}+({int(W * 9 / 16)}-h)/2,format=yuv420p")
+         f"[bg][fg]overlay=(W-w)/2:{max(FG_TOP_MIN, FG_Y + (int(W * 9 / 16) - fg_h) // 2)},format=yuv420p")
     if flash:
         f += ",fade=t=in:st=0:d=0.12:color=white"
     return f + "[v]"
@@ -154,7 +162,7 @@ def write_ass(path, words, hook, title, name_at):
         "Style: Hook,DejaVu Sans,70,&H00000000,&H00000000,&H0000E5FF,&H0000E5FF,"
         "-1,0,0,0,100,100,0,0,3,18,0,8,80,80,230,1",
         "Style: Title,DejaVu Sans,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
-        "-1,0,0,0,100,100,2,0,1,4,2,8,80,80,140,1",
+        "-1,0,0,0,100,100,2,0,1,4,2,8,80,80,80,1",
         "Style: Name,DejaVu Sans,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,8,0,1,8,4,8,60,60,{CAPTION_Y},1",
         "", "[Events]",
@@ -274,7 +282,7 @@ def build(plan, clips_dir, out, work):
         name = _clean(edit["name"]).upper().replace("'", "\u2019").replace(":", "\\:")
         nt = name_at + min(1.0, (total - name_at) / 3)
         vf += (f",drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-               f"text='{name}':fontsize={min(118, int(1900 / max(1, len(name))))}:fontcolor=white:borderw=8:bordercolor=black:"
+               f"text='{name}':fontsize={min(118, int(1450 / max(1, len(name))))}:fontcolor=white:borderw=8:bordercolor=black:"
                f"x=(w-text_w)/2:y={CAPTION_Y}:enable='gte(t,{nt:.2f})':"
                f"alpha='min(1,(t-{nt:.2f})*6)'")
     out.parent.mkdir(parents=True, exist_ok=True)
