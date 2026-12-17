@@ -1,0 +1,25 @@
+{
+  "movie": "Example Movie (2024)",
+  "hook": "He has no idea what is waiting inside",
+  "voice": "am_michael",
+  "parts": [
+    {"say": "This man thinks he is walking into an ordinary job. He is completely wrong.", "clip": "scene1.mp4", "from": 2},
+    {"say": "Watch the door on the left. In about three seconds, everything changes.", "clip": "scope.mp4", "from": 5},
+    {"clip": "scene1.mp4", "from": 20, "to": 23},
+    {"say": "That sound was not the wind. Someone has been inside the house for days, and they knew he was coming.", "clip": "scene1.mp4", "from": 24},
+    {"say": "So he does the one thing nobody expects. He sits down, and waits.", "clip": "scope.mp4", "from": 15},
+    {"clip": "scope.mp4", "from": 22, "to": 25},
+    {"say": "And that single decision is why he walks out alive, while everyone else in this movie does not.", "clip": "scene1.mp4", "from": 40}
+  ],
+  "edit": {
+    "name": "The Stranger",
+    "bpm": 100,
+    "shots": [
+      {"clip": "scene1.mp4", "at": 5}, {"clip": "scope.mp4", "at": 8},
+      {"clip": "scene1.mp4", "at": 12}, {"clip": "scope.mp4", "at": 18},
+      {"clip": "scene1.mp4", "at": 30}, {"clip": "scope.mp4", "at": 28},
+      {"clip": "scene1.mp4", "at": 45}, {"clip": "scope.mp4", "at": 33},
+      {"clip": "scene1.mp4", "at": 50, "beats": 4}
+    ]
+  }
+}
