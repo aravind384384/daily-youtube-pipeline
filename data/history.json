@@ -948,5 +948,71 @@
   "file": "2026-12-16-short-parker-probe-7-venus-flybys-bring-it-near-the-sun.mp4",
   "hook": "myth correction",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "long",
+  "niche": "earth",
+  "title": "Ancient lava could cover the US in 750 meters of rock",
+  "topic": "The Central Atlantic Magmatic Province (CAMP) Lava Flood",
+  "video_id": "dh1KMvo3g8E",
+  "file": "2026-12-17-long-ancient-lava-could-cover-the-us-in-750-meters-of-r.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "clip1",
+  "niche": "earth",
+  "title": "Ancient lava could bury the US",
+  "topic": "",
+  "video_id": "DBQy92USX_8",
+  "file": "2026-12-17-clip1-ancient-lava-could-bury-the-us.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "clip2",
+  "niche": "earth",
+  "title": "Ancient lava could bury the US in rock",
+  "topic": "",
+  "video_id": "cA2wC7b--2U",
+  "file": "2026-12-17-clip2-ancient-lava-could-bury-the-us-in-rock.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "short",
+  "niche": "earth",
+  "title": "Why tiny dinos beat huge predators in 200M years?",
+  "topic": "How CAMP Volcanism Triggered the Age of Dinosaurs by Wiping Out Crocodile Relatives",
+  "video_id": "hfoOG6_nd0M",
+  "file": "2026-12-17-short-why-tiny-dinos-beat-huge-predators-in-200m-years.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "short",
+  "niche": "earth",
+  "title": "How a 60‑Million‑Year‑Old Cave Plays Ocean Music",
+  "topic": "The Natural Acoustic Cathedral of Fingal's Cave",
+  "video_id": "7Xmxfk6yskQ",
+  "file": "2026-12-17-short-how-a-60-million-year-old-cave-plays-ocean-music.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "short",
+  "niche": "earth",
+  "title": "Basalt Dust: Can One Hectare Lock 1 Ton Carbon?",
+  "topic": "Enhanced Rock Weathering: Using Basalt Dust to Capture Atmospheric CO₂",
+  "video_id": "pMipDI33zbc",
+  "file": "2026-12-17-short-basalt-dust-can-one-hectare-lock-1-ton-carbon.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
  }
 ]
