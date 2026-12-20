@@ -1146,5 +1146,71 @@
   "file": "2026-12-19-short-dromaeosaur-tooth-found-after-dinosaur-extinction.mp4",
   "hook": "action scene",
   "links_to": ""
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "long",
+  "niche": "dinosaurs",
+  "title": "Sinosauropteryx fossil holds a 125-million-year-old meal",
+  "topic": "The 120-million-year-old fossilized stomach contents of Sinosauropteryx revealing its final meal",
+  "video_id": "JrlfubNhdK4",
+  "file": "2026-12-20-long-sinosauropteryx-fossil-holds-a-125-million-year-ol.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "clip1",
+  "niche": "dinosaurs",
+  "title": "Sinosauropteryx fossil reveals its final meal",
+  "topic": "",
+  "video_id": "SUxSDQjGOyg",
+  "file": "2026-12-20-clip1-sinosauropteryx-fossil-reveals-its-final-meal.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "clip2",
+  "niche": "dinosaurs",
+  "title": "Sinosauropteryx fossil reveals last meal preserved",
+  "topic": "",
+  "video_id": "ebN2gB57OiY",
+  "file": "2026-12-20-clip2-sinosauropteryx-fossil-reveals-last-meal-preserved.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Psittacosaurus skin reveals secret forest camo",
+  "topic": "Psittacosaurus fossil skin preservation and shading",
+  "video_id": "bM8kvMgSYv4",
+  "file": "2026-12-20-short-psittacosaurus-skin-reveals-secret-forest-camo.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "short",
+  "niche": "dinosaurs",
+  "title": "Amber feathers stayed 3D for millions of years!",
+  "topic": "Jehol Biota amber inclusions of fossil feathers",
+  "video_id": "c81qXiLqyWY",
+  "file": "2026-12-20-short-amber-feathers-stayed-3d-for-millions-of-years.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Strangler figs grow from the top down.",
+  "topic": "Strangler figs kill host trees from the ground up: the myth of the botanical assassin",
+  "video_id": "fdwVfriaYLQ",
+  "file": "2026-12-20-short-strangler-figs-grow-from-the-top-down.mp4",
+  "hook": "myth correction",
+  "links_to": ""
  }
 ]
