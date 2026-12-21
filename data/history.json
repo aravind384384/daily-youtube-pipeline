@@ -1212,5 +1212,71 @@
   "file": "2026-12-20-short-strangler-figs-grow-from-the-top-down.mp4",
   "hook": "myth correction",
   "links_to": ""
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "long",
+  "niche": "nature",
+  "title": "Evening primrose hears bees and gets 20% sweeter",
+  "topic": "How Flowers 'Hear' Approaching Bees and Sweeten Their Nectar in Minutes",
+  "video_id": "DOayieXNjtk",
+  "file": "2026-12-21-long-evening-primrose-hears-bees-and-gets-20-sweeter.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "clip1",
+  "niche": "nature",
+  "title": "Evening primrose sweetens with bee sounds",
+  "topic": "",
+  "video_id": "8KLKyunXicA",
+  "file": "2026-12-21-clip1-evening-primrose-sweetens-with-bee-sounds.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "clip2",
+  "niche": "nature",
+  "title": "Evening primrose sweetens nectar to bee sounds",
+  "topic": "",
+  "video_id": "aDc7mpOmqGw",
+  "file": "2026-12-21-clip2-evening-primrose-sweetens-nectar-to-bee-sounds.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Plants can feel a caterpillar chewing?",
+  "topic": "Plants can hear caterpillars eating neighboring leaves",
+  "video_id": "aTkvWZrUouo",
+  "file": "2026-12-21-short-plants-can-feel-a-caterpillar-chewing.mp4",
+  "hook": "direct question",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Tomato plant clicks when thirsty – 50 clicks/hr",
+  "topic": "Dehydrated plants emit ultrasonic clicks into the air",
+  "video_id": "H8fGy6ZBMZ4",
+  "file": "2026-12-21-short-tomato-plant-clicks-when-thirsty-50-clicks-hr.mp4",
+  "hook": "action scene",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-21",
+  "kind": "short",
+  "niche": "nature",
+  "title": "Tree crickets chew leaves to sing 3x louder",
+  "topic": "Tree crickets carve living leaves into acoustic megaphones",
+  "video_id": "UTez_-uIhWM",
+  "file": "2026-12-21-short-tree-crickets-chew-leaves-to-sing-3x-louder.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
  }
 ]

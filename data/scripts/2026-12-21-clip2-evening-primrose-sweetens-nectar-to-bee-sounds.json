@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "title": "Evening primrose sweetens nectar to bee sounds",
+  "description": "Watch the full video: https://youtu.be/DOayieXNjtk\n\nDiscover how evening primrose flowers detect acoustic vibrations from pollinator wings to rapidly sweeten their nectar. Learn the cellular pathway behind this plant response.\n\nDo you think artificial city noise could disrupt how flowers interact with bees in urban gardens? Tell us in the comments.\n\nSources:\n- Ecology Letters (Veits et al., 2019): https://onlinelibrary.wiley.com/doi/10.1111/ele.13331\n- Tel Aviv University Research News: https://english.tau.ac.il/news/hearing_plants\n- Journal of Experimental Botany (Monshausen and Haswell, 2013): https://academic.oup.com/jxb/article-lookup/doi/10.1093/jxb/ert383\n\n#Shorts #plants #botany #science\n\n---\nFootage and images: Animateon (Pixabay), Close-UpStock (Pixabay), KIMDAEJEUNG (Pixabay), NickyPe (Pixabay), Pureunsan (Pixabay), SonicVisual_Hungary (Pixabay), SquirrelMonkey (Pixabay), Vierschilling (Pixabay), adege (Pixabay), allinonemovie (Pixabay), sbtlneet (Pixabay). Used under the Pixabay and Pexels licenses, Creative Commons (CC BY / CC0) or public domain (NASA).\nNarration uses an AI voice. Script researched with AI assistance and fact-checked; if you spot an error, tell us in the comments and we'll correct it.\nMusic: original generated ambient track.\n",
+  "tags": [
+   "how flowers hear bees",
+   "evening primrose sound",
+   "plant biophysics",
+   "flower acoustic resonance",
+   "bee pollinator wingbeat frequency",
+   "plant calcium signaling",
+   "flower nectar sugar"
+  ],
+  "pinned_comment": "Do you think artificial city noise could disrupt how flowers interact with bees in urban gardens?"
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "text": "When evening primrose flowers detect a bee buzzing nearby, they sweeten their nectar in minutes.",
+   "visuals": [
+    "calcium ion signaling",
+    "cell membrane transport",
+    "plant vascular cells"
+   ]
+  },
+  {
+   "start": 6.17,
+   "text": "Sound waves flexing the petal tissue physically deform cell membranes, pulling microscopic ion channels wide open. Positively charged calcium ions then rush directly into the cytoplasm, triggering a rapid intracellular signaling cascade that spreads across the floral tissue.",
+   "visuals": [
+    "calcium ion signaling",
+    "cell membrane transport",
+    "plant vascular cells"
+   ]
+  },
+  {
+   "start": 26.24,
+   "text": "As that electrical and chemical signal reaches the flower base, specialized nectary cells mobilize active sugar transporters. Rather than building new sugars from scratch, the plant rapidly pulls stored sucrose from adjacent vascular tissue and exports it into the nectar, boosting sweetness by twenty percent.",
+   "visuals": [
+    "flower nectary gland",
+    "nectar droplet forming",
+    "primrose blossom interior"
+   ]
+  },
+  {
+   "start": 47.85,
+   "text": "The full story of how flowers sense sound is detailed in our full video.",
+   "visuals": [
+    "flower nectary gland",
+    "nectar droplet forming",
+    "primrose blossom interior"
+   ]
+  }
+ ]
+}
