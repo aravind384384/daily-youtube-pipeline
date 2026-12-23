@@ -1322,5 +1322,71 @@
   "file": "2026-12-22-short-this-firefly-fakes-love-to-eat-her-suitors.mp4",
   "hook": "surprising number",
   "links_to": "long video"
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "long",
+  "niche": "space",
+  "title": "Magnetar SGR 1806-20: How a 1 cm crack hit Earth",
+  "topic": "The 2004 SGR 1806-20 Starquake: How a 1-Centimeter Crust Rupture Shook Earth Across 50,000 Light-Years",
+  "video_id": "uIl7bG8sUvg",
+  "file": "2026-12-23-long-magnetar-sgr-1806-20-how-a-1-cm-crack-hit-earth.mp4",
+  "hook": "long-form",
+  "links_to": ""
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "clip1",
+  "niche": "space",
+  "title": "Magnetar SGR 1806-20 hit Earth in 2004",
+  "topic": "",
+  "video_id": "nsexOhh_Qrk",
+  "file": "2026-12-23-clip1-magnetar-sgr-1806-20-hit-earth-in-2004.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "clip2",
+  "niche": "space",
+  "title": "Magnetar SGR 1806-20 snapped its iron crust",
+  "topic": "",
+  "video_id": "VvPpdYBhaCc",
+  "file": "2026-12-23-clip2-magnetar-sgr-1806-20-snapped-its-iron-crust.mp4",
+  "hook": "clip: new hook",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "short",
+  "niche": "space",
+  "title": "Neutron stars can turn empty space into a prism.",
+  "topic": "Vacuum Birefringence: How a Magnetar Turns Empty Space into a Prism",
+  "video_id": "t6FKmQof62w",
+  "file": "2026-12-23-short-neutron-stars-can-turn-empty-space-into-a-prism.mp4",
+  "hook": "surprising number",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "short",
+  "niche": "space",
+  "title": "Pulsars can suddenly speed up in an instant",
+  "topic": "Superfluid Vortex Unpinning: Why Dead Stars Randomly Speed Up",
+  "video_id": "1oTgMOAHGcc",
+  "file": "2026-12-23-short-pulsars-can-suddenly-speed-up-in-an-instant.mp4",
+  "hook": "sensory moment",
+  "links_to": "long video"
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "short",
+  "niche": "space",
+  "title": "Magnetar signals caught inside our own galaxy",
+  "topic": "SGR 1935+2154: The Galactic Magnetar That Solved the Fast Radio Burst Mystery",
+  "video_id": "3QXlMf_hP5U",
+  "file": "2026-12-23-short-magnetar-signals-caught-inside-our-own-galaxy.mp4",
+  "hook": "myth correction",
+  "links_to": "long video"
  }
 ]
