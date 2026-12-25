@@ -1,7 +1,6 @@
 """Deletes the videos this pipeline uploaded (every video_id in data/history.json)
 from YouTube. Videos on the channel that the pipeline did not upload are listed,
 never touched. Deleting cannot be undone."""
-import json
 import sys
 
 from googleapiclient.errors import HttpError
