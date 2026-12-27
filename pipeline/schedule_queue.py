@@ -47,6 +47,21 @@ def scheduled_times(yt, ids):
     return taken
 
 
+def remove_unreleased(yt, video_id, history):
+    """Deletes a scheduled video that a newer version replaces. Never touches a public one."""
+    items = yt.videos().list(part="status", id=video_id).execute().get("items", [])
+    if not items:
+        print(f"[queue]   replaced video {video_id} is already gone")
+    elif items[0]["status"]["privacyStatus"] != "private":
+        raise RuntimeError(f"{video_id} is not private any more, left alone")
+    else:
+        yt.videos().delete(id=video_id).execute()
+        print(f"[queue]   deleted the unreleased version it replaces: {video_id}")
+    for h in history:
+        if h.get("video_id") == video_id:
+            h["deleted"] = True
+
+
 def main():
     yt = upload._client()
     on_channel = channel_uploads(yt)
@@ -65,7 +80,9 @@ def main():
         if norm(meta["title"]) in live:
             print(f"[queue] already on the channel, skipped: {meta['title']}")
             continue
-        when = next(slots)
+        # "publish_at" fixes the time (used when replacing a scheduled video)
+        when = (dt.datetime.fromisoformat(meta["publish_at"]) if meta.get("publish_at")
+                else next(slots))
         print(f"[queue] {when.astimezone(IST):%a %d %b %I:%M %p} IST: {meta['title']}")
         if not video.exists():
             print("[queue]   no .mp4 yet, planned only")
@@ -84,6 +101,13 @@ def main():
                         "video_id": vid, "file": video.name,
                         "publish_at": when.isoformat()})
         save_history(history)
+        if meta.get("replaces"):
+            try:
+                remove_unreleased(yt, meta["replaces"], history)
+                save_history(history)
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                print(f"[queue]   could not remove {meta['replaces']}: {e}")
         video.unlink()
         meta_file.unlink()
     sys.exit(1 if failed else 0)
