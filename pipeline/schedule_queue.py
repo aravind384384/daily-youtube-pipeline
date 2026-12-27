@@ -35,16 +35,29 @@ def free_slots(taken, now):
 
 
 def scheduled_times(yt, ids):
-    """Publish times of the channel's videos that are scheduled but not public yet."""
-    taken = set()
+    """{video id: publish time} of the channel's videos that are not public yet."""
+    taken = {}
     for i in range(0, len(ids), 50):
         r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
         for v in r.get("items", []):
             at = v["status"].get("publishAt")
             if at:
-                taken.add(dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
-                          .replace(second=0, microsecond=0))
+                taken[v["id"]] = (dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+                                  .replace(second=0, microsecond=0))
     return taken
+
+
+def hold(yt, video_id):
+    """Takes a scheduled video off the schedule; it stays on the channel as private."""
+    v = yt.videos().list(part="status", id=video_id).execute()["items"][0]
+    status = v["status"]
+    if status["privacyStatus"] != "private":
+        raise RuntimeError(f"{video_id} is not private any more, left alone")
+    keep = ("privacyStatus", "license", "embeddable", "publicStatsViewable",
+            "selfDeclaredMadeForKids", "containsSyntheticMedia")
+    yt.videos().update(part="status", body={
+        "id": video_id, "status": {k: status[k] for k in keep if k in status}}).execute()
+    print(f"[queue]   taken off the schedule, still private: {video_id}")
 
 
 def remove_unreleased(yt, video_id, history):
@@ -72,17 +85,25 @@ def main():
     print(f"[queue] channel has {len(on_channel)} videos, {len(taken)} scheduled")
     for t in sorted(on_channel.values()):
         print(f"[channel] {t}")
-    slots = free_slots(taken, dt.datetime.now(dt.timezone.utc))
+    now = dt.datetime.now(dt.timezone.utc)
+    metas = {f: json.loads(f.read_text(encoding="utf-8")) for f in sorted(QUEUE.glob("*.json"))}
+    for meta in metas.values():
+        # "hold_original": do not let the old version go public while its new one waits
+        if meta.get("hold_original") and meta.get("replaces") in taken:
+            hold(yt, meta["replaces"])
+            del taken[meta["replaces"]]
+    slots = free_slots(set(taken.values()), now)
     failed = 0
-    for meta_file in sorted(QUEUE.glob("*.json")):
-        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    for meta_file, meta in metas.items():
         video = meta_file.with_suffix(".mp4")
         if norm(meta["title"]) in live:
             print(f"[queue] already on the channel, skipped: {meta['title']}")
             continue
-        # "publish_at" fixes the time (used when replacing a scheduled video)
-        when = (dt.datetime.fromisoformat(meta["publish_at"]) if meta.get("publish_at")
-                else next(slots))
+        # A video that "replaces" a scheduled one takes over its slot, so a run that
+        # stops halfway still leaves two different videos a day.
+        when = taken.get(meta.get("replaces"))
+        if not when or when < now + LEAD:
+            when = next(slots)
         print(f"[queue] {when.astimezone(IST):%a %d %b %I:%M %p} IST: {meta['title']}")
         if not video.exists():
             print("[queue]   no .mp4 yet, planned only")
@@ -92,6 +113,10 @@ def main():
         except Exception as e:  # noqa: BLE001
             vid = None
             print(f"[queue]   FAILED: {e}")
+            if "uploadLimitExceeded" in str(e):
+                print("[queue] YouTube's upload limit is reached; the rest stay in the queue")
+                failed += 1
+                break
         if not vid:
             failed += 1
             continue
