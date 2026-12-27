@@ -1,0 +1,93 @@
+"""Schedules finished Shorts from cartoon/queue/ on YouTube, two a day at 6:00 and 6:30 PM
+India time. Each video is a .mp4 plus a .json (title, description, tags) with the same name.
+
+Each video takes the next slot that no scheduled video on the channel already has. A title
+that is already on the channel is never uploaded again. A .json without its .mp4 is only
+planned, so pushing the .json files alone is a safe dry run."""
+import datetime as dt
+import json
+import re
+import sys
+
+from . import config, upload
+from .delete_old import channel_uploads
+from .main import load_history, save_history
+
+QUEUE = config.ROOT / "cartoon" / "queue"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+SLOTS = [dt.time(18, 0), dt.time(18, 30)]
+LEAD = dt.timedelta(minutes=30)     # time YouTube needs to process a video
+
+
+def norm(title):
+    return re.sub(r"[^a-z0-9]+", "", title.lower())
+
+
+def free_slots(taken, now):
+    """Upcoming slots, soonest first, leaving out the ones in taken (UTC datetimes)."""
+    day = now.astimezone(IST).date()
+    while True:
+        for t in SLOTS:
+            when = dt.datetime.combine(day, t, IST).astimezone(dt.timezone.utc)
+            if when >= now + LEAD and when not in taken:
+                yield when
+        day += dt.timedelta(days=1)
+
+
+def scheduled_times(yt, ids):
+    """Publish times of the channel's videos that are scheduled but not public yet."""
+    taken = set()
+    for i in range(0, len(ids), 50):
+        r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
+        for v in r.get("items", []):
+            at = v["status"].get("publishAt")
+            if at:
+                taken.add(dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+                          .replace(second=0, microsecond=0))
+    return taken
+
+
+def main():
+    yt = upload._client()
+    on_channel = channel_uploads(yt)
+    history = load_history()
+    live = {norm(t) for t in on_channel.values()}
+    live |= {norm(h["title"]) for h in history if h.get("video_id") and not h.get("deleted")}
+    taken = scheduled_times(yt, list(on_channel))
+    print(f"[queue] channel has {len(on_channel)} videos, {len(taken)} scheduled")
+    for t in sorted(on_channel.values()):
+        print(f"[channel] {t}")
+    slots = free_slots(taken, dt.datetime.now(dt.timezone.utc))
+    failed = 0
+    for meta_file in sorted(QUEUE.glob("*.json")):
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        video = meta_file.with_suffix(".mp4")
+        if norm(meta["title"]) in live:
+            print(f"[queue] already on the channel, skipped: {meta['title']}")
+            continue
+        when = next(slots)
+        print(f"[queue] {when.astimezone(IST):%a %d %b %I:%M %p} IST: {meta['title']}")
+        if not video.exists():
+            print("[queue]   no .mp4 yet, planned only")
+            continue
+        try:
+            vid = upload.upload(video, meta, publish_at=when)
+        except Exception as e:  # noqa: BLE001
+            vid = None
+            print(f"[queue]   FAILED: {e}")
+        if not vid:
+            failed += 1
+            continue
+        live.add(norm(meta["title"]))
+        history.append({"date": when.astimezone(IST).date().isoformat(), "kind": "short",
+                        "niche": "", "title": meta["title"], "topic": meta["title"],
+                        "video_id": vid, "file": video.name,
+                        "publish_at": when.isoformat()})
+        save_history(history)
+        video.unlink()
+        meta_file.unlink()
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

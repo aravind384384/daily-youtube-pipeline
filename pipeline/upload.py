@@ -67,14 +67,14 @@ def _client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def upload(video_path, meta, thumbnail=None, srt=None):
+def upload(video_path, meta, thumbnail=None, srt=None, publish_at=None):
     global used_units
     if not can_upload():
         print(f"[upload] skipped {video_path.name}: daily YouTube quota would be exceeded")
         return None
     yt = _client()
     used_units += COST_UPLOAD
-    when = next_publish_time()
+    when = publish_at or next_publish_time()
     body = {
         "snippet": {
             "title": meta["title"][:100],
@@ -94,7 +94,7 @@ def upload(video_path, meta, thumbnail=None, srt=None):
         # YouTube's way of scheduling: upload as private with a publish time.
         body["status"]["privacyStatus"] = "private"
         body["status"]["publishAt"] = when.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        print(f"[upload] scheduled to go public at {when:%H:%M} UTC")
+        print(f"[upload] scheduled to go public at {when:%Y-%m-%d %H:%M} UTC")
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024,
                             resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
