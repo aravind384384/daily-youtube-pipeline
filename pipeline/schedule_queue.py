@@ -92,6 +92,13 @@ def main():
         print(f"[queue]   {at.astimezone(IST):%a %d %b %I:%M %p} IST {vid} {on_channel[vid]}")
     for t in sorted(on_channel.values()):
         print(f"[channel] {t}")
+    if (QUEUE / "PAUSE").exists():   # look only: print the state, change nothing
+        for h in history:
+            if h.get("publish_at") and not h.get("deleted"):
+                state = "public" if is_public(yt, h["video_id"]) else "private"
+                print(f"[queue]   {state} {h['video_id']} {h['title']}")
+        print("[queue] paused, nothing uploaded")
+        return
     now = dt.datetime.now(dt.timezone.utc)
     metas = {f: json.loads(f.read_text(encoding="utf-8")) for f in sorted(QUEUE.glob("*.json"))}
     for meta in metas.values():
