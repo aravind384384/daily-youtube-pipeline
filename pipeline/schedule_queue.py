@@ -47,6 +47,11 @@ def scheduled_times(yt, ids):
     return taken
 
 
+def is_public(yt, video_id):
+    items = yt.videos().list(part="status", id=video_id).execute().get("items", [])
+    return bool(items) and items[0]["status"]["privacyStatus"] != "private"
+
+
 def hold(yt, video_id):
     """Takes a scheduled video off the schedule; it stays on the channel as private."""
     v = yt.videos().list(part="status", id=video_id).execute()["items"][0]
@@ -83,6 +88,8 @@ def main():
     live |= {norm(h["title"]) for h in history if h.get("video_id") and not h.get("deleted")}
     taken = scheduled_times(yt, list(on_channel))
     print(f"[queue] channel has {len(on_channel)} videos, {len(taken)} scheduled")
+    for vid, at in sorted(taken.items(), key=lambda x: x[1]):
+        print(f"[queue]   {at.astimezone(IST):%a %d %b %I:%M %p} IST {vid} {on_channel[vid]}")
     for t in sorted(on_channel.values()):
         print(f"[channel] {t}")
     now = dt.datetime.now(dt.timezone.utc)
@@ -98,6 +105,9 @@ def main():
         video = meta_file.with_suffix(".mp4")
         if norm(meta["title"]) in live:
             print(f"[queue] already on the channel, skipped: {meta['title']}")
+            continue
+        if meta.get("replaces") and is_public(yt, meta["replaces"]):
+            print(f"[queue] the older version is already public, skipped: {meta['title']}")
             continue
         # A video that "replaces" a scheduled one takes over its slot, so a run that
         # stops halfway still leaves two different videos a day.
