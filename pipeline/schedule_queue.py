@@ -45,6 +45,8 @@ def scheduled_times(yt, ids):
         r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
         for v in r.get("items", []):
             at = v["status"].get("publishAt")
+            if not at:
+                print(f"[state] {v['status']['privacyStatus']} {v['id']}")
             if at:
                 taken[v["id"]] = (dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
                                   .replace(second=0, microsecond=0))
@@ -94,8 +96,8 @@ def main():
     print(f"[queue] channel has {len(on_channel)} videos, {len(taken)} scheduled")
     for vid, at in sorted(taken.items(), key=lambda x: x[1]):
         print(f"[queue]   {at.astimezone(IST):%a %d %b %I:%M %p} IST {vid} {on_channel[vid]}")
-    for t in sorted(on_channel.values()):
-        print(f"[channel] {t}")
+    for vid, t in sorted(on_channel.items(), key=lambda x: x[1]):
+        print(f"[channel] {vid} {t}")
     if (QUEUE / "PAUSE").exists():   # look only: print the state, change nothing
         for h in history:
             if h.get("publish_at") and not h.get("deleted"):
