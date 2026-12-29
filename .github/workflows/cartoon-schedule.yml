@@ -41,6 +41,7 @@ jobs:
         run: |
           git config user.name "video-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in cartoon/queue/*.mp4.part00; do rm -f "${f%.part00}"; done   # joined copies
           git add -A data/history.json
           git add -A cartoon/queue 2>/dev/null || true   # missing when the queue is empty
           git diff --cached --quiet && exit 0

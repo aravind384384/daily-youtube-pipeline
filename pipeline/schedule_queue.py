@@ -5,6 +5,7 @@ Videos already scheduled are never moved. A title
 that is already on the channel is never uploaded again. A .json without its .mp4 is only
 planned, so pushing the .json files alone is a safe dry run."""
 import datetime as dt
+import hashlib
 import json
 import re
 import sys
@@ -106,6 +107,12 @@ def main():
         print("[queue] paused, nothing uploaded")
         return
     now = dt.datetime.now(dt.timezone.utc)
+    # GitHub takes files up to 100 MB: a bigger video is queued as name.mp4.part00, part01...
+    for first in sorted(QUEUE.glob("*.mp4.part00")):
+        whole = first.with_suffix("")
+        with whole.open("wb") as out:
+            for part in sorted(QUEUE.glob(whole.name + ".part*")):
+                out.write(part.read_bytes())
     metas = {f: json.loads(f.read_text(encoding="utf-8")) for f in sorted(QUEUE.glob("*.json"))}
     for meta in metas.values():
         # "hold_original": do not let the old version go public while its new one waits
@@ -127,12 +134,26 @@ def main():
         when = taken.get(meta.get("replaces"))
         if not when or when < now + LEAD:
             when = next(slots)
+        if meta.get("publish_at"):      # a date the owner picked for this video
+            when = dt.datetime.fromisoformat(meta["publish_at"]).astimezone(dt.timezone.utc)
+            if when < now + LEAD:
+                print(f"[queue] its date has passed, skipped: {meta['title']}")
+                failed += 1
+                continue
         print(f"[queue] {when.astimezone(IST):%a %d %b %I:%M %p} IST: {meta['title']}")
         if not video.exists():
             print("[queue]   no .mp4 yet, planned only")
             continue
+        want = meta.get("sha256")
+        if want and hashlib.sha256(video.read_bytes()).hexdigest() != want:
+            print("[queue]   the file does not match its checksum, skipped")
+            failed += 1
+            continue
+        thumb, srt = meta_file.with_suffix(".jpg"), meta_file.with_suffix(".srt")
         try:
-            vid = upload.upload(video, meta, publish_at=when)
+            vid = upload.upload(video, meta, publish_at=when,
+                                thumbnail=thumb if thumb.exists() else None,
+                                srt=srt if srt.exists() else None)
         except Exception as e:  # noqa: BLE001
             vid = None
             print(f"[queue]   FAILED: {e}")
@@ -144,7 +165,7 @@ def main():
             failed += 1
             continue
         live.add(norm(meta["title"]))
-        history.append({"date": when.astimezone(IST).date().isoformat(), "kind": "short",
+        history.append({"date": when.astimezone(IST).date().isoformat(), "kind": meta.get("kind", "short"),
                         "niche": "", "title": meta["title"], "topic": meta["title"],
                         "video_id": vid, "file": video.name,
                         "publish_at": when.isoformat()})
@@ -156,8 +177,8 @@ def main():
             except Exception as e:  # noqa: BLE001
                 failed += 1
                 print(f"[queue]   could not remove {meta['replaces']}: {e}")
-        video.unlink()
-        meta_file.unlink()
+        for f in QUEUE.glob(meta_file.stem + ".*"):
+            f.unlink()
     sys.exit(1 if failed else 0)
 
 
