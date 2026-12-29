@@ -1,7 +1,7 @@
 name: Schedule cartoon Shorts
 
-# Uploads the Shorts in cartoon/queue/ (.mp4 + .json) and schedules them on YouTube, two a
-# day at 6:00 and 6:30 PM India time. Uploaded files are then removed from the queue.
+# Uploads the Shorts in cartoon/queue/ (.mp4 + .json) and schedules them on YouTube at
+# 7:30 PM India time, every second day after the last scheduled video. Uploaded files are then removed from the queue.
 on:
   push:
     branches: ["claude/project-thread-niu0hj"]

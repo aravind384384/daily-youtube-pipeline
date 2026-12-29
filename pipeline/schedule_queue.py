@@ -1,7 +1,7 @@
-"""Schedules finished Shorts from cartoon/queue/ on YouTube, two a day at 6:00 and 6:30 PM
-India time. Each video is a .mp4 plus a .json (title, description, tags) with the same name.
+"""Schedules finished Shorts from cartoon/queue/ on YouTube at 7:30 PM India time, one
+every second day, starting after the last video already scheduled on the channel. Each video is a .mp4 plus a .json (title, description, tags) with the same name.
 
-Each video takes the next slot that no scheduled video on the channel already has. A title
+Videos already scheduled are never moved. A title
 that is already on the channel is never uploaded again. A .json without its .mp4 is only
 planned, so pushing the .json files alone is a safe dry run."""
 import datetime as dt
@@ -15,7 +15,8 @@ from .main import load_history, save_history
 
 QUEUE = config.ROOT / "cartoon" / "queue"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-SLOTS = [dt.time(18, 0), dt.time(18, 30)]
+SLOT = dt.time(19, 30)
+EVERY = dt.timedelta(days=2)
 LEAD = dt.timedelta(minutes=30)     # time YouTube needs to process a video
 
 
@@ -24,14 +25,17 @@ def norm(title):
 
 
 def free_slots(taken, now):
-    """Upcoming slots, soonest first, leaving out the ones in taken (UTC datetimes)."""
+    """Upcoming slots, soonest first, after the last of the taken ones (UTC datetimes)."""
     day = now.astimezone(IST).date()
+    if taken:
+        day = max(day, max(taken).astimezone(IST).date() + EVERY)
     while True:
-        for t in SLOTS:
-            when = dt.datetime.combine(day, t, IST).astimezone(dt.timezone.utc)
-            if when >= now + LEAD and when not in taken:
-                yield when
-        day += dt.timedelta(days=1)
+        when = dt.datetime.combine(day, SLOT, IST).astimezone(dt.timezone.utc)
+        if when >= now + LEAD:
+            yield when
+            day += EVERY
+        else:
+            day += dt.timedelta(days=1)
 
 
 def scheduled_times(yt, ids):
