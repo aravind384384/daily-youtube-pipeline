@@ -5,7 +5,7 @@ name: Schedule cartoon Shorts
 on:
   push:
     branches: ["claude/project-thread-niu0hj"]
-    paths: ["cartoon/queue/**"]
+    paths: ["cartoon/queue/**", ".github/workflows/cartoon-schedule.yml"]
 
 permissions:
   contents: write
@@ -41,7 +41,8 @@ jobs:
         run: |
           git config user.name "video-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/history.json cartoon/queue
+          git add -A data/history.json
+          git add -A cartoon/queue 2>/dev/null || true   # missing when the queue is empty
           git diff --cached --quiet && exit 0
           git commit -m "Update video history [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
