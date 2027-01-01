@@ -87,7 +87,7 @@ def upload(video_path, meta, thumbnail=None, srt=None, publish_at=None):
         "status": {
             "privacyStatus": config.UPLOAD_PRIVACY,
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": config.DECLARE_SYNTHETIC,
+            "containsSyntheticMedia": meta.get("ai_use", config.DECLARE_SYNTHETIC),
         },
     }
     if when:

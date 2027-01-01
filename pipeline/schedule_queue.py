@@ -48,6 +48,8 @@ def scheduled_times(yt, ids):
             at = v["status"].get("publishAt")
             if not at:
                 print(f"[state] {v['status']['privacyStatus']} {v['id']}")
+            else:
+                print(f"[state] scheduled {v['id']} AI use: {v['status'].get('containsSyntheticMedia')}")
             if at:
                 taken[v["id"]] = (dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
                                   .replace(second=0, microsecond=0))
@@ -138,6 +140,10 @@ def main():
             when = dt.datetime.fromisoformat(meta["publish_at"]).astimezone(dt.timezone.utc)
             if when < now + LEAD:
                 print(f"[queue] its date has passed, skipped: {meta['title']}")
+                failed += 1
+                continue
+            if meta.get("kind", "short") == "short" and when in taken.values():
+                print(f"[queue] its slot is already taken, skipped: {meta['title']}")
                 failed += 1
                 continue
         print(f"[queue] {when.astimezone(IST):%a %d %b %I:%M %p} IST: {meta['title']}")
